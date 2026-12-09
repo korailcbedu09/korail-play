@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코레일 친구들 여기 모여</title>
 <meta name="claude:search" content="어린이집 영유아를 위한 놀이 사이트입니다. 곰, 토끼, 펭귄, 여우, 다람쥐 인형 같은 동물 친구들이 나무 간판 앞에서 반겨 주고, 주먹밥 만들기·숫자 세기·첫 글자·동물 소리·그림자·모양·실로폰·신호등 등 18가지 놀이를 세 칸 놀이판에서 골라 합니다. 놀이마다 다섯 번을 해내면 별을 하나 받고, 음성 안내와 여러 효과음이 나옵니다. 유아 교육용 미니게임 모음, 키즈 놀이터.">
+<meta name="description" content="코레일 제천어린이집 친구들의 놀이마당. 동물 친구들과 18가지 놀이를 해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
+<meta property="og:title" content="코레일 친구들♡ 여기 모여">
+<meta property="og:description" content="코레일 제천어린이집 놀이마당 · 동물 친구들과 18가지 놀이">
+<meta property="og:url" content="https://korail-play.vercel.app/">
+<meta property="og:image" content="https://korail-play.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://korail-play.vercel.app/og.jpg">
+<link rel="artifact-thumbnail" href="og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -152,7 +164,9 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[
 const js=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&c<11172&&c%28)?a:b)};
 const store={get(k,d){try{const v=localStorage.getItem('hanul_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hanul_'+k,JSON.stringify(v))}catch(e){}}};
 const st={lv:store.get('lv',1),voice:store.get('voice',true),stars:store.get('stars',0)};
-const KN=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
+const KN=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘','열셋','열넷','열다섯'];
+const ND=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯'];
+const cnt=(n,u)=>(ND[n]||n)+' '+u;
 
 /* ── 소리 ── */
 let ac=null,nbuf=null;
@@ -263,7 +277,7 @@ function riceAsk(){const s=rc.steps[rc.i];if(!s||lock)return;ask(rc.i===0?'먼�
 
 /* 놀이 목록 */
 const PICS=['⛄','🧤','🍠','🎄','🧣','🦌','🍊','🛷'];
-const THINGS=[['🍎','사과'],['🍊','귤'],['⭐','별'],['❄️','눈송이'],['🐟','물고기'],['🍙','주먹밥'],['🐰','토끼'],['🌰','도토리']];
+const THINGS=[['🍎','사과','개'],['🍊','귤','개'],['⭐','별','개'],['🍙','주먹밥','개'],['🌰','도토리','개'],['🐟','물고기','마리'],['🐰','토끼','마리'],['🐶','강아지','마리'],['🐥','병아리','마리'],['🧒','친구','명'],['👶','아기','명'],['🚗','자동차','대'],['🌷','꽃','송이']];
 const WORDS=[['🍎','사과'],['🐻','곰'],['🦆','오리'],['🍌','바나나'],['🚗','자동차'],['🐰','토끼'],['🍇','포도'],['🌙','달'],['🦒','기린'],['🍠','고구마'],['⛄','눈사람'],['🐷','돼지'],['🍓','딸기'],['🚌','버스'],['🦋','나비'],['🥕','당근'],['🍉','수박'],['🐶','강아지']];
 const COL=[['빨간색','#f0433a'],['노란색','#ffd23f'],['파란색','#2f7de1'],['초록색','#38b24a'],['보라색','#9a5ae0'],['분홍색','#ff8fc2']];
 const ANI=[['🐶','강아지','멍멍'],['🐱','고양이','야옹'],['🐮','소','음매'],['🐷','돼지','꿀꿀'],['🐔','닭','꼬끼오'],['🐸','개구리','개굴개굴'],['🦆','오리','꽥꽥'],['🐑','양','매애'],['🐴','말','히잉'],['🐭','쥐','찍찍'],['🦁','사자','어흥'],['🐝','벌','윙윙']];
@@ -296,12 +310,12 @@ const games=[
   if(open.length===2){const[a,b]=open;busy=true;if(a.dataset.p===b.dataset.p){T(()=>{a.classList.add('done');b.classList.add('done');open=[];busy=false;left--;if(left)S.sparkle();else ok('짝을 모두 찾았어요!')},350)}
   else T(()=>{a.classList.remove('up');b.classList.remove('up');open=[];busy=false},st.lv>=2?700:1000)}})}},
 {id:'count',bg:'autumn',ch:'minho',t:'몇 개일까요?',tag:'수 세기 · 더하기',d:'민호와 수 세기',win:'숫자 박사!',round(){
- const[e,nm]=THINGS[R(THINGS.length)];let n,max;
- if(st.lv===3){const a=1+R(5),b=1+R(5);n=a+b;max=10;ask(js(nm,'이','가')+' 모두 몇 개일까요?',KN[a]+' 개와 '+KN[b]+' 개, 모두 몇 개일까요?');add(pile(a,e)+'<div class="plus">+</div>'+pile(b,e),'addr')}
- else{max=L(5,10,15,15);n=1+R(max);ask(js(nm,'이','가')+' 몇 개 있을까요?');add(pile(n,e))}
+ const[e,nm,u]=THINGS[R(THINGS.length)];let n,max;
+ if(st.lv===3){const a=1+R(5),b=1+R(5);n=a+b;max=10;ask(js(nm,'이','가')+' 모두 몇 '+u+'일까요?',nm+' '+js(cnt(a,u),'과','와')+' '+cnt(b,u)+', 모두 몇 '+u+'일까요?');add(pile(a,e)+'<div class="plus">+</div>'+pile(b,e),'addr')}
+ else{max=L(5,10,15,15);n=1+R(max);ask(js(nm,'이','가')+' 몇 '+u+' 있을까요?');add(pile(n,e))}
  let tap=0;box.querySelectorAll('.pile i').forEach(i=>i.onclick=()=>{if(i.classList.contains('t'))return;i.classList.add('t');tap++;S.tick(tap%12);speak(KN[tap]||String(tap))});
  add('하나씩 눌러 세어 봐도 좋아요','hint');const ch=new Set([n]);while(ch.size<L(2,3,4,4))ch.add(Math.max(1,n+R(7)-3));
- opts(shuf([...ch]),x=>x,x=>x===n,(x,b)=>{b.classList.add('yes');ok((KN[n]||n)+'! 맞았어요')},()=>'다시 세어 볼까요?')}},
+ opts(shuf([...ch]),x=>x,x=>x===n,(x,b)=>{b.classList.add('yes');ok(nm+' '+cnt(n,u)+'! 맞았어요')},()=>'다시 세어 볼까요?')}},
 {id:'hangul',bg:'school',ch:'owl',t:'첫 글자 · 낱말',tag:'한글',d:'부엉이 선생님과 한글',win:'한글 척척박사!',init(){g1.l=shuf(WORDS)},round(r){
  const[e,w]=g1.l[r],f=w[0];
  if(st.lv===3){ask('그림에 맞는 낱말을 찾아요');add(`<div class="big">${e}</div>`);
@@ -329,7 +343,7 @@ const games=[
  const pool=SHP.slice(0,L(3,5,6,6)),cs=shuf(NC);
  if(st.lv===3){const s=pool[R(6)],n=2+R(4),others=shuf(pool.filter(x=>x!==s)),items=shuf([...Array(n).fill(s),...Array.from({length:4+R(3)},(_,i)=>others[i%others.length])]);
   ask(js(s[0],'은','는')+' 몇 개일까요?');add(items.map((x,i)=>`<svg viewBox="0 0 100 100" fill="${NC[i%6]}" style="transform:rotate(${R(40)-20}deg)">${x[1]}</svg>`).join(''),'shpc');
-  const ch=new Set([n]);while(ch.size<4)ch.add(1+R(6));opts(shuf([...ch]),x=>x,x=>x===n,(x,b)=>{b.classList.add('yes');ok(s[0]+' '+KN[n]+'! 맞아요')},()=>'하나씩 짚으며 다시 세어 봐요');return}
+  const ch=new Set([n]);while(ch.size<4)ch.add(1+R(6));opts(shuf([...ch]),x=>x,x=>x===n,(x,b)=>{b.classList.add('yes');ok(s[0]+' '+cnt(n,'개')+'! 맞아요')},()=>'하나씩 짚으며 다시 세어 봐요');return}
  const s=pool[R(pool.length)];ask(js(s[0],'을','를')+' 찾아요');
  opts(pickN(s,pool,L(2,3,4)),x=>`<svg viewBox="0 0 100 100" fill="${cs[SHP.indexOf(x)%6]}">${x[1]}</svg><small>${st.lv<2?x[0]:''}</small>`,x=>x===s,(x,b)=>{b.classList.add('yes');ok(s[0]+'! 맞아요')},x=>js(x[0],'이에요','예요')+'. '+js(s[0],'을','를')+' 찾아요','shp')}},
 {id:'size',bg:'stream',ch:'coco',t:'큰 것 작은 것',tag:'크기 비교',d:'코코와 크기 비교',win:'크기 비교 대장!',round(){
