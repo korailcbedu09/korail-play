@@ -96,9 +96,11 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 <main id="home" class="band">
  <div class="wrap">
   <div class="grid" id="tiles"></div>
+  <div id="ieumSec" hidden>
   <h2 class="sec">🏫 초등학교 준비해요 <span>5세 이음놀이</span></h2>
-  <p class="secp">초등학교 1학년 생활을 미리 만나 보는 놀이예요. 나이 단추와 상관없이 5세 수준으로 진행돼요.</p>
+  <p class="secp">초등학교 1학년 생활을 미리 만나 보는 놀이예요. 5세 단추를 골랐을 때만 보여요.</p>
   <div class="grid" id="tiles2"></div>
+  </div>
   <p class="note">선생님 안내: 나이 단추로 1·2세부터 5세까지 난이도가 바뀌며, 놀이마다 다섯 번을 해내면 별을 하나 받습니다. 음성과 효과음은 화면을 한 번 누른 뒤부터 나옵니다. 모은 별은 이 기기에만 저장되며, ‘별 초기화’로 0개로 되돌릴 수 있습니다.</p>
   <details class="note"><summary>동물 소리 출처</summary>실제 녹음 소리를 사용했습니다(Freesound, OpenGameArt; AntumDeluge 사운드 팩 정리). 고양이: blimp66 <a href="https://freesound.org/s/397661/">freesound.org/s/397661</a> (CC BY 3.0), 돼지: yottasounds <a href="https://freesound.org/s/174615/">freesound.org/s/174615</a> (CC BY 3.0). 강아지 ivolipa, 소 JosephSardin, 닭 poorenglishjuggler, 개구리 kayceemixer, 오리 DrMaysta, 양 mikewest, 말 foxen10, 쥐 AntumDeluge, 사자 felix.blume, 벌 DrDufus: CC0. 길이·음량을 다듬어 사용했습니다.</details>
  </div>
@@ -245,7 +247,7 @@ const AS={
 
 /* ── 설정 ── */
 const LV=['1·2세','3세','4세','5세'];$('#lvg').innerHTML=LV.map((n,i)=>`<button class="pill" data-lv="${i}">${n}</button>`).join('');
-function paint(){document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#voiceBtn').setAttribute('aria-pressed',st.voice);$('#voiceBtn').textContent=st.voice?'소리 켜짐':'소리 꺼짐';$('#stars').textContent='⭐ '+st.stars+'개'}
+function paint(){const ie=document.getElementById('ieumSec');if(ie)ie.hidden=st.lv!==3;document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#voiceBtn').setAttribute('aria-pressed',st.voice);$('#voiceBtn').textContent=st.voice?'소리 켜짐':'소리 꺼짐';$('#stars').textContent='⭐ '+st.stars+'개'}
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.lv;store.set('lv',st.lv);paint();S.click();speak(LV[st.lv]+' 놀이로 해요')});
 $('#voiceBtn').onclick=()=>{st.voice=!st.voice;store.set('voice',st.voice);paint();S.click();speak('소리가 켜졌어요')};
 $('#resetBtn').onclick=()=>{$('#confP').textContent='지금 모은 별 '+st.stars+'개를 0개로 되돌릴까요?';$('#conf').classList.add('on');$('#confNo').focus()};
@@ -310,6 +312,7 @@ const PAT=['🍎','🍌','🍇','⭐','❤️','🐰','🐻','🌸','🚗','⚽'
 const KEYS=[['도','#f0433a',100],['레','#ff9a2e',88],['미','#f5c518',76],['솔','#38b24a',64],['라','#2f7de1',52]];
 const WX=[{w:'☀️',t:'햇볕이 쨍쨍 더운 날',k:'s'},{w:'❄️',t:'눈이 펑펑 오는 추운 날',k:'w'},{w:'🌧️',t:'비가 주룩주룩 오는 날',k:'r'}];
 const CL=[['🩳','반바지','s'],['👒','밀짚모자','s'],['🕶️','선글라스','s'],['🧤','장갑','w'],['🧣','목도리','w'],['🧥','두꺼운 외투','w'],['☂️','우산','r'],['👢','장화','r']];
+const SIT=[{s:'선물을 받았어요',a:['기쁜','깜짝 놀란']},{s:'친구가 내 장난감을 가져갔어요',a:['슬픈','깜짝 놀란','화난']},{s:'천둥이 우르르 쾅 쳐요',a:['깜짝 놀란','무서운']},{s:'친구가 내 블록을 무너뜨렸어요',a:['화난','슬픈','깜짝 놀란']},{s:'아이스크림을 떨어뜨렸어요',a:['슬픈','깜짝 놀란']},{s:'상자에서 인형이 툭 튀어나왔어요',a:['깜짝 놀란','기쁜','무서운']},{s:'밤이 깊었어요',a:['졸린']},{s:'친구들 앞에서 혼자 노래해요',a:['부끄러운','기쁜']},{s:'엄마가 꼭 안아 줬어요',a:['기쁜']},{s:'친한 친구가 이사를 가요',a:['슬픈']}];
 const EMO=[['😊','기쁜','선물을 받았어요'],['😢','슬픈','아이스크림을 떨어뜨렸어요'],['😠','화난','친구가 블록을 무너뜨렸어요'],['😲','깜짝 놀란','상자에서 인형이 튀어나왔어요'],['😴','졸린','밤이 깊었어요'],['😨','무서운','천둥이 우르르 쾅 쳐요'],['😳','부끄러운','친구들 앞에서 혼자 노래해요']];
 const MIR=['🐟','🐌','🦆','🐘','🚗','🐢','🦒','🐇','🐕','🚂','🦖','🐿️'];
 const UNITS=[[0,1],[0,0,1],[0,1,1],[0,1,2],[0,0,1,1],[0,1,2,3]];
@@ -433,9 +436,20 @@ const games=[
  if(st.lv===3){let got=0;ask(w.t+'에 필요한 것 2개를 모두 골라요');opts(shuf([mine[0],mine[1],...others.slice(0,3)]),x=>`${x[0]}<small>${x[1]}</small>`,x=>x[2]===w.k,(x,b)=>{if(b.classList.contains('yes'))return;b.classList.add('yes');S.tick(4);got++;if(got>=2)ok('둘 다 딱 맞아요!')},x=>x[1]+'? 오늘 날씨를 다시 볼까요?');return}
  ask(w.t+'에는 무엇이 필요할까요?');const right=mine[0];
  opts(shuf([right,...others.slice(0,L(2,3,4)-1)]),x=>`${x[0]}<small>${x[1]}</small>`,x=>x===right,(x,b)=>{b.classList.add('yes');ok(right[1]+'! 딱 맞아요')},x=>x[1]+'? 오늘 날씨를 다시 볼까요?')}},
-{id:'feel',bg:'school',ch:'seoa',t:'마음 표정',tag:'마음 알기',d:'서아와 마음 읽기',win:'마음을 잘 아는 친구!',init(){g1.e=shuf(EMO.slice(0,st.lv===3?7:5))},round(r){
- const m=g1.e[r],pool=EMO.slice(0,st.lv===3?7:5);if(st.lv>=1)ask(m[2]+'. 어떤 마음일까요?');else ask(m[1]+' 얼굴을 찾아요');
- opts(pickN(m,pool,L(2,3,4,6)),x=>`${x[0]}<small>${x[1]}</small>`,x=>x===m,(x,b)=>{b.classList.add('yes');ok(m[1]+' 마음이에요. 그럴 수 있어요')},()=>'그때 내 마음은 어떨까요? 다시 생각해 봐요')}},
+{id:'feel',bg:'school',ch:'seoa',t:'마음 표정',tag:'마음 알기',d:'서아와 마음 읽기',win:'마음을 잘 아는 친구!',init(){
+ const pool=EMO.slice(0,st.lv===3?7:5).map(x=>x[1]);g1.pool=EMO.filter(x=>pool.includes(x[1]));
+ g1.e=st.lv===0?shuf(g1.pool):shuf(SIT.map(x=>({s:x.s,a:x.a.filter(n=>pool.includes(n))})).filter(x=>x.a.length)).slice(0,5)},round(r){
+ const pool=g1.pool,E=n=>pool.find(x=>x[1]===n),j2=l=>l.map((n,i)=>i<l.length-1?js(n,'과','와'):n).join(' ');
+ if(st.lv===0){const m=g1.e[r];ask(m[1]+' 얼굴을 찾아요');opts(pickN(m,pool,2),x=>`${x[0]}<small>${x[1]}</small>`,x=>x===m,(x,b)=>{b.classList.add('yes');ok(m[1]+' 얼굴이에요')},()=>'얼굴을 다시 잘 봐요');return}
+ const sit=g1.e[r],acc=sit.a.map(E),bad=shuf(pool.filter(x=>!sit.a.includes(x[1])));
+ if(st.lv===3){let left=acc.length;ask(sit.s+'. 어떤 마음이 들까요? 맞는 마음을 모두 골라요');
+  const list=shuf([...acc,...bad].slice(0,Math.max(5,acc.length+2)));
+  opts(list,x=>`${x[0]}<small>${x[1]}</small>`,x=>acc.includes(x),(x,b)=>{if(b.classList.contains('yes'))return;b.classList.add('yes');S.tick(5-left);left--;
+   if(left)speak(x[1]+' 마음도 들 수 있어요. 또 어떤 마음이 들까요?');else ok(sit.a.length>1?j2(sit.a)+' 마음이 함께 들 수 있어요':x[1]+' 마음이 들어요',2600)},()=>'그 마음은 잘 들지 않을 것 같아요. 다시 생각해 봐요');return}
+ ask(sit.s+'. 어떤 마음이 들까요?');const n=L(2,3,4);
+ const list=shuf([...acc.slice(0,n-1),...bad].slice(0,n));
+ opts(list,x=>`${x[0]}<small>${x[1]}</small>`,x=>acc.includes(x),(x,b)=>{b.classList.add('yes');box.querySelectorAll('.opt').forEach((o,i)=>{if(acc.includes(list[i]))o.classList.add('yes')});
+  const other=sit.a.filter(a=>a!==x[1]);ok(x[1]+' 마음이 들 수 있어요.'+(other.length?' '+j2(other)+' 마음이 들 수도 있어요.':''),other.length?3000:1800)},()=>'그 마음은 잘 들지 않을 것 같아요. 다시 생각해 봐요')}},
 {id:'traffic',bg:'school',ch:'rai',t:'신호등 건너기',tag:'안전',d:'라이와 안전 약속',win:'안전 지킴이!',init(){const p=[['g','r'],['g','r','b'],['g','r','b','c'],['g','r','b','c']][st.lv];g1.t=shuf([...p,...p,...p]).slice(0,5)},round(r){
  const s=g1.t[r],lit=s==='r'?'r':'g';
  const qs={g:'초록불이에요. 어떻게 할까요?',r:'빨간불이에요. 어떻게 할까요?',b:'초록불이 깜빡깜빡해요. 어떻게 할까요?',c:'초록불인데 자동차가 달려와요!'};ask(st.lv===0?'지금은 어떻게 할까요?':qs[s]);
