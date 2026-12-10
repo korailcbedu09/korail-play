@@ -74,9 +74,11 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
   <div class="ctrls" role="group" aria-label="놀이 설정">
    <span class="lvg" id="lvg" role="group" aria-label="나이"></span>
    <button class="pill" id="voiceBtn" aria-pressed="true">소리 켜짐</button>
+   <span class="vcg" id="vcg" role="group" aria-label="나레이션 목소리"></span>
    <span class="stars" id="stars">⭐ 0개</span>
    <button class="pill reset" id="resetBtn">별 초기화</button>
   </div>
+  <p class="vinfo" id="vinfo"></p>
  </div>
 </header>
 
@@ -86,7 +88,7 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 .tile:hover{transform:translateY(-4px)}.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--woodD)}
 .tile .pic{position:relative;width:100%;aspect-ratio:1/.85;border-radius:clamp(14px,2.4vw,24px);overflow:hidden;margin-bottom:6px;background-size:cover;background-position:center}
 .tile .pic img{position:absolute;left:50%;bottom:4%;height:84%;transform:translateX(-50%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
-.lvg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.lvg{display:inline-flex;gap:6px;flex-wrap:wrap}.vcg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}.vinfo{text-align:center;color:var(--soft);font-size:.8em;margin:4px 0 0;font-weight:400}
 .tile h3{font-size:clamp(14px,2.4vw,26px)}
 .tile span{color:var(--soft);font-size:.9em}
 .tag{font-size:.8em;background:var(--sun);color:#4a2f1c;border-radius:999px;padding:2px 12px;font-weight:800}
@@ -185,7 +187,7 @@ const R=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const js=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&c<11172&&c%28)?a:b)};
 const store={get(k,d){try{const v=localStorage.getItem('hanul_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hanul_'+k,JSON.stringify(v))}catch(e){}}};
-const st={lv:store.get('lv',1),voice:store.get('voice',true),stars:store.get('stars',0)};
+const st={vc:store.get('vc','girl'),lv:store.get('lv',1),voice:store.get('voice',true),stars:store.get('stars',0)};
 const KN=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘','열셋','열넷','열다섯'];
 const ND=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯'];
 const cnt=(n,u)=>(ND[n]||n)+' '+u;
@@ -215,9 +217,14 @@ const S={
  swoosh(){noise(0,.4,.3,300,3000)},
  click(){tone(1000,0,.05,'sine',.08)}
 };
-let koV=null;function pickV(){try{const v=speechSynthesis.getVoices();koV=v.find(x=>/^ko/i.test(x.lang))||null}catch(e){}}
+let koV=null,koF=null,koM=null;const MALE=/injoon|minjun|hyunsu|bongjin|gookmin|jinho|seungwoo|male|남성|남자/i,FEM=/heami|sunhi|yuna|jimin|seoyeon|yujin|sora|female|여성|여자|google/i;
+function pickV(){try{const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));koV=v[0]||null;koM=v.find(x=>MALE.test(x.name))||null;koF=v.find(x=>FEM.test(x.name)&&!MALE.test(x.name))||v.find(x=>x!==koM)||null;vinfo()}catch(e){}}
+/* 목소리 4가지: 기기의 한국어 목소리에 높낮이·빠르기를 달리해 만듦 */
+const VC=[{k:'girl',l:'👧 여자아이',g:'f',p:1.6,r:1},{k:'boy',l:'👦 남자아이',g:'m',p:1.35,r:1.02,fp:1.25},{k:'woman',l:'👩 여자 선생님',g:'f',p:1.05,r:.92},{k:'man',l:'👨 남자 선생님',g:'m',p:.95,r:.9,fp:.55}];
+function vc(){return VC.find(x=>x.k===st.vc)||VC[0]}
+function vinfo(){const el=document.getElementById('vinfo');if(!el)return;const c=vc(),v=c.g==='m'?(koM||koF||koV):(koF||koV);el.textContent=v?('이 기기 목소리: '+v.name+(c.g==='m'&&!koM?' (남자 목소리가 없어 낮춘 목소리로 대신해요)':'')):'이 기기에는 한국어 목소리가 없어요'}
 if('speechSynthesis' in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
-function speak(t){if(!st.voice||!('speechSynthesis' in window))return;try{const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(koV)u.voice=koV;u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90)}else go()}catch(e){}}
+function speak(t){if(!st.voice||!('speechSynthesis' in window))return;try{const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const c=vc();let v,p=c.p;if(c.g==='m'){v=koM||koF||koV;if(!koM&&c.fp)p=c.fp}else v=koF||koV;if(v)try{u.voice=v}catch(e){};u.rate=c.r;u.pitch=p;speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90)}else go()}catch(e){}}
 document.addEventListener('pointerdown',()=>{A();try{if(!speak.ok){speak.ok=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}},true);
 /* 실제 녹음 동물 소리 (불러오지 못하면 기기에서 만든 소리로 대신) */
 const SND={'강아지':'dog','고양이':'cat','소':'cow','돼지':'pig','닭':'rooster','개구리':'frog','오리':'duck','양':'sheep','말':'horse','쥐':'mouse','사자':'lion','벌':'bee'};
@@ -247,8 +254,10 @@ const AS={
 
 /* ── 설정 ── */
 const LV=['1·2세','3세','4세','5세'];$('#lvg').innerHTML=LV.map((n,i)=>`<button class="pill" data-lv="${i}">${n}</button>`).join('');
-function paint(){const ie=document.getElementById('ieumSec');if(ie)ie.hidden=st.lv!==3;document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#voiceBtn').setAttribute('aria-pressed',st.voice);$('#voiceBtn').textContent=st.voice?'소리 켜짐':'소리 꺼짐';$('#stars').textContent='⭐ '+st.stars+'개'}
+function paint(){document.querySelectorAll('[data-vc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vc===st.vc));const ie=document.getElementById('ieumSec');if(ie)ie.hidden=st.lv!==3;document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#voiceBtn').setAttribute('aria-pressed',st.voice);$('#voiceBtn').textContent=st.voice?'소리 켜짐':'소리 꺼짐';$('#stars').textContent='⭐ '+st.stars+'개'}
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.lv;store.set('lv',st.lv);paint();S.click();speak(LV[st.lv]+' 놀이로 해요')});
+$('#vcg').innerHTML=VC.map(c=>`<button class="pill" data-vc="${c.k}">${c.l}</button>`).join('');
+document.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{st.vc=b.dataset.vc;store.set('vc',st.vc);paint();vinfo();if(!st.voice){st.voice=true;store.set('voice',true);paint()}speak('안녕! 나랑 같이 놀자')});
 $('#voiceBtn').onclick=()=>{st.voice=!st.voice;store.set('voice',st.voice);paint();S.click();speak('소리가 켜졌어요')};
 $('#resetBtn').onclick=()=>{$('#confP').textContent='지금 모은 별 '+st.stars+'개를 0개로 되돌릴까요?';$('#conf').classList.add('on');$('#confNo').focus()};
 $('#confNo').onclick=()=>$('#conf').classList.remove('on');
