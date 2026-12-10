@@ -96,6 +96,9 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 <main id="home" class="band">
  <div class="wrap">
   <div class="grid" id="tiles"></div>
+  <h2 class="sec">🏫 초등학교 준비해요 <span>5세 이음놀이</span></h2>
+  <p class="secp">초등학교 1학년 생활을 미리 만나 보는 놀이예요. 나이 단추와 상관없이 5세 수준으로 진행돼요.</p>
+  <div class="grid" id="tiles2"></div>
   <p class="note">선생님 안내: 나이 단추로 1·2세부터 5세까지 난이도가 바뀌며, 놀이마다 다섯 번을 해내면 별을 하나 받습니다. 음성과 효과음은 화면을 한 번 누른 뒤부터 나옵니다. 모은 별은 이 기기에만 저장되며, ‘별 초기화’로 0개로 되돌릴 수 있습니다.</p>
   <details class="note"><summary>동물 소리 출처</summary>실제 녹음 소리를 사용했습니다(Freesound, OpenGameArt; AntumDeluge 사운드 팩 정리). 고양이: blimp66 <a href="https://freesound.org/s/397661/">freesound.org/s/397661</a> (CC BY 3.0), 돼지: yottasounds <a href="https://freesound.org/s/174615/">freesound.org/s/174615</a> (CC BY 3.0). 강아지 ivolipa, 소 JosephSardin, 닭 poorenglishjuggler, 개구리 kayceemixer, 오리 DrMaysta, 양 mikewest, 말 foxen10, 쥐 AntumDeluge, 사자 felix.blume, 벌 DrDufus: CC0. 길이·음량을 다듬어 사용했습니다.</details>
  </div>
@@ -147,6 +150,12 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 .g-rice .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;max-width:640px;margin-inline:auto}.g-rice .opt{min-width:0;min-height:64px;padding:6px;font-size:clamp(30px,6vw,44px)}
 @media(min-width:760px){.g-rice .opts{grid-template-columns:repeat(8,minmax(0,1fr));max-width:900px}}
 @media(max-width:600px){.g-rice ~ .q,.stage:has(.g-rice) .q{margin-bottom:8px}.stage:has(.g-rice){padding:12px;min-height:0}}
+.sec{font-family:"Gowun Dodum",sans-serif!important;font-size:clamp(22px,3.4vw,34px);margin:34px 0 4px;-webkit-text-stroke:.03em currentColor}.sec span{font-size:.55em;background:var(--coral);color:#fff;border-radius:999px;padding:3px 12px;vertical-align:middle;-webkit-text-stroke:0;margin-left:6px}
+.secp{margin:0 0 14px;color:var(--soft);font-weight:400}
+.slots{display:flex;justify-content:center;gap:10px;margin-bottom:6px}.slots b{width:62px;height:62px;border-radius:18px;border:3px dashed var(--woodD);display:grid;place-items:center;font-size:32px;color:var(--soft);font-family:"Gowun Dodum"}.slots b.ok{border-style:solid;border-color:var(--sun);background:var(--bg2)}
+.opts.col{flex-direction:column;align-items:center}
+.opt.txt{width:min(100%,460px);min-height:62px;flex-direction:row;justify-content:flex-start;gap:10px;font-size:clamp(18px,2.6vw,24px)!important;text-align:left;padding:10px 18px}
+.clockw{text-align:center}.clock{width:min(260px,62vw);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
 .go{font-family:"Nanum Gothic";font-weight:800;font-size:clamp(20px,3vw,28px)}
 </style>
 <section class="play band" id="play"><div class="wrap">
@@ -305,6 +314,27 @@ const EMO=[['😊','기쁜','선물을 받았어요'],['😢','슬픈','아이�
 const MIR=['🐟','🐌','🦆','🐘','🚗','🐢','🦒','🐇','🐕','🚂','🦖','🐿️'];
 const UNITS=[[0,1],[0,0,1],[0,1,1],[0,1,2],[0,0,1,1],[0,1,2,3]];
 const CH=[['jiho','지호'],['seoa','서아'],['minho','민호'],['haneul','하늘'],['jua','주아'],['panpan','판판'],['coco','코코'],['rai','라이'],['owl','부엉이 선생님'],['fairy','별요정']];
+/* 5세 이음놀이 자료 */
+const BAGY=[['✏️','연필'],['📓','공책'],['📒','알림장'],['🥿','실내화'],['🖍️','크레파스'],['📚','교과서'],['🥤','물병']];
+const BAGN=[['🧸','곰 인형'],['🎮','게임기'],['🍭','사탕'],['🎈','풍선'],['🪀','요요'],['📺','텔레비전']];
+const DAY=[{t:'아침에 일어났어요',s:[['⏰','일어나요'],['🪥','이를 닦아요'],['🍚','아침밥을 먹어요'],['🎒','가방 메고 학교에 가요']]},
+ {t:'점심시간이에요',s:[['🧼','손을 씻어요'],['🚶','줄을 서요'],['🍱','골고루 먹어요'],['🧺','식판을 정리해요']]},
+ {t:'공부 시간이에요',s:[['🔔','종이 울려요'],['🪑','자리에 앉아요'],['🙋','손 들고 말해요'],['✏️','공책에 써요']]},
+ {t:'쉬는 시간이에요',s:[['🚻','화장실에 다녀와요'],['💧','물을 마셔요'],['📚','다음 시간 책을 꺼내요'],['🪑','자리에 앉아 기다려요']]},
+ {t:'학교가 끝났어요',s:[['📒','알림장을 써요'],['🎒','가방을 챙겨요'],['🙇','선생님께 인사해요'],['🏠','안전하게 집에 가요']]}];
+const PLACE=[['🍽️','급식실','배가 고파요. 점심을 먹으러'],['🩹','보건실','넘어져서 무릎이 아파요.'],['📚','도서관','재미있는 책을 빌리고 싶어요.'],['🚻','화장실','쉬가 마려워요.'],['⚽','운동장','친구들과 공을 차고 놀고 싶어요.'],['🏫','교실','선생님과 공부할 시간이에요.']];
+const DICT=[['🏫','학교',['학꾜','하교']],['🎈','풍선',['풍썬','퐁선']],['🧦','양말',['얌말','양멀']],['🐿️','다람쥐',['다남쥐','다람지']],['⛄','눈사람',['눈싸람','눔사람']],['🦒','기린',['기릴','길인']],['🌳','나무',['나므','너무']],['🍎','사과',['사가','서과']],['🪑','의자',['으자','이자']],['🍞','빵',['방','팡']],['🌙','달님',['달림','달닝']],['🧸','곰인형',['고민형','곰이녕']]];
+const PROM=[{s:'수업 시간에 선생님께 말하고 싶어요.',o:['🙋 손을 들고 기다려요','📢 큰 소리로 불러요','🏃 선생님께 달려가요'],w:'손을 들고 기다리면 선생님이 불러 주세요'},
+ {s:'복도에서는 어떻게 다닐까요?',o:['🚶 사뿐사뿐 걸어요','🏃 신나게 뛰어요','🤸 친구를 밀며 가요'],w:'복도에서는 천천히 걸어요'},
+ {s:'수업 중에 화장실이 급해요.',o:['🙋 선생님께 말씀드려요','🤫 몰래 나가요','😣 끝날 때까지 참아요'],w:'급할 때는 선생님께 말씀드리면 돼요'},
+ {s:'모르는 어른이 사탕을 주며 따라오래요.',o:['✋ "싫어요!" 하고 어른께 알려요','🍭 사탕 받고 따라가요','🤐 아무에게도 말 안 해요'],w:'싫어요! 하고 선생님이나 부모님께 알려요'},
+ {s:'친구가 넘어져서 울고 있어요.',o:['🤝 "괜찮니?" 하고 도와줘요','😆 보고 웃어요','🙈 못 본 척해요'],w:'괜찮니? 하고 도와주는 멋진 친구예요'},
+ {s:'급식을 다 먹었어요.',o:['🧺 식판을 정리해요','🏃 그냥 놀러 가요','🍱 식판을 두고 가요'],w:'다 먹은 식판은 스스로 정리해요'},
+ {s:'학교가 끝나고 집에 가요.',o:['🚦 정해진 길로 바로 가요','🏪 혼자 가게에 들러요','🚗 모르는 차를 타요'],w:'정해진 길로 바로 집에 가요'}];
+const HN=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
+function clockSvg(h,m){const ha=((h%12)+m/60)*30,ma=m*6;let n='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;n+=`<text x="${100+72*Math.sin(a)}" y="${100-72*Math.cos(a)+8}" text-anchor="middle" font-size="22" font-family="Gowun Dodum,sans-serif" fill="#4a2f1c">${i}</text>`}
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?88:84;n+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+92*Math.sin(a)}" y2="${100-92*Math.cos(a)}" stroke="#8a6a4c" stroke-width="${i%5?1:2.5}"/>`}
+ return `<svg viewBox="0 0 200 200" class="clock" aria-label="시계"><circle cx="100" cy="100" r="97" fill="#fffdf7" stroke="#f2674f" stroke-width="6"/>${n}<line x1="100" y1="100" x2="${100+46*Math.sin(ha*Math.PI/180)}" y2="${100-46*Math.cos(ha*Math.PI/180)}" stroke="#4a2f1c" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+70*Math.sin(ma*Math.PI/180)}" y2="${100-70*Math.cos(ma*Math.PI/180)}" stroke="#2f7de1" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#f2674f"/></svg>`}
 let g1={};
 const pile=(n,e)=>`<div class="pile">${Array.from({length:n},()=>`<i>${e}</i>`).join('')}</div>`;
 const games=[
@@ -413,9 +443,37 @@ const games=[
  const O=st.lv===3?[{k:'run',l:'🏃 바로 뛰어가요'},{k:'go',l:'🙋 손 들고 살피며 건너요'},{k:'stop',l:'✋ 멈춰서 기다려요'}]:[{k:'go',l:'🚶 건너요'},{k:'stop',l:'✋ 멈춰요'}];
  const right=s==='g'?'go':'stop';
  opts(O,x=>`<span class="go">${x.l}</span>`,x=>x.k===right,(x,b)=>{b.classList.add('yes');if(right==='go'){S.walk();ok('초록불! 손을 들고 왼쪽 오른쪽 살피며 건너요',2300)}else{S.honk();ok({r:'빨간불! 멈춰서 기다려요',b:'깜빡이면 건너지 않고 다음 초록불을 기다려요',c:'초록불이어도 자동차가 오면 멈춰요'}[s],2500)}},
-  x=>x.k==='run'?'뛰면 위험해요. 손을 들고 살피며 걸어요':right==='go'?'초록불이에요. 좌우를 살피고 건너요':'멈춰야 해요. 자동차가 지나갈 수 있어요')}}
+  x=>x.k==='run'?'뛰면 위험해요. 손을 들고 살피며 걸어요':right==='go'?'초록불이에요. 좌우를 살피고 건너요':'멈춰야 해요. 자동차가 지나갈 수 있어요')}},
+/* ── 5세 이음놀이: 초등학교 준비 ── */
+{id:'bag',ieum:1,bg:'school',ch:'jiho',t:'책가방 챙기기',tag:'5세 이음 · 스스로',d:'지호와 학교 준비물',win:'스스로 척척 1학년 준비 끝!',round(){
+ const need=shuf(BAGY).slice(0,3),not=shuf(BAGN).slice(0,3);let got=0;ask('학교 갈 가방에 넣을 것 3개를 골라요');
+ add('🎒','big');opts(shuf([...need,...not]),x=>`${x[0]}<small>${x[1]}</small>`,x=>need.includes(x),(x,b)=>{if(b.classList.contains('yes'))return;b.classList.add('yes');S.tok();got++;if(got>=3)ok('가방 준비 끝! 스스로 챙겼어요')},x=>x[1]+'은 집에 두고 가요')}},
+{id:'day',ieum:1,bg:'spring',ch:'seoa',t:'1학년의 하루',tag:'5세 이음 · 생활 순서',d:'서아와 하루 순서',win:'하루 순서 척척박사!',init(){g1.d=shuf(DAY)},round(r){
+ const d=g1.d[r];let nx=0;ask(d.t+', 무엇부터 할까요? 차례로 눌러요');
+ const slot=add(d.s.map((_,i)=>`<b>${i+1}</b>`).join(''),'slots');
+ const o=add(shuf(d.s.map((x,i)=>({x,i}))).map(v=>`<button class="opt txt" data-i="${v.i}">${v.x[0]} ${v.x[1]}</button>`).join(''),'opts col');
+ o.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('yes'))return;const i=+b.dataset.i;if(i!==nx){no(b,'그 전에 할 일이 있어요');return}
+  b.classList.add('yes');slot.children[nx].textContent=d.s[nx][0];slot.children[nx].classList.add('ok');S.tick(nx*2);speak(d.s[nx][1]);nx++;if(nx>=d.s.length)T(()=>ok('차례차례 잘했어요!'),600)})}},
+{id:'place',ieum:1,bg:'school',ch:'minho',t:'학교 곳곳 탐험',tag:'5세 이음 · 학교 공간',d:'민호와 학교 둘러보기',win:'학교 길잡이!',init(){g1.p=shuf(PLACE)},round(r){
+ const p=g1.p[r];ask(p[2]+' 어디로 갈까요?');
+ opts(pickN(p,PLACE,4),x=>`${x[0]}<small>${x[1]}</small>`,x=>x===p,(x,b)=>{b.classList.add('yes');ok(js(p[1],'으로','로')+' 가요!')},x=>js(x[1],'은','는')+' 다른 일을 하는 곳이에요')}},
+{id:'clock',ieum:1,bg:'art',ch:'coco',t:'몇 시일까요?',tag:'5세 이음 · 시계',d:'코코와 시계 읽기',win:'시계 박사!',round(){
+ const h=1+R(12),m=R(2)?30:0,lab=(h,m)=>h+'시'+(m?' 30분':''),say=(h,m)=>HN[h]+' 시'+(m?' 삼십 분':'');
+ const c={h,m};let pool=[c,{h,m:m?0:30},{h:h%12+1,m},{h:(h+10)%12+1,m}];if(!m)pool[3]={h:12,m:h%12===0?30:0};
+ const seen=new Set(),ch=pool.filter(x=>{const k=x.h+'-'+x.m;if(seen.has(k))return false;seen.add(k);return true});
+ ask('시계는 몇 시를 가리키나요?');add(clockSvg(h,m),'clockw');
+ opts(shuf(ch),x=>`<span class="go">${lab(x.h,x.m)}</span>`,x=>x===c,(x,b)=>{b.classList.add('yes');ok(say(h,m)+'! 맞아요')},()=>m?'긴바늘이 6을 가리키면 30분이에요':'긴바늘이 12를 가리키면 정각이에요')}},
+{id:'dict',ieum:1,bg:'school',ch:'owl',t:'받아쓰기 놀이',tag:'5세 이음 · 바른 글자',d:'부엉이 선생님과 받아쓰기',win:'받아쓰기 백 점!',init(){g1.w=shuf(DICT)},round(r){
+ const w=g1.w[r],say=()=>speak(w[1]+'. '+js(w[1],'을','를')+' 바르게 쓴 것을 골라요');$('#q').textContent='듣고 바르게 쓴 글자를 골라요';say();
+ add(w[0],'big');const b=add('<button class="say">🔊 다시 듣기</button>');b.firstChild.onclick=()=>{S.click();say()};
+ opts(shuf([w[1],...w[2]]),x=>`<span class="wd">${x}</span>`,x=>x===w[1],(x,bt)=>{bt.classList.add('yes');ok(w[1]+'! 바르게 썼어요')},()=>'소리를 다시 잘 들어 봐요')}},
+{id:'promise',ieum:1,bg:'school',ch:'rai',t:'학교 약속 지키기',tag:'5세 이음 · 함께 생활',d:'라이와 학교 약속',win:'약속 잘 지키는 1학년!',init(){g1.k=shuf(PROM)},round(r){
+ const k=g1.k[r];ask(k.s);
+ opts(shuf(k.o.map((t,i)=>({t,i}))),x=>`<span class="go">${x.t}</span>`,x=>x.i===0,(x,b)=>{b.classList.add('yes');ok(k.w,2300)},()=>'친구와 내가 모두 안전하고 기분 좋은 방법을 생각해 봐요','txt')}}
+
 ];
-$('#tiles').innerHTML=games.map(g=>`<button class="tile" data-go="${g.id}"><div class="pic" style="background-image:url(bg_${g.bg}.webp)"><img src="ch_${g.ch}.webp" alt=""></div><h3>${g.t}</h3><span>${g.d}</span></button>`).join('');
+$('#tiles').innerHTML=games.filter(g=>!g.ieum).map(g=>`<button class="tile" data-go="${g.id}"><div class="pic" style="background-image:url(bg_${g.bg}.webp)"><img src="ch_${g.ch}.webp" alt=""></div><h3>${g.t}</h3><span>${g.d}</span></button>`).join('');
+$('#tiles2').innerHTML=games.filter(g=>g.ieum).map(g=>`<button class="tile" data-go="${g.id}"><div class="pic" style="background-image:url(bg_${g.bg}.webp)"><img src="ch_${g.ch}.webp" alt=""></div><h3>${g.t}</h3><span>${g.d}</span></button>`).join('');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.click();location.hash=b.dataset.go});
 
 function route(){const g=games.find(x=>x.id===location.hash.slice(1));stopAll();$('#yay').classList.remove('on');
