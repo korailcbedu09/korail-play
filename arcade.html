@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코레일 친구들 오락실</title>
-<meta name="claude:search" content="만 2세부터 만 5세까지 연령별로 15가지씩, 모두 60가지 놀이가 들어 있는 레트로 오락실 놀이 사이트입니다. 오락기를 골라 다섯 판을 하면 별을 하나 받습니다. 핑퐁, 메모리 카드, 벽돌 깨기, 인형 뽑기, 미로, 리듬, 코딩 놀이가 있고 픽셀 그림과 8비트 소리, 음성 안내가 나옵니다. 유아 게임, 어린이집 놀이마당 시즌 2.">
+<meta name="claude:search" content="2세부터 5세까지 연령별 놀이 15가지씩과 5세 이음교육 놀이 6가지, 모두 66가지가 들어 있는 레트로 오락실 놀이 사이트입니다. 오락기를 골라 다섯 판을 하면 별을 하나 받습니다. 핑퐁, 메모리 카드, 벽돌 깨기, 인형 뽑기, 미로, 리듬, 코딩 놀이가 있고 픽셀 그림과 8비트 소리, 음성 안내가 나옵니다. 유아 게임, 어린이집 놀이마당 시즌 2.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
 <meta property="og:title" content="코레일 친구들♡ 오락실">
-<meta property="og:description" content="놀이마당 시즌 2 · 만 2~5세 새 놀이 60가지">
+<meta property="og:description" content="놀이마당 시즌 2 · 2~5세 새 놀이 66가지">
 <meta property="og:url" content="https://korail-play.vercel.app/arcade.html">
 <meta property="og:image" content="https://korail-play.vercel.app/og_arcade.jpg">
 <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 #hero{width:100%;height:clamp(104px,20vw,190px);margin-top:6px}
 </style>
 <header id="sign" class="wrap">
- <div class="board"><i class="bulbs"></i><i class="bulbs b"></i><h1>코레일 친구들♡ 오락실</h1><p>놀이마당 시즌 2, 새 놀이 60가지</p></div>
+ <div class="board"><i class="bulbs"></i><i class="bulbs b"></i><h1>코레일 친구들♡ 오락실</h1><p>놀이마당 시즌 2, 새 놀이 66가지</p></div>
  <canvas id="hero" role="img" aria-label="공룡, 로봇, 꼬마 유령, 외계인 친구들이 오락기 앞에서 노는 픽셀 그림"></canvas>
 </header>
 <style>
@@ -60,8 +60,8 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
  <button id="vf">여자 목소리</button><button id="vm">남자 목소리</button><button id="vx">목소리 끄기</button><button id="mu">배경 음악</button><b id="sc"></b><button id="rs">별 초기화</button><a href="./">시즌 1 놀이마당으로</a>
 </div>
 <style>
-#cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px) clamp(8px,2vw,24px);padding-block:14px 40px}
-@media(min-width:900px){#cabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px) clamp(8px,2vw,24px);padding-block:14px 40px}
+@media(min-width:900px){.cabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .cab{position:relative;display:flex;flex-direction:column;background:var(--age);border:3px solid var(--ink);box-shadow:inset 4px 0 0 rgba(255,255,255,.35),inset -4px 0 0 rgba(28,18,48,.25),0 6px 0 var(--ink);transition:transform .08s;text-align:center;color:var(--ink)}
 .cab:hover{transform:translateY(-4px)}.cab:active{transform:translateY(4px)}
 .cab .scr{margin:9px 9px 0;border:4px solid var(--ink);background:var(--ink)}
@@ -73,7 +73,13 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 @media(max-width:600px){.cab small{display:none}.cab strong{padding-bottom:8px}.set button,.set b,.set a{font-size:14px;padding:4px 9px}}
 .cab em{position:absolute;top:-9px;right:-6px;font-style:normal;font-weight:700;font-size:15px;background:var(--cream);border:3px solid var(--ink);padding:0 6px}
 </style>
-<section class="wrap" id="cabs" aria-label="놀이 고르기"></section>
+<section class="wrap cabs" id="cabs" aria-label="놀이 고르기"></section>
+<style>
+#ieum h2{margin:0;padding:12px 16px;background:var(--blu);border:4px solid var(--ink);text-align:center;font-size:clamp(20px,4.4vw,32px);line-height:1.2}
+#ieum h2 small{display:block;font-size:clamp(14px,2.2vw,18px);font-weight:400;margin-top:4px}
+@media(min-width:900px){#icabs.cabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<section class="wrap" id="ieum" aria-label="이음교육 놀이" hidden><h2>이음교육 놀이<small>초등학교 갈 준비를 해요</small></h2><div class="cabs" id="icabs"></div></section>
 </main>
 
 <style>
@@ -109,6 +115,7 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 <script src="games3.js"></script>
 <script src="games4.js"></script>
 <script src="games5.js"></script>
+<script src="games_ieum.js"></script>
 <script>
 const $=i=>document.getElementById(i),AGEC={2:'--yel',3:'--org',4:'--tea',5:'--blu'};
 let age=store.get('age',2);
@@ -126,8 +133,8 @@ function hero(t){const c=$('hero'),w=c.clientWidth;if(!w)return;const s=Math.max
  const cs=['yel','org','tea','blu'],fr=['dino','robot','ghost','alien'],n=Math.max(4,Math.floor(q/52));for(let i=0;i<n;i++){const x=(i+.5)*q/n;cab(x-25,cs[i%4],i);spr(fr[i%4],x+14,fl-10-Math.abs(Math.sin(t*3+i*1.3))*4,1)}cx=o}
 function draws(){$('sc').textContent='모은 별 '+Object.values(stars).reduce((a,b)=>a+b,0)+'개'}
 function home(){document.documentElement.style.setProperty('--age','var('+AGEC[age]+')');
- $('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:var(${AGEC[a]})">만 ${a}세</button>`).join('');[2,3,4,5].forEach(a=>$('a'+a).onclick=()=>{audio();sfx('coin');age=a;store.set('age',a);home();$('a'+a).focus({preventScroll:true})});
- const L=GAMES.filter(g=>g.age===age);$('cabs').innerHTML=L.map(g=>`<button class="cab" id="g-${g.id}"><span class="scr"><canvas></canvas></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`).join('');
+ $('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:var(${AGEC[a]})">${a}세</button>`).join('');[2,3,4,5].forEach(a=>$('a'+a).onclick=()=>{audio();sfx('coin');age=a;store.set('age',a);home();$('a'+a).focus({preventScroll:true})});
+ const L=GAMES.filter(g=>g.age===age);const card=g=>`<button class="cab" id="g-${g.id}"><span class="scr"><canvas></canvas></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`;$('cabs').innerHTML=L.filter(g=>!g.ieum).map(card).join('');const I=L.filter(g=>g.ieum);$('ieum').hidden=!I.length;$('icabs').innerHTML=I.map(card).join('');
  L.forEach(g=>{const b=$('g-'+g.id);icon(b.querySelector('canvas'),g);b.onclick=()=>enter(g)});draws();sets()}
 function sets(){for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).setAttribute('aria-pressed',opt.voice===v);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
 let unlocked=0,pos=0;function unlock(){audio();if(!unlocked&&'speechSynthesis'in window){unlocked=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
