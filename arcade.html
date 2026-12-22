@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코레일 친구들 오락실</title>
-<meta name="claude:search" content="2세부터 5세까지 연령별 놀이 15가지씩과 5세 이음교육 놀이 6가지, 모두 66가지가 들어 있는 레트로 오락실 놀이 사이트입니다. 오락기를 골라 다섯 판을 하면 별을 하나 받습니다. 핑퐁, 메모리 카드, 벽돌 깨기, 인형 뽑기, 미로, 리듬, 코딩 놀이가 있고 픽셀 그림과 8비트 소리, 음성 안내가 나옵니다. 유아 게임, 어린이집 놀이마당 시즌 2.">
+<meta name="claude:search" content="2세부터 5세까지 연령별 놀이 15가지씩과 5세 이음교육 놀이 6가지, 모두 66가지가 들어 있는 레트로 오락실 놀이 사이트입니다. 오락기를 골라 다섯 판을 하면 별을 하나 받습니다. 핑퐁, 메모리 카드, 벽돌 깨기, 인형 뽑기, 미로, 리듬, 코딩 놀이가 있고 픽셀 그림과 8비트 소리, 음성 안내가 나오며, 놀이를 고르는 화면에는 놀이마다 실물 사진이 있습니다. 유아 게임, 어린이집 놀이마당 시즌 2.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
 <meta property="og:title" content="코레일 친구들♡ 오락실">
@@ -65,7 +65,7 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 .cab{position:relative;display:flex;flex-direction:column;background:var(--age);border:3px solid var(--ink);box-shadow:inset 4px 0 0 rgba(255,255,255,.35),inset -4px 0 0 rgba(28,18,48,.25),0 6px 0 var(--ink);transition:transform .08s;text-align:center;color:var(--ink)}
 .cab:hover{transform:translateY(-4px)}.cab:active{transform:translateY(4px)}
 .cab .scr{margin:9px 9px 0;border:4px solid var(--ink);background:var(--ink)}
-.cab canvas{width:100%;height:auto}
+.cab img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .cab .deck{height:20px;margin:6px 4px 0;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:7px}
 .cab .deck i{width:9px;height:9px;background:var(--red)}.cab .deck i:nth-child(1){width:5px;height:15px;background:var(--cream);margin-right:8px;border-top:6px solid var(--red)}.cab .deck i:nth-child(3){background:var(--tea)}
 .cab strong{font-size:clamp(14px,2.2vw,19px);line-height:1.25;padding:8px 6px 0;flex:1;display:grid;place-content:center;min-height:2.9em}
@@ -80,6 +80,12 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 @media(min-width:900px){#icabs.cabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <section class="wrap" id="ieum" aria-label="이음교육 놀이" hidden><h2>이음교육 놀이<small>초등학교 갈 준비를 해요</small></h2><div class="cabs" id="icabs"></div></section>
+<style>
+#cred{padding-bottom:36px;font:14px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif}#cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline}#cred a{color:var(--yel)}#cred p{margin:0 0 8px}
+</style>
+<details class="wrap" id="cred"><summary>사진 출처</summary>
+<p>사진은 모두 위키미디어 공용(Wikimedia Commons)에서 가져와 크기에 맞게 잘라 썼습니다. 아래에 적은 것을 뺀 나머지는 저작권자가 권리를 내려놓은 사진(CC0)이거나 퍼블릭 도메인입니다.</p>
+<p>스스로 급식판: 570cjk, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko">CC BY-SA 3.0</a>. 통통 핑퐁: Santeri Viinamäki, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>. 흔들흔들 탑 쌓기: 3steph14, CC BY-SA 4.0. 가위바위보 작전: Sertion, CC BY-SA 3.0, 세 장을 한 장으로 모음. 로봇 길 안내: Thomas Quine, <a href="https://creativecommons.org/licenses/by/2.0/deed.ko">CC BY 2.0</a>. 밀어라 그림판: Micha L. Rieser. 자른 사진에도 원래 사진과 같은 조건이 적용됩니다.</p></details>
 </main>
 
 <style>
@@ -123,10 +129,6 @@ const ui={msg(t){$('ms').textContent=t},lamp(n){[...$('lamps').children].forEach
  clear(){const c=$('wc').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,72,72);const s=getSpr('trophy');c.drawImage(s,(72-s.width*2)/2,(72-s.height*2)/2,s.width*2,s.height*2);$('wt').textContent=cur.win;$('wp').textContent='별 하나를 받았어요. 이 놀이에서 모은 별: '+stars[cur.id]+'개';$('win').hidden=false;$('wn').focus({preventScroll:true})}};
 cv=$('cv');cx=cv.getContext('2d');
 
-function icon(c,g){c.width=80;c.height=60;const o=cx,w=W,h=H;W=80;H=60;cx=c.getContext('2d');cx.imageSmoothingEnabled=false;
- const b={sky:['#5cb8e8','#8cd8f0'],field:['#60bc58','#8cd878'],sea:['#2f86c8','#48b0d8'],space:['#241650','#3a2470'],night:['#1c2458','#30387c'],snow:['#a8c8ec','#d0e4f8'],room:['#f0c880','#f8dca0'],kitchen:['#bfe4d8','#d8f0e8'],desert:['#f0a860','#f8c888'],stadium:['#3f9f50','#57b860'],road:['#606880','#707890'],lab:['#28405c','#345474'],arcade:['#7a2868','#8c3478'],paper:['#f0b858','#f8cc78']}[g.bg];
- rect(0,0,80,60,b[0]);for(let i=0;i<8;i++)for(let j=0;j<6;j++)if((i+j)%2)rect(i*10,j*10,10,10,b[1]);
- const[a,p,q]=g.ic,s=n=>getSpr(n).height>30||getSpr(n).width>40?.9:1;if(q)spr(q,64,17,.8);if(p)spr(p,62,43,.9);const m=getSpr(a);spr(a,27,31,Math.min(1.7,48/m.width,52/m.height));cx=o;W=w;H=h}
 function hero(t){const c=$('hero'),w=c.clientWidth;if(!w)return;const s=Math.max(1,Math.round(c.clientHeight/62)),q=Math.ceil(w/s),h=Math.ceil(c.clientHeight/s);if(c.width!==q||c.height!==h){c.width=q;c.height=h}
  const o=cx;cx=c.getContext('2d');cx.imageSmoothingEnabled=false;cx.clearRect(0,0,q,h);const fl=h-13;for(let x=0;x<q;x+=12)for(let y=0;y<2;y++)rect(x,fl+y*7,12,7,(x/12+y)%2?'#fff4dc':'#25a89c');rect(0,fl,q,1,'ink');
  const cab=(x,c,k)=>{panel(x,fl-46,26,50,c);panel(x+3,fl-41,20,17,'#1c1230');const b=Math.floor(t*3+k)%4;rect(x+6+b*3,fl-37+(k%3)*2,4,4,['yel','#ffffff','pnk','sky'][k%4]);rect(x+6,fl-29,14,2,'tea');rect(x+3,fl-21,20,5,'#3a2c58');rect(x+7,fl-23,2,4,'red');rect(x+14,fl-20,3,2,'yel')};
@@ -134,8 +136,8 @@ function hero(t){const c=$('hero'),w=c.clientWidth;if(!w)return;const s=Math.max
 function draws(){$('sc').textContent='모은 별 '+Object.values(stars).reduce((a,b)=>a+b,0)+'개'}
 function home(){document.documentElement.style.setProperty('--age','var('+AGEC[age]+')');
  $('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:var(${AGEC[a]})">${a}세</button>`).join('');[2,3,4,5].forEach(a=>$('a'+a).onclick=()=>{audio();sfx('coin');age=a;store.set('age',a);home();$('a'+a).focus({preventScroll:true})});
- const L=GAMES.filter(g=>g.age===age);const card=g=>`<button class="cab" id="g-${g.id}"><span class="scr"><canvas></canvas></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`;$('cabs').innerHTML=L.filter(g=>!g.ieum).map(card).join('');const I=L.filter(g=>g.ieum);$('ieum').hidden=!I.length;$('icabs').innerHTML=I.map(card).join('');
- L.forEach(g=>{const b=$('g-'+g.id);icon(b.querySelector('canvas'),g);b.onclick=()=>enter(g)});draws();sets()}
+ const L=GAMES.filter(g=>g.age===age);const card=g=>`<button class="cab" id="g-${g.id}"><span class="scr"><img src="ph_${g.id}.jpg" alt="" width="400" height="300" loading="lazy"></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`;$('cabs').innerHTML=L.filter(g=>!g.ieum).map(card).join('');const I=L.filter(g=>g.ieum);$('ieum').hidden=!I.length;$('icabs').innerHTML=I.map(card).join('');
+ L.forEach(g=>{const b=$('g-'+g.id);b.onclick=()=>enter(g)});draws();sets()}
 function sets(){for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).setAttribute('aria-pressed',opt.voice===v);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
 let unlocked=0,pos=0;function unlock(){audio();if(!unlocked&&'speechSynthesis'in window){unlocked=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
 function enter(g){unlock();if($('play').hidden)pos=scrollY;$('win').hidden=true;$('play').hidden=false;$('home').hidden=true;$('ti').textContent=g.t;startGame(g)}
