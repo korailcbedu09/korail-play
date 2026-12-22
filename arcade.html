@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코레일 친구들 오락실</title>
+<meta name="claude:search" content="만 2세부터 만 5세까지 연령별로 15가지씩, 모두 60가지 놀이가 들어 있는 레트로 오락실 놀이 사이트입니다. 오락기를 골라 다섯 판을 하면 별을 하나 받습니다. 핑퐁, 메모리 카드, 벽돌 깨기, 인형 뽑기, 미로, 리듬, 코딩 놀이가 있고 픽셀 그림과 8비트 소리, 음성 안내가 나옵니다. 유아 게임, 어린이집 놀이마당 시즌 2.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
+<meta property="og:title" content="코레일 친구들♡ 오락실">
+<meta property="og:description" content="놀이마당 시즌 2 · 만 2~5세 새 놀이 60가지">
+<meta property="og:url" content="https://korail-play.vercel.app/arcade.html">
+<meta property="og:image" content="https://korail-play.vercel.app/og_arcade.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+/* 80년대 오락실: 자두색 벽, 크림색 글씨, 연령마다 다른 색 오락기 */
+@font-face{font-family:Galmuri;src:url(galmuri.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Galmuri;src:url(galmuri-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--wall:#5c1a48;--wall2:#6c2456;--cream:#fff4dc;--ink:#1c1230;--red:#e8432e;--yel:#f8c030;--tea:#25a89c;--org:#f2842c;--blu:#3f7be0;--age:var(--yel)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--wall) conic-gradient(from 90deg at 50% 50%,transparent 75%,var(--wall2) 0) 0 0/32px 32px;color:var(--cream);font:16px/1.5 Galmuri,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+canvas{image-rendering:pixelated;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:0 max(14px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+#sign{padding-top:16px}
+.board{position:relative;background:var(--red);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px #ff7a55,inset 0 -10px 0 4px #b82c22,0 6px 0 var(--ink);padding:26px 30px 28px;text-align:center}
+.bulbs{position:absolute;inset:9px;pointer-events:none;border:8px dotted var(--yel)}
+.bulbs.b{border-color:#fff4dc;clip-path:inset(0);opacity:.0;animation:bl 1.6s steps(1) infinite}
+@keyframes bl{50%{opacity:.75}}
+h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;text-shadow:3px 3px 0 var(--ink)}
+.board p{margin:6px 0 0;font-size:clamp(14px,2.4vw,20px);color:#ffe9a8}
+#hero{width:100%;height:clamp(104px,20vw,190px);margin-top:6px}
+</style>
+<header id="sign" class="wrap">
+ <div class="board"><i class="bulbs"></i><i class="bulbs b"></i><h1>코레일 친구들♡ 오락실</h1><p>놀이마당 시즌 2, 새 놀이 60가지</p></div>
+ <canvas id="hero" role="img" aria-label="공룡, 로봇, 꼬마 유령, 외계인 친구들이 오락기 앞에서 노는 픽셀 그림"></canvas>
+</header>
+<style>
+.floor{background:var(--ink);border-block:4px solid var(--ink)}
+#ages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-block:12px}
+#ages button{background:#4b3a6e;border-bottom:6px solid #33264f;min-height:58px;font-weight:700;font-size:clamp(17px,3.6vw,26px);line-height:1.1}
+#ages button[aria-pressed=true]{background:var(--c);color:var(--ink);border-color:#fff4dc}
+.set{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding-block:14px 4px}
+.set button,.set b,.set a{color:var(--cream);text-decoration:none;background:#40103a;border:2px solid var(--cream);min-height:44px;padding:4px 12px;font-size:15px;font-weight:400;display:flex;align-items:center}
+.set button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.set b{border-color:var(--yel);color:var(--yel);font-weight:700}
+</style>
+<div class="floor"><div class="wrap" id="ages" role="group" aria-label="나이 고르기"></div></div>
+<div class="wrap set" role="group" aria-label="소리와 별">
+ <button id="vf">여자 목소리</button><button id="vm">남자 목소리</button><button id="vx">목소리 끄기</button><button id="mu">배경 음악</button><b id="sc"></b><button id="rs">별 초기화</button><a href="./">시즌 1 놀이마당으로</a>
+</div>
+<style>
+#cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px) clamp(8px,2vw,24px);padding-block:14px 40px}
+@media(min-width:900px){#cabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cab{position:relative;display:flex;flex-direction:column;background:var(--age);border:3px solid var(--ink);box-shadow:inset 4px 0 0 rgba(255,255,255,.35),inset -4px 0 0 rgba(28,18,48,.25),0 6px 0 var(--ink);transition:transform .08s;text-align:center;color:var(--ink)}
+.cab:hover{transform:translateY(-4px)}.cab:active{transform:translateY(4px)}
+.cab .scr{margin:9px 9px 0;border:4px solid var(--ink);background:var(--ink)}
+.cab canvas{width:100%;height:auto}
+.cab .deck{height:20px;margin:6px 4px 0;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:7px}
+.cab .deck i{width:9px;height:9px;background:var(--red)}.cab .deck i:nth-child(1){width:5px;height:15px;background:var(--cream);margin-right:8px;border-top:6px solid var(--red)}.cab .deck i:nth-child(3){background:var(--tea)}
+.cab strong{font-size:clamp(14px,2.2vw,19px);line-height:1.25;padding:8px 6px 0;flex:1;display:grid;place-content:center;min-height:2.9em}
+.cab small{font-size:13px;line-height:1.3;padding:0 4px 9px;display:block}
+@media(max-width:600px){.cab small{display:none}.cab strong{padding-bottom:8px}.set button,.set b,.set a{font-size:14px;padding:4px 9px}}
+.cab em{position:absolute;top:-9px;right:-6px;font-style:normal;font-weight:700;font-size:15px;background:var(--cream);border:3px solid var(--ink);padding:0 6px}
+</style>
+<section class="wrap" id="cabs" aria-label="놀이 고르기"></section>
+</main>
+
+<style>
+#play{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--age);z-index:5;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#top{display:flex;align-items:center;gap:10px;background:var(--red);border-bottom:4px solid var(--ink);padding:7px max(10px,2vw)}
+#top button,#pan button{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);min-height:44px;padding:0 12px;font-weight:700;white-space:nowrap}
+#top button:active,#pan button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#top h2{flex:1;margin:0;font-size:clamp(17px,3.4vw,30px);line-height:1.15;text-align:center;text-shadow:2px 2px 0 var(--ink)}
+#lamps{display:flex;gap:5px}#lamps i{width:clamp(12px,2vw,18px);aspect-ratio:1;background:#6c1a20;border:2px solid var(--ink)}#lamps i.on{background:var(--yel);box-shadow:0 0 0 2px #ffe9a8}
+#crt{position:relative;margin:10px max(8px,1.4vw);background:var(--ink);display:grid;place-content:center;overflow:hidden;box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px #3a2c58}
+#cv{touch-action:none;cursor:pointer}
+#crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.09) 0 1px,transparent 1px 4px)}
+#pan{display:flex;align-items:center;gap:12px;background:var(--ink);padding:9px max(12px,2vw)}
+#pan p{flex:1;margin:0;font-size:clamp(17px,2.9vw,27px);line-height:1.3;text-align:center;min-height:2.6em;display:grid;place-content:center}
+.pop{position:fixed;inset:0;z-index:9;display:grid;place-content:center;background:rgba(28,18,48,.82);padding:20px}
+.pop>div{background:var(--cream);color:var(--ink);border:5px solid var(--ink);box-shadow:0 0 0 5px var(--yel);padding:22px clamp(18px,4vw,44px);text-align:center;max-width:520px}
+.pop canvas{width:144px;height:144px;margin:0 auto}
+.pop h3{margin:8px 0 4px;font-size:clamp(24px,5vw,36px);line-height:1.2}.pop p{margin:0 0 16px;font-size:18px}
+.pop .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pop button{min-height:54px;padding:0 18px;font-weight:700;font-size:18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);background:#fff}.pop button.hot{background:var(--yel)}
+</style>
+<div id="play" hidden>
+ <div id="top"><button id="bk">나가기</button><h2 id="ti"></h2><div id="lamps" role="img" aria-label="다섯 판 가운데 끝낸 판"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div id="crt"><canvas id="cv" aria-label="놀이 화면"></canvas></div>
+ <div id="pan"><p id="ms" aria-live="polite"></p><button id="re">다시 듣기</button></div>
+</div>
+<div class="pop" id="win" hidden><div role="dialog" aria-label="놀이 완료"><canvas id="wc" width="72" height="72"></canvas><h3 id="wt"></h3><p id="wp"></p><div class="row"><button id="wa">한 번 더</button><button id="wn" class="hot">다음 놀이</button><button id="wh">오락실로</button></div></div></div>
+<div class="pop" id="ask" hidden><div role="dialog" aria-label="별 초기화"><h3>별을 모두 지울까요?</h3><p>지운 별은 되돌릴 수 없어요.</p><div class="row"><button id="an" class="hot">그대로 두기</button><button id="ay">모두 지우기</button></div></div></div>
+
+<script src="sprites.js"></script>
+<script src="engine.js"></script>
+<script src="games2.js"></script>
+<script src="games3.js"></script>
+<script src="games4.js"></script>
+<script src="games5.js"></script>
+<script>
+const $=i=>document.getElementById(i),AGEC={2:'--yel',3:'--org',4:'--tea',5:'--blu'};
+let age=store.get('age',2);
+const ui={msg(t){$('ms').textContent=t},lamp(n){[...$('lamps').children].forEach((e,i)=>e.classList.toggle('on',i<n))},
+ clear(){const c=$('wc').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,72,72);const s=getSpr('trophy');c.drawImage(s,(72-s.width*2)/2,(72-s.height*2)/2,s.width*2,s.height*2);$('wt').textContent=cur.win;$('wp').textContent='별 하나를 받았어요. 이 놀이에서 모은 별: '+stars[cur.id]+'개';$('win').hidden=false;$('wn').focus({preventScroll:true})}};
+cv=$('cv');cx=cv.getContext('2d');
+
+function icon(c,g){c.width=80;c.height=60;const o=cx,w=W,h=H;W=80;H=60;cx=c.getContext('2d');cx.imageSmoothingEnabled=false;
+ const b={sky:['#5cb8e8','#8cd8f0'],field:['#60bc58','#8cd878'],sea:['#2f86c8','#48b0d8'],space:['#241650','#3a2470'],night:['#1c2458','#30387c'],snow:['#a8c8ec','#d0e4f8'],room:['#f0c880','#f8dca0'],kitchen:['#bfe4d8','#d8f0e8'],desert:['#f0a860','#f8c888'],stadium:['#3f9f50','#57b860'],road:['#606880','#707890'],lab:['#28405c','#345474'],arcade:['#7a2868','#8c3478'],paper:['#f0b858','#f8cc78']}[g.bg];
+ rect(0,0,80,60,b[0]);for(let i=0;i<8;i++)for(let j=0;j<6;j++)if((i+j)%2)rect(i*10,j*10,10,10,b[1]);
+ const[a,p,q]=g.ic,s=n=>getSpr(n).height>30||getSpr(n).width>40?.9:1;if(q)spr(q,64,17,.8);if(p)spr(p,62,43,.9);const m=getSpr(a);spr(a,27,31,Math.min(1.7,48/m.width,52/m.height));cx=o;W=w;H=h}
+function hero(t){const c=$('hero'),w=c.clientWidth;if(!w)return;const s=Math.max(1,Math.round(c.clientHeight/62)),q=Math.ceil(w/s),h=Math.ceil(c.clientHeight/s);if(c.width!==q||c.height!==h){c.width=q;c.height=h}
+ const o=cx;cx=c.getContext('2d');cx.imageSmoothingEnabled=false;cx.clearRect(0,0,q,h);const fl=h-13;for(let x=0;x<q;x+=12)for(let y=0;y<2;y++)rect(x,fl+y*7,12,7,(x/12+y)%2?'#fff4dc':'#25a89c');rect(0,fl,q,1,'ink');
+ const cab=(x,c,k)=>{panel(x,fl-46,26,50,c);panel(x+3,fl-41,20,17,'#1c1230');const b=Math.floor(t*3+k)%4;rect(x+6+b*3,fl-37+(k%3)*2,4,4,['yel','#ffffff','pnk','sky'][k%4]);rect(x+6,fl-29,14,2,'tea');rect(x+3,fl-21,20,5,'#3a2c58');rect(x+7,fl-23,2,4,'red');rect(x+14,fl-20,3,2,'yel')};
+ const cs=['yel','org','tea','blu'],fr=['dino','robot','ghost','alien'],n=Math.max(4,Math.floor(q/52));for(let i=0;i<n;i++){const x=(i+.5)*q/n;cab(x-25,cs[i%4],i);spr(fr[i%4],x+14,fl-10-Math.abs(Math.sin(t*3+i*1.3))*4,1)}cx=o}
+function draws(){$('sc').textContent='모은 별 '+Object.values(stars).reduce((a,b)=>a+b,0)+'개'}
+function home(){document.documentElement.style.setProperty('--age','var('+AGEC[age]+')');
+ $('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:var(${AGEC[a]})">만 ${a}세</button>`).join('');[2,3,4,5].forEach(a=>$('a'+a).onclick=()=>{audio();sfx('coin');age=a;store.set('age',a);home();$('a'+a).focus({preventScroll:true})});
+ const L=GAMES.filter(g=>g.age===age);$('cabs').innerHTML=L.map(g=>`<button class="cab" id="g-${g.id}"><span class="scr"><canvas></canvas></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`).join('');
+ L.forEach(g=>{const b=$('g-'+g.id);icon(b.querySelector('canvas'),g);b.onclick=()=>enter(g)});draws();sets()}
+function sets(){for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).setAttribute('aria-pressed',opt.voice===v);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
+let unlocked=0,pos=0;function unlock(){audio();if(!unlocked&&'speechSynthesis'in window){unlocked=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
+function enter(g){unlock();if($('play').hidden)pos=scrollY;$('win').hidden=true;$('play').hidden=false;$('home').hidden=true;$('ti').textContent=g.t;startGame(g)}
+function leave(){stopGame();$('win').hidden=true;$('play').hidden=true;$('home').hidden=false;home();scrollTo(0,pos)}
+$('bk').onclick=leave;$('wh').onclick=leave;$('wa').onclick=()=>enter(cur);$('wn').onclick=()=>{const L=GAMES.filter(g=>g.age===cur.age);enter(L[(L.indexOf(cur)+1)%L.length])};
+$('re').onclick=()=>{if(!lock&&S.msg){ui.msg(S.msg);say(S.msg)}};
+for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).onclick=()=>{unlock();opt.voice=v;store.set('voice',v);sets();if(v==='x'){try{speechSynthesis.cancel()}catch(e){}}else say('안녕! 우리 같이 놀자!')};
+$('mu').onclick=()=>{unlock();sfx('tap');opt.music=!opt.music;store.set('music',opt.music);sets()};
+$('rs').onclick=()=>{$('ask').hidden=false;$('an').focus()};$('an').onclick=()=>$('ask').hidden=true;$('ay').onclick=()=>{stars={};store.set('stars',stars);$('ask').hidden=true;home()};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();try{cv.setPointerCapture(e.pointerId)}catch(x){}pDown(...at(e),e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(playing)pMove(...at(e),e.pointerId)});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>pUp(...at(e),e.pointerId));
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ask').hidden)$('ask').hidden=true;else if(playing)leave()}});
+new ResizeObserver(()=>{if(playing)resize()}).observe($('crt'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{speechSynthesis.cancel()}catch(e){}}});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setInterval(()=>{if(!$('home').hidden&&!document.hidden)hero(calm?0:performance.now()/1000)},140);
+function begin(d){home();hero(0);requestAnimationFrame(frame);const g=d&&GAMES.find(g=>g.id===d.g);if(g)enter(g)}
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({g:playing&&cur?cur.id:null}));
+if(hot&&hot.ready)hot.ready(begin);else begin(hot&&hot.data);
+</script>
+</body>
+</html>
