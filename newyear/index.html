@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>자개 새해 입체카드</title>
+<meta name="claude:search" content="자개공예 느낌의 새해 인사 입체카드 만들기. 표지를 누르면 한복 입은 아기 양 남매와 해, 산, 구름이 일어서고, 복주머니를 누르면 덕담이 나온다. 받는 사람과 내용, 보내는 사람을 적고 옻칠 색과 음악을 골라 카드 링크를 복사한다. Korean New Year pop-up greeting card maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="카드를 눌러 열어 보세요. 새해 복이 가득 들어 있어요.">
+<meta property="og:title" content="새해 인사 카드가 도착했어요">
+<meta property="og:description" content="카드를 눌러 열어 보세요. 새해 복이 가득 들어 있어요.">
+<meta property="og:image" content="https://korail-play.vercel.app/newyear/art/og.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap">
+<style>
+:root{color-scheme:dark;--lac:#120b10;--lac2:#2a1620;--ink:#fbf3ea;--gold:#e3bf7f;--red:#b3202c;--paper:#f8f0e2;--brown:#3a1f22;
+--nacre:linear-gradient(100deg,#fff6fb,#f6cfe0 18%,#cfe9f2 36%,#fdf6df 52%,#d9cdf3 68%,#c6efe2 84%,#fff6fb)}
+[data-lac=red]{--lac:#3d070f;--lac2:#6d101c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lac);color:var(--ink);font:17px/1.6 "Gowun Batang",AppleMyungjo,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #9fe3e0;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:60px 0 66px;background:radial-gradient(ellipse at 50% 38%,var(--lac2),var(--lac) 72%)}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#card{width:min(92vw,500px,calc((100svh - 130px)/1.55));container-type:inline-size;position:relative}
+.in{position:relative;height:153cqw}
+.stage{position:absolute;inset:0 0 auto;height:120cqw;perspective:190cqw;perspective-origin:50% 40%}
+.stage img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.back{position:absolute;inset:0 0 auto;height:107.5cqw;border-radius:2cqw;overflow:hidden;transform-origin:50% 100%;box-shadow:0 0 0 .5cqw var(--gold),0 0 0 2cqw #17090d,0 0 0 2.4cqw #b7925a,0 4cqw 9cqw #000a}
+.back::after{content:"";position:absolute;inset:0;border:1.5cqw solid;border-image:url(/newyear/art/nacre.webp) 30 stretch;opacity:.95}
+.floor{position:absolute;left:-4cqw;width:108cqw;top:97cqw;transform:rotateX(64deg);transform-origin:50% 40%}
+.p{position:absolute;transform-origin:50% 100%}
+.sun{width:47cqw;left:26.5cqw;top:24cqw}
+.sun::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(#ffd3cf88,#ffb8bd22 55%,#0000 70%)}
+.hills{width:100cqw;left:0;top:73cqw;height:34.5cqw;overflow:hidden}
+.bl,.br{width:26cqw;top:27cqw}.bl{left:1cqw;transform-origin:0 100%}.br{right:1cqw;transform-origin:100% 100%}
+.lamb{width:73cqw;left:14cqw;top:45.5cqw}
+.cl,.cr{width:49cqw;top:87cqw}.cl{left:-3cqw}.cr{right:-3cqw}
+.title{left:0;right:0;top:5.5cqw;text-align:center;font:10.4cqw/1.1 "Song Myung","Gowun Batang",serif;letter-spacing:-.02em;white-space:nowrap}
+.title span{background:var(--nacre) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .25cqw 0 #7d5a2c) drop-shadow(0 .8cqw 1.2cqw #000c);animation:sheen 9s linear infinite}
+.to{left:0;right:0;top:18.5cqw;text-align:center;font-weight:700;font-size:4.6cqw;line-height:1.3;color:#ffe9c4;text-shadow:0 .4cqw 1cqw #000}
+@keyframes sheen{to{background-position:-220% 0}}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,#0000 38%,#fff3 44%,#ffd9f4aa 48%,#c9fff4aa 52%,#fff3 57%,#0000 63%) 0 0/300% 100%;mix-blend-mode:overlay;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;background-position:var(--sx,100%) 0;animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,20%{background-position:120% 0}75%,100%{background-position:-40% 0}}
+/* 배경 움직임 */
+.sky{position:absolute;inset:0;overflow:hidden}
+.sky i{position:absolute;width:var(--w);height:var(--w);background:var(--c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw var(--t) ease-in-out var(--e) infinite}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+.sky .drift{position:absolute;left:0;width:var(--w);top:var(--y);opacity:var(--o);animation:drift var(--t) linear var(--e) infinite}
+@keyframes drift{from{transform:translateX(-60cqw)}to{transform:translateX(104cqw)}}
+.sky .fall{position:absolute;left:78cqw;top:7cqw;width:17cqw;height:.5cqw;border-radius:9cqw;background:linear-gradient(90deg,#fff,#ffe3b888 25%,#0000);transform:rotate(-28deg);opacity:0;animation:fall 9s ease-in 5s infinite}
+@keyframes fall{0%{opacity:0;transform:rotate(-28deg) translateX(8cqw)}2%{opacity:1}9%,100%{opacity:0;transform:rotate(-28deg) translateX(-68cqw)}}
+.wave{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(105deg,#0000 30%,#ffd9f488 42%,#fffc 50%,#bff8ea88 58%,#0000 70%) 0 0/300% 100%;mix-blend-mode:overlay;-webkit-mask:linear-gradient(#0000,#000 40%);mask:linear-gradient(#0000,#000 40%);animation:glint 8s ease-in-out infinite}
+.rays{position:absolute;inset:-48%;border-radius:50%;background:repeating-conic-gradient(#ffe2b066 0 7deg,#ffe2b000 13deg 24deg);-webkit-mask:radial-gradient(#000 30%,#0000 68%);mask:radial-gradient(#000 30%,#0000 68%);animation:turn 70s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.sun::before{animation:glow 4.5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.13);opacity:.65}}
+.hills>div{position:relative;width:110%;margin-left:-5%;animation:roll 11s ease-in-out infinite}
+@keyframes roll{0%,100%{transform:translateX(-2.6%)}50%{transform:translateX(2.6%)}}
+.bl img{transform-origin:0 60%;animation:sway 5s ease-in-out infinite}.br img{transform-origin:100% 60%;animation:sway 5.8s ease-in-out -2s infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(2.2deg)}}
+/* closed -> standing */
+.stage .p,.stage .back,.stage .floor{opacity:0}
+.open .back,.open .floor{opacity:1;transition:opacity .4s .25s}
+.pop{transform:rotateX(-88deg)}
+.open .p{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,1.5,.45,1) var(--d),opacity .25s var(--d)}
+.sun.p{transform:translateY(42cqw)}.open .sun.p{transition:transform 2.2s cubic-bezier(.2,.8,.3,1) 1s,opacity .4s .9s}
+.bl.p{transform:rotate(-70deg)}.br.p{transform:rotate(70deg)}
+.title.p,.to.p{transform:translateY(-4cqw)}
+.open .sun.p,.open .bl.p,.open .br.p,.open .title.p,.open .to.p{transform:none}
+.open .lamb .bob{animation:bob 3.6s ease-in-out 2.6s infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:rotate(1.1deg) scaleY(1.008)}}
+.open .cl .f{animation:fl 7s ease-in-out infinite}.open .cr .f{animation:fl 8s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateX(1.4cqw)}}
+#pouch{position:absolute;left:37%;top:41%;width:27%;height:32%;border:0;background:none;border-radius:50%;padding:0}
+#pouch::after{content:"눌러 보세요";position:absolute;left:50%;top:104%;transform:translateX(-50%);white-space:nowrap;background:#fff7e6;color:var(--red);font-size:3.3cqw;font-weight:700;line-height:1;padding:1.4cqw 2.6cqw;border-radius:9cqw;box-shadow:0 .6cqw 1.6cqw #0008;animation:nudge 1.5s ease-in-out infinite}
+#pouch.used::after{display:none}
+@keyframes nudge{50%{transform:translate(-50%,-1cqw)}}
+.msg{position:absolute;left:0;right:0;top:121.5cqw;height:31cqw;background:var(--paper);color:var(--brown);border-radius:2.4cqw;box-shadow:0 0 0 .5cqw var(--gold),0 2cqw 5cqw #0007;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;opacity:0;transform:translateY(6cqw);padding:1.5cqw 14cqw}
+.msg img{position:absolute;bottom:-6cqw;left:0;width:19cqw}.msg img+img{left:auto;right:0;transform:scaleX(-1)}
+.open .msg{opacity:1;transform:none;transition:.8s 2s}
+#mText{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:700;font-size:var(--fs,4.4cqw);line-height:1.42}
+#mFrom{color:var(--red);font-weight:700;font-size:3.7cqw;margin-top:.8cqw;line-height:1.3}
+#cover{position:absolute;left:3cqw;top:6cqw;width:94cqw;height:117.6cqw;border:0;padding:0;border-radius:2cqw;background:center/100% 100%;color:var(--ink);transform-origin:0 50%;box-shadow:0 5cqw 12cqw #000b;overflow:hidden;z-index:5}
+#cover .t{position:absolute;inset:36cqw 12cqw auto;display:block}
+#cover b{display:block;font:400 13.6cqw/1.14 "Song Myung","Gowun Batang",serif;white-space:nowrap;margin:0 -10cqw}
+#cover b span{background:var(--nacre) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 0 #8a6532);animation:sheen 9s linear infinite}
+#cover i{font-style:normal;display:block;font-size:5.4cqw;font-weight:700;line-height:1.35;margin-top:2.4cqw;color:#ffe7bd;overflow-wrap:anywhere}
+#cover u{text-decoration:none;position:absolute;left:0;right:0;bottom:9cqw;margin:auto;width:max-content;font-size:3.7cqw;padding:1.2cqw 4cqw;border-radius:9cqw;background:#0009;box-shadow:inset 0 0 0 .3cqw var(--gold);animation:nudge2 1.8s ease-in-out infinite}
+@keyframes nudge2{50%{transform:scale(1.05)}}
+.open #cover{transform:perspective(240cqw) rotateY(-105deg);opacity:0;visibility:hidden;transition:transform 1.1s cubic-bezier(.5,0,.6,1),opacity .25s .85s,visibility 0s 1.1s}
+#bar{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:12;padding:0 10px}
+#bar button,#bar select{height:44px;border-radius:22px;border:1px solid var(--gold);background:#1b0d13;color:var(--ink);padding:0 13px;font-size:15px;white-space:nowrap;flex:none}
+#bar select{flex:0 1 auto;font-size:16px}
+#luck{position:absolute;left:50%;top:38%;width:min(84%,380px);transform:translate(-50%,-50%) scale(.6);opacity:0;visibility:hidden;z-index:11;background:var(--paper);color:var(--brown);border-radius:18px;padding:22px 20px 16px;text-align:center;box-shadow:0 0 0 3px var(--gold),0 0 0 8px var(--red),0 24px 60px #000c;transition:.35s cubic-bezier(.2,1.5,.5,1)}
+#luck.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+#luck h2{margin:0;font:400 38px/1.15 "Song Myung",serif;color:var(--red)}
+#luck p{margin:8px 0 14px}
+#luck button{height:44px;border:0;border-radius:22px;background:var(--red);color:#fff;padding:0 20px;font-size:16px;font-weight:700}
+</style>
+<main id="view">
+ <div id="bar" hidden><select id="tune" aria-label="음악 고르기"></select><button id="mute">음악 끄기</button><button id="again">다시 보기</button></div>
+ <div id="card"><div class="in">
+  <div class="stage">
+   <div class="floor"><img src="/newyear/art/floor.webp" alt=""></div>
+   <div class="back"><img id="back" src="/newyear/art/back-black.webp" alt=""><div class="wave"></div><div class="sky" id="sky"><img class="drift" src="/newyear/art/cloud.webp" alt="" style="--w:34cqw;--y:21cqw;--o:.6;--t:38s;--e:-14s"><img class="drift" src="/newyear/art/cloud.webp" alt="" style="--w:22cqw;--y:35cqw;--o:.42;--t:52s;--e:-38s"><img class="drift" src="/newyear/art/cloud.webp" alt="" style="--w:44cqw;--y:52cqw;--o:.5;--t:46s;--e:-27s"><b class="fall"></b></div></div>
+   <div class="p sun"><div class="rays"></div><img style="position:relative" src="/newyear/art/sun.webp" alt=""><div class="shine" style="--m:url(/newyear/art/sun.webp)"></div></div>
+   <div class="p pop hills" style="--d:.7s"><div><img src="/newyear/art/hills.webp" alt=""><div class="shine" style="--m:url(/newyear/art/hills.webp)"></div></div></div>
+   <div class="p bl" style="--d:1.1s"><img src="/newyear/art/branchL.webp" alt=""></div>
+   <div class="p br" style="--d:1.25s"><img src="/newyear/art/branchR.webp" alt=""></div>
+   <div class="p title" style="--d:1.9s"><span>새해 복 많이 받으세요</span></div>
+   <div class="p to" style="--d:2.1s" id="sTo"></div>
+   <div class="p pop lamb" style="--d:1.35s"><div class="bob"><img src="/newyear/art/lamb.webp" alt="한복을 입고 빨간 복주머니를 함께 든 아기 양 남매"><div class="shine" style="--m:url(/newyear/art/lamb.webp)"></div></div><button id="pouch" aria-label="복주머니 열기"></button></div>
+   <div class="p pop cl" style="--d:1.6s"><img class="f" src="/newyear/art/cloudL.webp" alt=""></div>
+   <div class="p pop cr" style="--d:1.7s"><img class="f" src="/newyear/art/cloudR.webp" alt=""></div>
+  </div>
+  <div class="msg"><img src="/newyear/art/peony.webp" alt=""><img src="/newyear/art/peony.webp" alt=""><div id="mText"></div><div id="mFrom"></div></div>
+  <button id="cover" aria-label="카드 열기"><span class="t"><b><span>새해 복<br>많이 받으세요</span></b><i id="cTo"></i></span><u>여기를 눌러 카드를 열어 보세요</u></button>
+ </div></div>
+ <div id="luck" role="dialog" aria-live="polite"><h2 id="lk"></h2><p id="lt"></p><button id="lx">고마워요</button></div>
+ <canvas id="petals"></canvas>
+ <button id="jump">카드 만들기 ↓</button><button id="mine" hidden>나도 카드 만들어 보내기</button>
+</main>
+
+<style>
+#make{background:var(--paper);color:var(--brown);padding:34px 20px 60px}
+#make>div{max-width:560px;margin:auto}
+#make h1{font:400 34px/1.15 "Song Myung",serif;color:var(--red);margin:0 0 6px}
+#make p{margin:0 0 20px}
+#make label,#make .l{display:block;font-weight:700;margin:20px 0 6px}
+#make input,#make textarea{width:100%;background:#fffdf8;border:1.5px solid #c9a873;border-radius:12px;padding:11px 14px}
+#make textarea{height:112px;resize:vertical;line-height:1.5}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{flex:1 1 auto;min-height:46px;border:1.5px solid #c9a873;background:#fffdf8;border-radius:12px;padding:6px 14px;font-size:16px}
+.ch button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#copy{width:100%;min-height:56px;margin-top:10px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:19px}
+#look,#share{width:100%;min-height:52px;margin-top:28px;border:2px solid var(--red);border-radius:14px;background:none;color:var(--red);font-weight:700;font-size:18px}#share{margin-top:10px}#make .n{font-size:15px;margin:18px 0 0;padding-top:16px;border-top:1px solid #dcc59d}
+.cnt{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}.s{font-size:15px;margin:12px 0 6px}#pre button{flex:0 1 auto;min-height:44px}
+#mine,#jump{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;min-height:44px;border:0;border-radius:22px;background:#fff7e6;color:var(--red);font-weight:700;font-size:16px;padding:0 20px;white-space:nowrap;box-shadow:0 4px 14px #0007}
+.msg.long{padding:1cqw 4cqw;height:43cqw}#card.long{width:min(92vw,500px,calc((100svh - 130px)/1.66))}#card.long .in{height:165cqw}.msg.long img{display:none}
+#say{min-height:26px;margin-top:12px;text-align:center;overflow-wrap:anywhere}
+</style>
+<section id="make"><div>
+ <h1>새해 카드 만들기</h1>
+ <p>누구나 만들어 보낼 수 있어요. 세 칸을 채우고 링크를 복사해 보내세요.</p>
+ <label for="to">받는 사람</label><input id="to" maxlength="20" placeholder="예: 지우네 가족께" autocomplete="off">
+ <label for="text">카드 내용</label><textarea id="text" maxlength="110" placeholder="전하고 싶은 새해 인사를 적어 주세요"></textarea>
+ <div class="cnt"><span>여섯 줄까지 쓸 수 있어요</span><span id="cnt"></span></div>
+ <div class="s">문구가 고민되면 골라서 고쳐 쓰세요</div><div class="ch" id="pre"></div>
+ <label for="from">보내는 사람</label><input id="from" maxlength="24" placeholder="예: 햇님반 선생님, 김하늘 드림" autocomplete="off">
+ <div class="l">옻칠 색</div><div class="ch" id="lacs"></div>
+ <div class="l">배경음악 (누르면 들려요)</div><div class="ch" id="tunes"></div>
+ <button id="look">카드에서 확인하기</button>
+ <button id="copy">카드 링크 복사</button>
+ <button id="share" hidden>카카오톡 등으로 바로 보내기</button>
+ <div id="say" role="status"></div>
+ <p class="n">적은 내용은 링크 안에 담기고 따로 저장되지 않아요. 링크를 받은 사람은 누구나 볼 수 있으니 전화번호나 주소는 적지 마세요.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LAC=[['black','검은 옻칠'],['red','붉은 옻칠']];
+const PRE=[['누구에게나','지난 한 해 고마웠습니다.\n새해에는 웃을 일이 더 많고\n늘 건강하시길 바랍니다.'],
+['가족에게','늘 곁에 있어 줘서 고마워요.\n새해에도 아프지 말고\n함께 많이 웃어요.'],
+['친구에게','올해도 네가 있어 든든했어.\n새해에는 더 자주 만나고\n좋은 일만 가득하자!'],
+['학부모께','아이들의 웃음이 가득했던 한 해,\n믿고 함께해 주셔서 고맙습니다.\n새해에도 건강하고 평안하세요.'],
+['아이에게','한 살 더 자란 우리 친구야,\n새해에도 많이 웃고\n신나게 놀며 튼튼하게 자라자!'],
+['동료에게','한 해 동안 애써 주신 덕분에\n힘든 날도 잘 지나왔습니다.\n새해에도 잘 부탁드립니다.']];
+const LUCK=[['웃음복','하루에 열 번, 배꼽 빠지게 웃을 거예요.'],['건강복','감기도 도망가는 튼튼한 한 해가 될 거예요.'],['밥복','먹는 밥마다 꿀맛! 한 그릇 뚝딱할 거예요.'],['꿀잠복','밤마다 폭신폭신 좋은 꿈을 꿀 거예요.'],['친구복','함께 놀 좋은 친구가 더 많아질 거예요.'],['칭찬복','잘했다는 말을 듬뿍 들을 거예요.'],['사랑복','꼭 안아 주는 사람이 늘 곁에 있을 거예요.'],['용기복','처음 해 보는 일도 씩씩하게 해낼 거예요.'],['쑥쑥복','키도 마음도 한 뼘씩 자랄 거예요.']];
+const DEF={l:'black',to:'',m:PRE[0][1],f:'',s:0};
+
+/* 링크에 카드 내용을 담는다: #c=... */
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+let S={...DEF},got=false;
+const clean=o=>{const t=(v,n,d)=>typeof v==='string'?v.slice(0,n):d;return{l:o.l==='red'?'red':'black',to:t(o.to,20,''),m:t(o.m,110,DEF.m),f:t(o.f,24,DEF.f),s:[0,1,2].includes(o.s)?o.s:0}};
+const h=location.hash.match(/^#c=([\w-]+)/);
+if(h)try{S=clean(dec(h[1]));got=true}catch(e){}
+
+/* ---------- 음악: 우리 장단(세마치·굿거리·자진모리)으로 새로 만든 연주 ---------- */
+const TUNES=[{n:'가야금 아리랑',f:'arirang',L:77.83782},{n:'대금 달맞이',f:'daegeum',L:35.55556},{n:'설날 놀이마당',f:'nori',L:38.4}];
+let ac,out,muted=false,want=0;const cache={};
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return true}catch(e){return false}}
+function stop(){want++;if(out){const o=out;out=null;o.g.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>{try{o.s.stop()}catch(e){}o.g.disconnect()},700)}}
+const load=f=>cache[f]=cache[f]||fetch('/newyear/art/'+f+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).catch(e=>{delete cache[f];throw e});
+async function play(i){if(!audio())return;stop();if(muted)return;const me=want,T=TUNES[i];let b;try{b=await load(T.f)}catch(e){return}if(me!==want||muted)return;
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+T.L;g.gain.value=.8;s.connect(g).connect(ac.destination);s.start(0,.02);out={s,g}}
+function bell(n,t){[[1,.22,1.8],[2.76,.09,.9],[5.4,.04,.4]].forEach(([m,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440*2**((n-69)/12)*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}
+function ding(){if(!audio()||muted)return;[81,86,88,93].forEach((n,i)=>bell(n,ac.currentTime+.02+i*.11))}
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+
+/* ---------- 화면 ---------- */
+function draw(){document.documentElement.dataset.lac=S.l;$('back').src='/newyear/art/back-'+S.l+'.webp';$('cover').style.backgroundImage='url(/newyear/art/cover-'+S.l+'.webp)';
+ $('cTo').textContent=S.to||'소중한 분께';$('sTo').textContent=S.to;$('mText').textContent=S.m;$('mFrom').textContent=S.f;
+ $('tune').value=S.s;[...$('lacs').children].forEach((b,i)=>b.setAttribute('aria-pressed',LAC[i][0]===S.l));[...$('tunes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.s));[...$('pre').children].forEach((b,i)=>b.setAttribute('aria-pressed',PRE[i][1]===S.m));
+ $('say').textContent='';$('cnt').textContent=S.m.length+' / 110자';$('mFrom').hidden=!S.f;fit()}
+function fit(){const b=document.querySelector('.msg'),t=$('mText');const lg=S.m.split('\n').length>4||S.m.length>70;b.classList.toggle('long',lg);$('card').classList.toggle('long',lg);let f=4.4;const H=b.clientHeight*.9;do{t.style.setProperty('--fs',f+'cqw');f-=.15}while(f>2.5&&t.offsetHeight+$('mFrom').offsetHeight+6>H)}
+document.fonts&&document.fonts.ready.then(fit);
+function open(){$('card').classList.add('open');$('bar').hidden=false;play(S.s);burst(26)}
+$('cover').onclick=open;
+$('again').onclick=()=>{$('card').classList.remove('open');$('bar').hidden=true;$('luck').classList.remove('on');$('pouch').classList.remove('used');stop();$('cover').focus()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'음악 켜기':'음악 끄기';muted?stop():play(S.s)};
+TUNES.forEach((t,i)=>{$('tune').add(new Option('♪ '+t.n,i))});
+$('tune').onchange=e=>{S.s=+e.target.value;muted=false;$('mute').textContent='음악 끄기';draw();play(S.s)};
+let last=-1;
+$('pouch').onclick=()=>{let i;do i=Math.random()*LUCK.length|0;while(i===last);last=i;$('lk').textContent=LUCK[i][0];$('lt').textContent=LUCK[i][1];$('luck').classList.add('on');$('pouch').classList.add('used');ding();burst(40,1);$('lx').focus({preventScroll:true})};
+$('lx').onclick=()=>$('luck').classList.remove('on');
+
+/* ---------- 만들기 ---------- */
+const btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$(p).append(b)};
+LAC.forEach(([k,n])=>btn('lacs',n,()=>{S.l=k;draw()}));
+PRE.forEach(([n,m])=>btn('pre',n,()=>{S.m=m;$('text').value=m;draw()}));
+TUNES.forEach((t,i)=>btn('tunes',t.n,()=>{S.s=i;muted=false;$('mute').textContent='음악 끄기';draw();play(i)}));
+const put=(k,v)=>{S[k]=v;draw()};
+$('to').oninput=e=>put('to',e.target.value);
+$('from').oninput=e=>{put('f',e.target.value);try{localStorage.setItem('newyear-from',S.f)}catch(x){}};
+$('text').oninput=e=>{const l=e.target.value.split('\n');if(l.length>6)e.target.value=l.slice(0,6).join('\n');put('m',e.target.value)};
+const link=()=>location.origin+location.pathname+'#c='+enc(S);
+function ready(){for(const[i,v,m]of[['text',S.m,'카드 내용을 적어 주세요.'],['from',S.f,'보내는 사람을 적어 주세요.']])if(!v.trim()){$('say').textContent=m;$(i).focus();return false}
+ if(window!==top||/claude/.test(location.hostname)){$('say').textContent='여기는 미리보기 화면이에요. 사이트를 배포한 주소에서 누르면 보낼 링크가 만들어져요.';return false}return true}
+$('copy').onclick=async()=>{if(!ready())return;const u=link();try{await navigator.clipboard.writeText(u);$('say').textContent='복사했어요. 카카오톡이나 문자에 붙여 넣어 보내세요.'}catch(e){$('say').textContent='자동 복사가 막혀 있어요. 이 주소를 길게 눌러 복사하세요: '+u}};
+if(navigator.share&&window===top){$('share').hidden=false;$('share').onclick=()=>{if(ready())navigator.share({title:'새해 인사 카드',text:(S.f?S.f+'님이 ':'')+'새해 인사 카드를 보냈어요.',url:link()}).catch(()=>{})}}
+const go=e=>e.scrollIntoView({behavior:calm?'auto':'smooth'});
+$('look').onclick=()=>{go($('view'));if(!$('card').classList.contains('open'))open()};
+$('jump').onclick=()=>go($('make'));
+$('mine').onclick=()=>location.assign(location.origin+location.pathname);
+addEventListener('hashchange',()=>location.reload());
+
+/* 반짝이는 별 */
+for(let i=0;i<34;i++){const e=document.createElement('i'),R=Math.random;e.style.cssText=`left:${3+R()*94}%;top:${2+R()*56}%;--w:${(1.1+R()*2.3).toFixed(2)}cqw;--t:${(2+R()*3.5).toFixed(1)}s;--e:${(-R()*5).toFixed(1)}s;--c:${['#fff3d6','#ffd9ea','#d3f5f0','#e5dbff'][i%4]}`;$('sky').append(e)}
+
+/* ---------- 매화 꽃잎과 엽전 ---------- */
+const cv=$('petals'),cx=cv.getContext('2d');let P=[],W,H;
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const petal=(x,y)=>({x,y,vx:Math.random()*.6-.3,vy:.5+Math.random()*.7,r:4+Math.random()*5,a:Math.random()*6,s:Math.random()*.04-.02,c:['#f9cfdd','#fff0f4','#d8e9f5','#e6d8f6'][Math.random()*4|0]});
+function burst(n,coin){if(calm)return;for(let i=0;i<n;i++){const p=petal(W/2,H*(coin?.55:.45)),t=Math.random()*6.28,v=2+Math.random()*6;p.vx=Math.cos(t)*v;p.vy=Math.sin(t)*v-3;p.b=1;p.coin=coin&&i%2;P.push(p)}}
+if(!calm)(function tick(){requestAnimationFrame(tick);if(!W)return;cx.clearRect(0,0,W,H);if($('card').classList.contains('open')&&P.length<26&&Math.random()<.06)P.push(petal(Math.random()*W,-10));
+ P=P.filter(p=>p.y<H+20);for(const p of P){if(p.b){p.vx*=.97;p.vy+=.07;if(p.vy>1.6&&!p.coin)p.vy=1.6}p.x+=p.vx+Math.sin(p.a)*.3;p.y+=p.vy;p.a+=p.s+.01;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,.55+.45*Math.abs(Math.sin(p.a*2)));
+  if(p.coin){cx.fillStyle='#e9bf5b';cx.beginPath();cx.arc(0,0,p.r+2,0,7);const q=p.r*.35;cx.rect(q,-q,-2*q,2*q);cx.fill('evenodd');cx.strokeStyle='#8f6420';cx.stroke()}
+  else{cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,p.r);cx.bezierCurveTo(-p.r*1.2,0,-p.r*.6,-p.r,0,-p.r*.6);cx.bezierCurveTo(p.r*.6,-p.r,p.r*1.2,0,0,p.r);cx.fill()}
+  cx.restore()}})();
+
+const start=d=>{if(d&&!got)S=clean(d);else if(!got)try{S.f=(localStorage.getItem('newyear-from')||'').slice(0,24)}catch(e){}if(got){$('make').hidden=true;$('jump').hidden=true;$('mine').hidden=false;document.title='새해 인사 카드가 도착했어요'}$('to').value=S.to;$('text').value=S.m;$('from').value=S.f;draw()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+start();if(hot&&hot.ready)hot.ready(d=>d&&d.m&&start(d));
+}
+</script>
+</body>
+</html>
