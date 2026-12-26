@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코레일 친구들 모험섬</title>
+<meta name="claude:search" content="2세부터 5세까지 연령별 섬에서 놀이 8가지씩, 모두 32가지를 하는 입체 3D 모험 놀이 사이트입니다. 판마다 풍경과 음악이 바뀌고 변신 방울과 새로운 사건이 나옵니다. 곰, 토끼, 펭귄, 여우, 다람쥐 가운데 주인공을 고르고 섬 지도에서 놀이를 눌러 들어갑니다. 옆으로 달리며 상자를 치고 젤리를 밟는 점프 모험, 카트 경주, 열기구, 상자 밀기, 숨바꼭질이 있고 다섯 판을 하면 별을 받습니다. 어린이집 놀이마당 시즌 3, 유아 3D 게임.">
+<meta name="description" content="코레일 제천어린이집 놀이마당 시즌 3 · 동물 친구와 떠나는 입체 모험 놀이 32가지">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
+<meta property="og:title" content="코레일 친구들♡ 모험섬">
+<meta property="og:description" content="놀이마당 시즌 3 · 2~5세 입체 모험 놀이 32가지">
+<meta property="og:url" content="https://korail-play.vercel.app/season3.html">
+<meta property="og:image" content="https://korail-play.vercel.app/og_season3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* 햇살 좋은 장난감 섬: 하늘색 바탕, 흰 알약 단추, 빨강·노랑 강조 */
+@font-face{font-family:Jua;src:url(s3/jua.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bagel;src:url(s3/bagel.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#3b2a63;--red:#f0433f;--yel:#ffd21f;--sky:#6cc8ff;--sh:rgba(40,24,90,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--sky);color:var(--ink);font:17px/1.4 Jua,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button,a.b{font:inherit;color:inherit;border:0;background:#fff;border-radius:999px;min-height:46px;padding:4px 18px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 var(--sh);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+button:focus-visible,a:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+h1,h2{--ol:3px 0 var(--o),-3px 0 var(--o),0 3px var(--o),0 -3px var(--o),2px 2px var(--o),-2px 2px var(--o),2px -2px var(--o),-2px -2px var(--o),0 5px var(--o);letter-spacing:.03em}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.home .onplay,.play .onhome{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="load">
+<canvas id="gl" aria-label="입체 놀이 화면"></canvas>
+<style>
+#load{position:fixed;inset:0;z-index:30;display:grid;place-content:center;text-align:center;background:var(--sky);color:#fff;font-size:26px}
+#load a{color:#fff}
+.load .onplay,.load .onhome{display:none!important}
+</style>
+<div id="load" role="status"><p>모험섬으로 가는 중이에요</p></div>
+
+<style>
+#head{position:fixed;inset:0 0 auto;padding:10px max(12px,2vw) 0;display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 12px;align-items:center;pointer-events:none}
+#head>*{pointer-events:auto}
+#head h1{margin:0;font:400 clamp(24px,4vw,44px)/1.1 Bagel,Jua,sans-serif;color:#fff;--o:var(--red);text-shadow:var(--ol);padding-left:5px}
+#ages{display:flex;gap:8px;justify-content:center}
+#ages button{flex-direction:column;line-height:1.1;padding:7px 20px;min-height:56px}
+#ages b{font-weight:400;font-size:22px}#ages span{font-size:14px}
+#ages button[aria-pressed=true]{background:var(--c);color:#fff}
+.tools{display:flex;gap:8px;align-items:center}
+.cnt{background:var(--yel);border-radius:999px;padding:0 16px 0 10px;min-height:46px;display:flex;align-items:center;gap:6px;font-size:20px}
+.cnt svg{width:28px}
+@media(max-width:1300px){#head{grid-template-columns:auto 1fr auto}#head h1{grid-column:1/3}#seas{order:3}#ages{order:4;grid-column:2/-1;justify-content:flex-end}}
+@media(max-width:760px){#seas{grid-column:1/-1}#ages{grid-column:1/-1}#ages button{flex:1;padding:6px 4px}}
+@media(max-height:500px){#ages button{min-height:42px;padding:2px 14px}#ages span{display:none}#seas a{padding:5px 14px;min-height:34px}.pin span{font-size:14px!important;padding:4px 9px}}
+@media(max-width:860px){#head h1{font-size:clamp(19px,4.6vw,30px)}}
+@media(max-width:420px){.home .cnt{display:none}#ages span{font-size:13px}#head h1{font-size:21.5px;letter-spacing:0;white-space:nowrap}.tools button{padding:4px 13px}.cnt{padding:0 11px 0 7px;font-size:18px}}
+</style>
+<header id="head" class="onhome">
+ <h1>코레일 친구들♡ 모험섬</h1>
+ <nav id="seas" aria-label="시즌 고르기"><a href="season1.html">시즌 1</a><a href="arcade.html">시즌 2</a><a href="season3.html" aria-current="page">시즌 3</a></nav>
+ <div id="ages" role="group" aria-label="나이별 섬 고르기"></div>
+ <div class="tools"><span class="cnt" aria-label="모은 별"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="#fff" stroke="#c48a00" stroke-width="1.600" stroke-linejoin="round"/></svg><span id="sc"></span></span><button id="st">설정</button></div>
+</header>
+<style>
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;background:none;box-shadow:none;border-radius:20px;padding:0;min-height:0;flex-direction:column;width:clamp(150px,15.500vw,210px);line-height:1.150}
+.pin:active{box-shadow:none}.pin{touch-action:none}#pins .sel span{background:var(--red);color:#fff}
+#seas{display:flex;background:#fff;border-radius:99px;padding:4px;box-shadow:0 5px 0 var(--sh);justify-content:center}
+#seas a{flex:1;color:var(--ink);text-decoration:none;text-align:center;white-space:nowrap;border-radius:99px;padding:9px 16px;font-size:18px;min-height:42px;line-height:24px}#seas a[aria-current]{background:var(--red);color:#fff}
+#bk{display:flex;gap:6px;align-items:center;background:var(--red);color:#fff;box-shadow:0 5px 0 #a82422;min-height:52px;padding:4px 18px 4px 13px;font-size:19px}#bk svg{width:30px}
+.pin span{background:#fff;border-radius:16px;padding:7px 12px;box-shadow:0 4px 0 var(--sh);font-size:clamp(16px,1.500vw,20px)}
+.pin b{font-weight:400;font-size:14px;background:var(--yel);border-radius:999px;padding:2px 10px;margin-top:-3px}
+</style>
+<style>@media(max-width:420px){.pin span{font-size:15px;padding:5px 9px}}</style>
+<nav id="pins" class="onhome" aria-label="놀이 고르기"></nav>
+<style>
+#foot{position:fixed;inset:auto 0 0;padding:0 10px 12px;display:flex;justify-content:center;pointer-events:none}
+#who{display:flex;gap:clamp(4px,1vw,12px);background:rgba(255,255,255,.92);border-radius:30px;padding:8px 12px;pointer-events:auto;box-shadow:0 5px 0 var(--sh)}
+#who button{flex-direction:column;box-shadow:none;background:none;padding:2px;font-size:14px;line-height:1.200;border-radius:18px;width:clamp(58px,15vw,78px)}
+#who img{width:clamp(48px,12vw,60px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #e3ddf2}
+#who button[aria-pressed=true]{color:var(--red)}#who button[aria-pressed=true] img{border-color:var(--red)}
+@media(max-height:500px){#who button{flex-direction:row;width:auto;gap:4px;min-height:44px;padding:0 6px}#who img{width:36px;border-width:3px}#foot{padding-bottom:6px}#who{padding:4px 10px}}
+</style>
+<style>
+#pick{position:fixed;left:50%;bottom:12px;translate:-50% 0;z-index:5;width:min(560px,calc(100vw - 20px));background:#fff;border-radius:34px;padding:14px 16px 16px 24px;display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;box-shadow:0 7px 0 var(--sh),0 0 0 100vmax rgba(50,32,100,.0)}
+#pick b{font:400 clamp(21px,4.6vw,30px)/1.2 Bagel,Jua,sans-serif}#pick span{grid-column:1;font-size:16px}
+#pick b{grid-column:1;grid-row:1}#pick button{grid-row:1/3}#px{grid-column:2}#pg{grid-column:3;background:var(--red);color:#fff;font-size:26px;min-height:68px;padding:4px 30px;box-shadow:0 6px 0 #a82422}#px{background:#ece7f8;box-shadow:none;padding:4px 14px;font-size:16px}
+</style>
+<div id="pick" class="onhome" hidden role="dialog" aria-label="고른 놀이"><b id="pt"></b><button id="px">닫기</button><button id="pg">시작!</button><span id="pd"></span></div>
+<div id="foot" class="onhome"><div id="who" role="group" aria-label="함께 갈 친구 고르기"></div></div>
+
+<style>
+#top{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px max(12px,2vw) 0;pointer-events:none}
+#top button{pointer-events:auto}
+#top h2{flex:1;margin:0;text-align:center;font:400 clamp(20px,3.400vw,34px)/1.150 Bagel,Jua,sans-serif;color:#fff;--o:var(--ink);text-shadow:var(--ol)}
+#lamps{display:flex;gap:3px}#lamps svg{width:clamp(20px,3.600vw,34px);fill:#fff;opacity:.55;stroke:var(--ink);stroke-width:1.500;stroke-linejoin:round;transition:.3s}
+#lamps .on{fill:var(--yel);opacity:1;scale:1.150}
+#dock{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;gap:10px;align-items:center;padding:0 max(12px,2vw) 12px;pointer-events:none}
+.talk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:28px;box-shadow:0 5px 0 var(--sh);padding:8px 10px 8px 22px;max-width:760px;width:100%;pointer-events:auto}
+.talk p{flex:1;margin:0;font-size:clamp(18px,2.600vw,25px);line-height:1.250;text-align:center;min-height:2.5em;display:grid;place-content:center}
+.talk button{background:var(--yel);box-shadow:none;padding:4px 14px;white-space:nowrap}
+#pad{display:flex;gap:14px;justify-content:center;pointer-events:auto;flex-wrap:wrap}
+#pad button{width:84px;height:72px;border-radius:26px;background:var(--red);color:#fff;padding:0;touch-action:none;font-size:20px;box-shadow:0 7px 0 #a82422}
+#pad button:active{box-shadow:0 2px 0 #a82422;transform:translateY(5px)}
+#pad svg{width:44px}
+#pad .big{width:min(320px,70vw);font-size:32px;border-radius:40px}
+#pad .txt{background:#fff;color:var(--ink);box-shadow:0 7px 0 var(--sh);width:auto;min-width:96px;padding:0 14px}
+#pad .act{background:#1f8fd6;box-shadow:0 7px 0 #135f92;font-size:26px}#pad .act:active{box-shadow:0 2px 0 #135f92}
+#pad.drum{width:100%;max-width:760px}#pad.drum button{flex:1;width:auto!important;height:88px;font-size:34px;background:#ff7a1f;box-shadow:0 7px 0 #b8500c}#pad.drum #p-right{background:#1f8fd6;box-shadow:0 7px 0 #135f92}
+#pad.two{width:100%;max-width:1200px;justify-content:flex-start;flex-wrap:nowrap}#pad.two button{width:96px;height:84px;flex:none}#pad.two .act{margin-left:auto;width:150px}
+#pad [aria-pressed=true]{background:var(--yel)}
+@media(max-width:440px){#pad.two .act{width:128px!important}#pad{gap:8px}#pad button{width:60px;height:62px}#pad #p-left:first-child:nth-last-child(2),#pad #p-right:nth-child(2):last-child{width:130px}#pad .txt{min-width:60px;font-size:18px;padding:0 10px}}
+@media(max-height:500px){#dock{flex-direction:row;padding-bottom:7px;justify-content:center}.talk{padding:3px 6px 3px 14px}.talk p{font-size:17px;min-height:2.5em}#pad{flex:none;flex-wrap:nowrap;gap:7px}#pad button{width:58px;height:52px}#pad .big{width:150px;font-size:24px}#pad .txt{font-size:16px;min-width:64px}#top{padding-top:6px}}
+</style>
+<div id="top" class="onplay"><button id="bk" aria-label="지도로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.500 11.500h2.700V20h5v-5.500h3.600V20h5v-8.500h2.700z" fill="#fff" stroke="#fff" stroke-width="1.200" stroke-linejoin="round"/></svg>지도</button><h2 id="ti"></h2><div id="lamps" role="img"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z"/></svg></div></div>
+<div id="dock" class="onplay"><div id="pad" role="group" aria-label="움직임 단추" hidden></div><div class="talk"><p id="ms" aria-live="polite"></p><button id="re">다시 듣기</button></div></div>
+
+<style>
+#hand{position:fixed;left:-14px;top:-6px;width:64px;z-index:6;pointer-events:none;transform-origin:14px 6px;filter:drop-shadow(0 4px 0 var(--sh))}
+#hand::before{content:"";position:absolute;left:-14px;top:-22px;width:56px;height:56px;border-radius:50%;border:6px solid #fff;opacity:0}
+#hand.dn::before{opacity:.9}
+#photo{position:fixed;left:50%;top:44%;translate:-50% -50%;rotate:-4deg;background:#fff;padding:12px 12px 8px;border-radius:10px;box-shadow:0 10px 0 var(--sh);text-align:center;z-index:7;pointer-events:none}
+#photo canvas{display:block;width:min(56vw,250px);border-radius:4px}#photo b{font-weight:400;font-size:26px}
+#ev{position:fixed;left:50%;top:30%;translate:-50% -50%;z-index:8;pointer-events:none;background:var(--red);color:#fff;border-radius:34px;padding:14px 34px 18px;text-align:center;box-shadow:0 8px 0 #a82422;width:max-content;max-width:88vw;visibility:hidden}
+#ev span{display:block;font-size:clamp(16px,2.4vw,22px)}#ev b{display:block;font:400 clamp(27px,5.4vw,50px)/1.15 Bagel,Jua,sans-serif}
+#ev.go{animation:ev 1.95s both}@keyframes ev{0%{visibility:visible;scale:.2;opacity:0}14%{scale:1.08;opacity:1}20%,82%{visibility:visible;scale:1;opacity:1}100%{visibility:hidden;scale:.7;opacity:0}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}#flash.go{animation:fl .35s}@keyframes fl{from{opacity:.6}}
+#iris{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 200vmax var(--ink);pointer-events:none;z-index:10;transition:width .38s cubic-bezier(.5,0,.7,1),height .38s cubic-bezier(.5,0,.7,1);visibility:hidden}
+#iris.shut{width:0;height:0;visibility:visible}#iris{transition-property:width,height,visibility}
+.pop{position:fixed;inset:0;z-index:20;display:grid;place-content:center;background:rgba(50,32,100,.62);padding:16px}
+.pop>div{background:#fff;border-radius:36px;padding:26px clamp(18px,4vw,42px);text-align:center;max-width:540px;box-shadow:0 10px 0 var(--sh)}
+.pop h3{margin:6px 0;font:400 clamp(26px,5vw,38px)/1.200 Bagel,Jua,sans-serif;color:var(--red)}.pop p{margin:0 0 16px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}.row:last-child{margin:0}
+.pop button,.pop a.b{min-height:52px;background:#ece7f8;box-shadow:0 5px 0 #cfc6e6;font-size:18px}
+.pop .hot,.pop [aria-pressed=true]{background:var(--yel);box-shadow:0 5px 0 #d8a400}
+.big{width:120px}
+</style>
+<svg id="hand" class="onplay" viewBox="0 0 64 76" hidden aria-hidden="true"><path d="M14 6c5-3 10 0 11 5l3 17c3-3 8-2 9 2 4-2 8 0 8 4 5-1 9 2 9 7v12c0 12-8 20-20 20-10 0-15-5-19-13L5 46c-2-5 3-9 8-6l5 5-8-32c-1-3 1-6 4-7z" fill="#fff" stroke="#3b2a63" stroke-width="4" stroke-linejoin="round"/></svg>
+<div id="photo" class="onplay" hidden><canvas width="300" height="300"></canvas><b></b></div>
+<div id="ev" class="onplay"></div><div id="flash"></div><div id="iris"></div>
+<div class="pop" id="win" hidden><div role="dialog" aria-label="놀이 완료"><svg class="big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.800z" fill="#ffd21f" stroke="#e09a00" stroke-width="1.200" stroke-linejoin="round"/></svg><h3 id="wt"></h3><p id="wp"></p><div class="row"><button id="wa">한 번 더</button><button id="wn" class="hot">다음 놀이</button><button id="wh">지도로</button></div></div></div>
+<div class="pop" id="set" hidden><div role="dialog" aria-label="설정"><h3>설정</h3><div class="row" role="group" aria-label="목소리"><button id="vf">여자 목소리</button><button id="vm">남자 목소리</button><button id="vx">목소리 끄기</button></div><div class="row"><button id="mu"></button><button id="rs">별 초기화</button></div><div class="row"><button id="sx" class="hot">닫기</button></div></div></div>
+<div class="pop" id="ask" hidden><div role="dialog" aria-label="별 초기화"><h3>별을 모두 지울까요?</h3><p>시즌 3에서 모은 별이 지워지고 되돌릴 수 없어요.</p><div class="row"><button id="an" class="hot">그대로 두기</button><button id="ay">모두 지우기</button></div></div></div>
+<script type="module" src="s3/main.js"></script>
+</body>
+</html>

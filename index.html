@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코레일 친구들 놀이마당</title>
-<meta name="claude:search" content="어린이집 영유아 놀이사이트의 첫 화면으로, 시즌 1 놀이마당과 시즌 2 오락실 중 하나를 골라 들어갑니다. 왼쪽은 폭신한 동물 인형 친구들이 반기는 놀이 24가지, 오른쪽은 레트로 픽셀 오락실 놀이 66가지입니다. 두 장의 큰 그림 카드를 눌러 선택하는 화면입니다.">
-<meta name="description" content="코레일 제천어린이집 놀이마당 · 시즌 1 놀이마당과 시즌 2 오락실">
+<meta name="claude:search" content="어린이집 영유아 놀이사이트의 첫 화면으로, 시즌 1 놀이마당, 시즌 2 오락실, 시즌 3 모험섬 중 하나를 골라 들어갑니다. 폭신한 동물 인형 친구들과 하는 놀이 24가지, 레트로 픽셀 오락실 놀이 66가지, 입체 3D 모험 놀이 32가지입니다. 세 장의 큰 그림 카드를 눌러 선택하는 화면입니다.">
+<meta name="description" content="코레일 제천어린이집 놀이마당 · 시즌 1 놀이마당, 시즌 2 오락실, 시즌 3 모험섬">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="코레일 제천어린이집 놀이마당">
 <meta property="og:title" content="코레일 친구들♡ 놀이마당">
-<meta property="og:description" content="시즌 1 놀이마당 · 시즌 2 오락실, 골라서 놀아요">
+<meta property="og:description" content="시즌 1 놀이마당 · 시즌 2 오락실 · 시즌 3 모험섬, 골라서 놀아요">
 <meta property="og:url" content="https://korail-play.vercel.app/">
 <meta property="og:image" content="https://korail-play.vercel.app/og_home.jpg">
 <meta property="og:image:width" content="1200">
@@ -56,7 +56,7 @@ a:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
 </header>
 
 <style>
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,32px);max-width:1160px;margin:0 auto;padding:0 max(4vw,14px) 20px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1320px;margin:0 auto;padding:0 max(4vw,14px) 20px}
 .door{display:flex;flex-direction:column;text-decoration:none;border-radius:32px;overflow:hidden;background:var(--card);box-shadow:0 9px 0 var(--wood),0 16px 30px rgba(74,47,28,.16);transition:transform .18s}
 .door:hover{transform:translateY(-5px)}.door:active{transform:translateY(4px);box-shadow:0 4px 0 var(--wood)}
 .door .pic{aspect-ratio:1200/630;background-size:cover;background-position:center top}
@@ -70,7 +70,9 @@ a:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
 .s2 .pic{background-image:url(og_arcade.jpg)}.s2 .tag,.s2 .go{background:var(--coral)}.s2 .go{border:4px dotted #ffd860}
 .s2 h2{font-family:Galmuri,"Nanum Gothic",sans-serif;font-weight:700;color:#fff3d6}.s2 .d{color:#e9c9ef}
 .s2 .go{animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{background:#ff6a4f}}
-@media(max-width:640px){.doors{grid-template-columns:1fr}}
+.s3{background:light-dark(#fff,#24344d);box-shadow:0 9px 0 #1c86c4,0 16px 30px rgba(20,90,140,.25)}.s3:active{box-shadow:0 4px 0 #1c86c4}
+.s3 .pic{background-image:url(og_season3.jpg)}.s3 .tag{background:#1579b5}.s3 .go{background:#d9322f}.s3 h2{font-family:"Bagel Fat One","Nanum Gothic",sans-serif}
+@media(max-width:760px){.doors{grid-template-columns:1fr;max-width:560px}}
 .foot{text-align:center;color:var(--soft);font-size:14px;padding:6px 16px 36px}
 </style>
 <main class="doors" aria-label="시즌 고르기">
@@ -90,6 +92,15 @@ a:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
    <h2>오락실</h2>
    <span class="d">반짝반짝 픽셀 오락기 놀이 66가지 · 2세부터 5세까지</span>
    <span class="go">오락실 들어가기 →</span>
+  </div>
+ </a>
+ <a class="door s3" href="season3.html">
+  <div class="pic" role="img" aria-label="곰, 토끼, 펭귄, 여우, 다람쥐가 섬에서 뛰어노는 입체 그림"></div>
+  <div class="txt">
+   <span class="tag">시즌 3</span>
+   <h2>모험섬</h2>
+   <span class="d">동물 친구와 떠나는 입체 모험 놀이 32가지 · 2세부터 5세까지</span>
+   <span class="go">모험섬 들어가기 →</span>
   </div>
  </a>
 </main>
