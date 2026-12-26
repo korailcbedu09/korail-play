@@ -54,17 +54,20 @@ $('st').onclick=()=>{unlock();sfx('tap');$('set').hidden=false;$('sx').focus()};
 for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).onclick=()=>{unlock();opt.voice=v;store.set('voice',v);hud();if(v==='x'){try{speechSynthesis.cancel()}catch(e){}}else say('안녕! 우리 같이 모험을 떠나자!')};
 $('mu').onclick=()=>{unlock();sfx('tap');opt.music=!opt.music;store.set('music',opt.music);hud();remusic()};
 $('rs').onclick=()=>{$('ask').hidden=false;$('an').focus()};$('an').onclick=()=>$('ask').hidden=true;$('ay').onclick=()=>{K.wipe();$('ask').hidden=$('set').hidden=true;hud();map()};
-const cv=$('gl');cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();if(e.isPrimary===false&&K.P.on)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}K.pDown(e.clientX,e.clientY)});
+function bindCanvas(){cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();if(e.isPrimary===false&&K.P.on)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}K.pDown(e.clientX,e.clientY)});
 /* 지도에서는 쓸면 다른 섬으로, 가만히 톡 누르면 놀이 고르기 */
 let sw=null,swT=0;for(const el of[cv,$('pins')]){el.addEventListener('pointerdown',e=>{if(mapOn&&!sw)sw={x:e.clientX,y:e.clientY,id:e.pointerId}});el.addEventListener('pointerup',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(!mapOn||busy)return;const m=Math.max(Math.abs(dx),Math.abs(dy));if(m>12)swT=performance.now();if(m>45)turn((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1);else if(m<=12&&el===cv){let b=null,d=80;nodes.forEach((n,i)=>{const[x,y]=K.scr([n.x,.8,n.z]),q=Math.hypot(x-e.clientX,y-e.clientY);if(q<d){d=q;b=i}});if(b!=null)visit(b)}});el.addEventListener('pointercancel',()=>sw=null)}
 $('pins').addEventListener('click',e=>{if(performance.now()-swT<350){e.stopPropagation();e.preventDefault()}},true);
-cv.addEventListener('pointermove',e=>K.pMove(e.clientX,e.clientY));for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>K.pUp(e.clientX,e.clientY));cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointermove',e=>K.pMove(e.clientX,e.clientY));for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>K.pUp(e.clientX,e.clientY));cv.addEventListener('contextmenu',e=>e.preventDefault());}
+const fail=(m,c)=>window.__fail(m,c);
 const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'jump',f:'left',j:'right'};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ask').hidden)$('ask').hidden=true;else if(!$('set').hidden)$('set').hidden=true;else if(!mapOn)home();return}const k=KEY[e.key];if(k&&!mapOn&&K.cur&&$('win').hidden&&!(k==='jump'&&e.target.closest&&e.target.closest('button'))){e.preventDefault();if(!e.repeat){unlock();K.key(k,1)}}});addEventListener('keyup',e=>{const k=KEY[e.key];if(k)K.key(k,0)});
 let pt=null;addEventListener('resize',()=>{measure();const n=innerHeight>innerWidth;if(mapOn&&n!==pt)map();pt=n;setTimeout(()=>{measure();pins()},120)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechSynthesis.cancel()}catch(e){}});
 /* 시작 */
-try{K.initGL(cv);await Promise.race([document.fonts.load('40px Jua','가나다'),new Promise(r=>setTimeout(r,2500))]);document.body.className='home';mapOn=true;hud();measure();pt=K.PT;map();$('load').hidden=true;let c=0;const loop=()=>{pins();requestAnimationFrame(loop)};requestAnimationFrame(loop);requestAnimationFrame(K.frame);
+let cv;
+async function boot(){K.initGL($('gl'));cv=$('gl');bindCanvas();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('화면이 잠깐 멈췄어요. 다시 열기를 눌러 주세요.','G2')});
+ await Promise.race([document.fonts?document.fonts.load('40px Jua','가나다'):0,new Promise(r=>setTimeout(r,2500))]).catch(()=>{});document.body.className='home';mapOn=true;hud();measure();pt=K.PT;map();$('load').hidden=true;window.__ok=1;const loop=()=>{pins();requestAnimationFrame(loop)};requestAnimationFrame(loop);requestAnimationFrame(K.frame);
  const h=location.hash.slice(1),g=GAMES.find(g=>g.id===h);if(g){age=g.age;hud();enter(g)}}
-catch(e){console.error(e);$('load').innerHTML='<p>이 기기에서는 입체 놀이가 열리지 않아요.<br><a href="arcade.html">시즌 2 오락실로 가기</a></p>'}
+boot().catch(e=>{console.error(e);e.gl?fail('이 브라우저에서 입체 화면이 꺼져 있어요.','G1'):fail('여는 중에 문제가 생겼어요.','E1 '+String(e&&e.message||e).slice(0,80))});
 window.__s3={IC,K,enter,home,GAMES,ui,IS,setAge(a){age=a;hud();map()}};

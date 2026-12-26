@@ -26,7 +26,8 @@ function camUpd(dt){
  camera.lookAt(look);sun.position.set(look.x+7,look.y+16,look.z+9);sun.target.position.copy(look);sun.target.updateMatrixWorld()}
 const look=new T.Vector3();export const camJump=d=>{look.z+=d};let shake=0;export const quake=(s=.3)=>shake=s;
 export function initGL(canvas){
- ren=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
+ let err;for(const o of[{antialias:true,powerPreference:'high-performance'},{antialias:true},{antialias:false,powerPreference:'low-power'},{antialias:false,precision:'mediump',stencil:false}])try{const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;ren=new T.WebGLRenderer({canvas,...o});err=null;break}catch(e){err=e}
+ if(err){err.gl=1;throw err}
  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;scene=new T.Scene();camera=new T.PerspectiveCamera(35,1,.5,170);
  hemi=new T.HemisphereLight('#ffffff','#c9b8e8',2.1);scene.add(hemi);sun=new T.DirectionalLight('#fff1d6',2.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  const c=sun.shadow.camera;c.left=c.bottom=-13;c.right=c.top=13;c.near=1;c.far=50;sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;sun.shadow.radius=3;scene.add(sun,sun.target);
