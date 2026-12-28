@@ -1,6 +1,6 @@
 // 판마다 달라지는 사건과 변신: 원래 놀이(games3~5)에 덧붙인다
 import * as K from './core.js';import * as M from './models.js';
-const{T,GAMES,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,sign,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P,item,has,power,scr}=K;
+const{T,GAMES,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,sign,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,tell,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P,item,has,power,scr}=K;
 const{friend,pals,NM}=M;
 /* 원래 동작 앞뒤에 끼워 넣기: tap이 true를 돌려주면 원래 동작을 막는다 */
 function twist(id,ev,o){const g=GAMES.find(g=>g.id===id);g.ev=ev;const B={};for(const k of['init','upd','tap','hint'])B[k]=g[k];
@@ -24,7 +24,7 @@ twist('dive',['','보물 상자와 열쇠!','고래가 진주를 뿜어요!','�
 
 twist('board',['','기차가 흔들흔들 움직여요!','쿨쿨, 잠꾸러기 손님!','여기저기 뛰어다녀요!','잠꾸러기와 춤추는 기차!'],{
  init(r,S){if(r===2||r===4)S.a.forEach((q,i)=>{if(i%2===0||r===2){q.sl=1;q.o.mode='sad';q.z=add(sign('쿨쿨',.9,{fg:'#8fd8ff'}),q.hx+.3,2.5,q.hz)}});if(r)item('wand',K.PT?0:4.6,3.1,.5,()=>{const q=S.a.find(q=>!q.done&&q!==S.d);if(q){hint('요술 호루라기! 삑!');sfx('train');q.sl=0;if(q.z)q.z.visible=false;this.seat(q,S.c.find(c=>c.k===q.k))}})},
- tap(x,y,S){const q=near(S.a.filter(q=>!q.done),x,y,.8);if(q&&q.sl){q.sl=0;q.z.visible=false;sfx('peek');q.o.mode='cheer';hint(NM[q.k]+' 일어났어요! 이제 끌어서 태워요.');after(.8,()=>{if(q.o.mode==='cheer'&&!K.lock)q.o.mode='idle'});boom(q.o,1.8,8);return true}},
+ tap(x,y,S){const q=near(S.a.filter(q=>!q.done),x,y,.8);if(q&&q.sl){q.sl=0;q.z.visible=false;sfx('peek');q.o.mode='cheer';tell(NM[q.k]+' 일어났어요! 이제 끌어서 태워요.');after(.8,()=>{if(q.o.mode==='cheer'&&!K.lock)q.o.mode='idle'});boom(q.o,1.8,8);return true}},
  upd(dt,l,r,S){if((r===1||r===4)&&!S.go&&!l&&!(S.stop>K.t)){S.ph=(S.ph||0)+dt;S.T.position.x=Math.sin(S.ph*.8)*(K.PT?.45:1.3);S.lo.spin(Math.cos(S.ph*.8)*dt*3)}
   if(r===3)S.a.forEach((q,i)=>{if(q.done||q===S.d||S.hops&&S.hops.has(q.o))return;const a=K.t*1.3+i*2;q.o.position.x=q.hx+Math.sin(a)*.6;q.o.position.y=.05+Math.abs(Math.sin(a*3))*.4});S.a.forEach(q=>{if(q.z)q.z.position.y=2.5+Math.sin(K.t*2)*.12})},
  hint(S){const q=S.a.find(q=>!q.done&&q.sl);if(q&&!S.d)return{o:q.o,h:.8}}});
@@ -79,10 +79,10 @@ twist('path',['','친구가 먼저 건너가요!','거꾸로 반짝여요!','밟
 
 twist('photo',['','폴짝! 뛰는 순간을 찰칵!','씽씽 카트를 탄 친구!','덤불 뒤에 숨은 친구!','다 함께 모여 단체 사진!'],{
  init(r,S){if(r===2)S.a.forEach((q,i)=>{const k=M.kart(FX[i]);k.scale.setScalar(.9);k.position.y=-.32;q.o.add(k);q.kt=k;q.o.position.y=.3;q.v*=1.5;q.o.mode='sit'});if(r===4){S.grp=1;S.q=S.q.slice(0,1);S.gt=0}if(r)item('clock',K.PT?1.6:4.6,3.6,1,()=>power('clock',8,'느린 시계! 모두 느릿느릿!'))},
- tap(x,y,S){if(!S.gather)return;sfx('shutter');K.ui.flash();if(S.gather<2){hint('조금만 기다려요. 다 모이면 찰칵!');return true}S.w8=1;S.gather=3;after(.1,()=>{K.draw();const[a,b]=scr([0,.9,3]),z=Math.min(K.H*.82,K.W*.96),d=K.ren.getPixelRatio();K.ui.photo(K.ren.domElement,(a-z/2)*d,(b-z*.58)*d,z*d,'우리 모두!');sfx('found');hint('찰칵! 단체 사진 완성!')});after(2.6,()=>{K.ui.photo();ok('모두 함께 멋진 사진을 찍었어요!')});return true},
+ tap(x,y,S){if(!S.gather)return;sfx('shutter');K.ui.flash();if(S.gather<2){tell('조금만 기다려요. 다 모이면 찰칵!');return true}S.w8=1;S.gather=3;after(.1,()=>{K.draw();const[a,b]=scr([0,.9,3]),z=Math.min(K.H*.82,K.W*.96),d=K.ren.getPixelRatio();K.ui.photo(K.ren.domElement,(a-z/2)*d,(b-z*.58)*d,z*d,'우리 모두!');sfx('found');hint('찰칵! 단체 사진 완성!')});after(2.6,()=>{K.ui.photo();ok('모두 함께 멋진 사진을 찍었어요!')});return true},
  upd(dt,l,r,S){if(l)return;S.a.forEach((q,i)=>{if(q.stop)return;const o=q.o;if(q.kt)q.kt.spin(dt*6);if(r===1){const s=Math.sin(K.t*3+i*1.7);o.position.y=Math.max(0,s)*1.3;o.air=s>0}if(r===3){const u=(K.t*.5+i*.37)%1;o.position.y=u<.4?-1.15:lerp(o.position.y,0,dt*8)}});
   if(r===3)for(const q of S.a)if(q.stop&&!S.hops?.has(q.o))q.o.position.y=0;
-  if(S.grp&&S.i===1&&!S.gather&&!S.w8){S.gather=1;hint('다 함께 모여요! 다 모이면 톡, 찰칵!');S.a.forEach((q,i)=>{q.stop=1;q.o.mode='run';const x=col(i,S.a.length,K.PT?.95:1.25);q.o.face(Math.sign(x-q.o.position.x)*1.4);go(q.o,x,0,3+(i%2)*.6,1.5,()=>{q.o.mode='cheer';q.o.face(0);if(i===S.a.length-1){S.gather=2;sfx('get',5)}})})}},
+  if(S.grp&&S.i===1&&!S.gather&&!S.w8){S.gather=1;tell('다 함께 모여요! 다 모이면 톡, 찰칵!');S.a.forEach((q,i)=>{q.stop=1;q.o.mode='run';const x=col(i,S.a.length,K.PT?.95:1.25);q.o.face(Math.sign(x-q.o.position.x)*1.4);go(q.o,x,0,3+(i%2)*.6,1.5,()=>{q.o.mode='cheer';q.o.face(0);if(i===S.a.length-1){S.gather=2;sfx('get',5)}})})}},
  q(){const S=K.S;if(S.grp&&S.i>=1)return;ask(({1:'폴짝 뛰는 ',2:'카트를 탄 ',3:'숨어 있는 '}[K.round]||'')+jo(NM[S.q[S.i]],'을','를')+' 찾아 찰칵 찍어 주세요!')},
  hint(S){if(S.gather)return S.gather===2?{v:[0,1,3]}:null;if(K.round===3){const q=S.a.find(q=>q.k===S.q[S.i]);if(q&&q.o.position.y<-.5)return null}}});
 {const g=GAMES.find(g=>g.id==='photo'),B=g.tap;/* 단체 사진 판: 첫 사진 뒤 끝내지 않고 모두 모인다 */g.tap=function(x,y){const S=K.S;if(S.grp&&S.q.length===1)S.q.push('group');B.call(this,x,y)}}
@@ -93,7 +93,7 @@ twist('rope',['','친구가 함께 뛰어요!','빨라졌다 느려졌다!','줄
  upd(dt,l,r,S){S.jm.forEach((f,i)=>{f.position.y=S.y*(.9+i*.1);f.air=S.y>0});if(r===4)S.b.forEach((b,i)=>b.scale.setScalar(.085+Math.sin(K.t*8+i)*.03))}});
 
 twist('vine',['','사이사이 별을 주워요!','덩굴이 앞뒤로 움직여요!','빨간 덩굴은 툭 끊어져요!','커다란 풍선 덩굴!'],{
- init(r,S){S.sr=[];if(r)for(let i=0;i<S.n;i++)for(let j=0;j<3;j++)S.sr.push(add(star(.62),i*S.G+S.G*(.3+j*.2),3.4+(j===1)*.5,0));if(r===3)S.on=k=>{S.bk=k%2?6.5:null;if(S.bk)hint('빨간 덩굴이에요! 끊어지기 전에 노란색일 때 휙!')};if(r===4){const v=S.v[S.n-1];v.bl=1;v.g.add(bake(grp(egg(1.5,1.7,1.5,'#ff5b7f',0,1.4,0),egg(.3,1.6,1.51,'#ffffff',0,1.45,.02))));S.on=k=>{if(k===S.n-1){S.b=1;after(.3,()=>{hint('풍선이 두둥실 떠올라요!');sfx('whoosh');S.up=1;const g=v.g.position;tw(g,{x:g.x+S.G-.6,y:g.y+1.6},2.2,()=>{const h=S.h;S.i=-2;h.free=0;h.rotation.set(0,Math.PI/2,0);hop(h,S.n*S.G-.1,1.75,0,.6,.8,()=>{h.mode='cheer';h.face(0);ok('풍선을 타고 정글을 건넜어요!')});tw(g,{y:g.y+9},2)})})}}}
+ init(r,S){S.sr=[];if(r)for(let i=0;i<S.n;i++)for(let j=0;j<3;j++)S.sr.push(add(star(.62),i*S.G+S.G*(.3+j*.2),3.4+(j===1)*.5,0));if(r===3)S.on=k=>{S.bk=k%2?6.5:null;if(S.bk)tell('빨간 덩굴이에요! 끊어지기 전에 노란색일 때 휙!')};if(r===4){const v=S.v[S.n-1];v.bl=1;v.g.add(bake(grp(egg(1.5,1.7,1.5,'#ff5b7f',0,1.4,0),egg(.3,1.6,1.51,'#ffffff',0,1.45,.02))));S.on=k=>{if(k===S.n-1){S.b=1;after(.3,()=>{hint('풍선이 두둥실 떠올라요!');sfx('whoosh');S.up=1;const g=v.g.position;tw(g,{x:g.x+S.G-.6,y:g.y+1.6},2.2,()=>{const h=S.h;S.i=-2;h.free=0;h.rotation.set(0,Math.PI/2,0);hop(h,S.n*S.G-.1,1.75,0,.6,.8,()=>{h.mode='cheer';h.face(0);ok('풍선을 타고 정글을 건넜어요!')});tw(g,{y:g.y+9},2)})})}}}
   if(r>1)item('wings',K.PT?-1.4:-2.4,5.2,.4,()=>{power('wings',6,'날개다! 두 번 훨훨!');S.fly=1;if(!S.b){S.ok=1;this.tap()}})},
  upd(dt,l,r,S){for(const s of S.sr){s.rotation.y+=dt*3;if(s.visible&&Math.hypot(s.position.x-S.h.position.x,s.position.y-S.h.position.y-.9)<1.2){s.visible=false;sfx('get',S.sk=(S.sk||0)+1);boom(s,0,8)}}
   if(r===2)S.v.forEach((v,i)=>{if(i)v.g.position.x=i*S.G+Math.sin(K.t*.9+i*2)*.55});if(r===4&&!S.up){const v=S.v[S.n-1];v.g.position.y=7.4+Math.sin(K.t*1.5)*.15}
@@ -113,9 +113,9 @@ twist('rail',['','비켜 주세요, 병아리!','기차 색이 바뀌어요!','�
  init(r,S){if(r===1||r===3){S.v+=.15}if(r)item('clock',K.PT?3:4.4,2.4,3,()=>power('clock',10,'느린 시계! 기차가 천천히 가요!'))},
  go(){const S=K.S,r=K.round;K.unpower();S.fp=0;S.cc=0;S.bz=null;if(S.an){S.an.visible=false;S.an=null}this.go0();if(r===1||r===4&&S.i===1){const a=S.an=add(r===1?M.chick():M.hen(),0,.12,S.N.a.z+1.7);a.scale.setScalar(1.05);S.bz=1;S.msg0=1}},
  tap(x,y,S){if(S.bz&&near([S.an],x,y,.5,100)){S.bz=null;const a=S.an;sfx('chick');hint('삐약! 비켜 줘서 고마워!');hop(a,a.position.x+3,0,a.position.z+.6,1.2,.6);return true}},
- upd(dt,l,r,S){if(!S.blk)S.blk=u=>{if(!S.bz||S.sg[4]!=='a'||S.t.position.z>S.an.position.z+1.35)return false;if(S.bz===1){S.bz=2;sfx('train');hint('병아리가 선로에 있어요! 톡 눌러 비켜 달라고 해요.')}return true};if(l||S.dn||S.w>0)return;if(S.an&&S.bz)S.an.rotation.y=Math.sin(K.t*3)*.6;
+ upd(dt,l,r,S){if(!S.blk)S.blk=u=>{if(!S.bz||S.sg[4]!=='a'||S.t.position.z>S.an.position.z+1.35)return false;if(S.bz===1){S.bz=2;sfx('train');tell('병아리가 선로에 있어요! 톡 눌러 비켜 달라고 해요.')}return true};if(l||S.dn||S.w>0)return;if(S.an&&S.bz)S.an.rotation.y=Math.sin(K.t*3)*.6;
   if((r===2||r===4&&S.i===0)&&!S.cc&&S.sg[4]==='a'&&S.u>.9&&S.cs.length>1){S.cc=1;const o=ri(0,S.cs.length-2);const n=o>=S.q[S.i]?o+1:o;S.q[S.i]=n;const c=S.cs[n],p=S.t.position.clone(),y=S.t.rotation.y;K.world.remove(S.t);S.t=add(M.loco(c[0]),p.x,p.y,p.z);S.t.scale.setScalar(.62);S.t.rotation.y=y;sfx('power');boom(S.t,.8,24,[c[0],'#ffffff']);ask('변신! '+c[1]+' 기차가 됐어요. '+c[1]+' 역으로!')}
-  if((r===3)&&!S.fp&&S.sg[4]==='a'&&S.u>1.2){S.fp=1;const q=pick(Object.values(S.N));q.d^=1;this.aim(q);sfx('click');boom(q.o,.4,12);hint('앗, 선로가 저절로 바뀌었어요! 길을 다시 봐요.')}},
+  if((r===3)&&!S.fp&&S.sg[4]==='a'&&S.u>1.2){S.fp=1;const q=pick(Object.values(S.N));q.d^=1;this.aim(q);sfx('click');boom(q.o,.4,12);tell('앗, 선로가 저절로 바뀌었어요! 길을 다시 봐요.')}},
  hint(S){if(S.bz)return S.bz===2?{o:S.an,h:.5}:null}});
 
 twist('word',['','구름이 둥실둥실 움직여요!','글자 풍선이 둥둥!','글자가 자리를 바꿔요!','비밀 이름을 맞혀요!'],{
@@ -129,10 +129,10 @@ twist('build',['','같이 쌓으면 성이 돼요!','빙글빙글 도는 모양!
  init(r,S){if(r===3||r===4){const n=S.n;S.cu=bake(grp(box(n+.7,3.6,.16,'#ff5b7f',0,1.8,n/2+.4,.06),box(.16,3.6,n+.7,'#ff5b7f',-n/2-.4,1.8,0,.06),box(.16,3.6,n+.7,'#ff5b7f',n/2+.4,1.8,0,.06),box(n+1,.2,n+1,'#ffd21f',0,3.65,0,.06)));S.cu.position.y=9;S.cu.visible=false;S.A.add(S.cu);S.ct=7;S.cc=0;S.msg='7초 동안 잘 봐요! 커튼이 닫히면 기억해서 쌓아요. 커튼을 누르면 다시 보여요.'}if(r)item('wand',K.PT?2.7:0,4.2,K.PT?1:-.5,()=>{hint('요술봉! 두 개를 쌓아 줄게요.');for(let j=0;j<2;j++)after(j*.45,()=>{const i=S.a.findIndex((v,k)=>v<S.h0[k]);if(i>=0&&!S.dn&&!K.lock){const m=S.m;S.m=0;S.t[i].o.position.y=S.a[i]*.95;const[x,y]=scr(S.t[i].o);this.tap(x,y);S.m=m}})})},
  tap(x,y,S){if(S.cc){const p=S.A.getWorldPosition(new T.Vector3());p.y+=1.4;const[a,b]=scr(p);if(Math.hypot(a-x,b-y)<Math.min(120,K.W*.2)){this.open(S);return true}}},
  open(S){S.cc=0;S.ct=5;sfx('open');tw(S.cu.position,{y:9},.5,()=>S.cu.visible=false)},
- upd(dt,l,r,S){if(r===2){S.A.rotation.y=K.t*.55}if(S.cu&&!l&&!S.dn&&!S.cc){S.ct-=dt;if(S.ct<=0){S.cc=1;S.cu.visible=true;S.cu.position.y=6;sfx('whoosh');tw(S.cu.position,{y:0},.5);hint('커튼이 닫혔어요! 기억해서 쌓아 봐요.')}}if(S.dn&&S.cc)this.open(S)}});
+ upd(dt,l,r,S){if(r===2){S.A.rotation.y=K.t*.55}if(S.cu&&!l&&!S.dn&&!S.cc){S.ct-=dt;if(S.ct<=0){S.cc=1;S.cu.visible=true;S.cu.position.y=6;sfx('whoosh');tw(S.cu.position,{y:0},.5);tell('커튼이 닫혔어요! 기억해서 쌓아 봐요.')}}if(S.dn&&S.cc)this.open(S)}});
 
 twist('king',['','번개 칸을 조심해요!','꼬마 구름이 나타났다!','별이 두 개씩 휙휙!','거대해진 구름 대왕!'],{
  init(r,S){S.zt=3;if(r===4){S.big=1;S.k.scale.setScalar(1.35);S.k.position.z=-10}if(r===2||r===4)S.mn=[-1,1].map(s=>{const m=add(grp(bake(M.cloud(.6,'#a8a2d8')),ball(.07,'#2b1a16',-.14,.02,.35),ball(.07,'#2b1a16',.14,.02,.35)),s*4,1,-4);m.s=s;return m});if(r)item('giant',K.PT?-1.9:-4,3,1.4,()=>{power('giant',9,'커다란 몸! 비도 끄떡없어요!');S.gi=1})},
  upd(dt,l,r,S){if(l||S.fin)return;if(S.mn)S.mn.forEach((m,i)=>{const a=K.t*.9+i*3.14;m.position.set(Math.cos(a)*(K.PT?2.3:3.6),1.5+Math.sin(a*2)*.5,-4+Math.sin(a)*2);if(Math.random()<dt*5)puff(m.position.x,m.position.y-.3,m.position.z,{c:'#8fd8ff',vy:-1,s:.06,l:.5})});
-  if(r===1||r===4){S.zt-=dt;if(S.zt<0&&!S.zz){const i=(S.ln+(S.b.some(q=>q.t&&q.i===S.ln)?1:0))%3;S.zz=add(box(K.PT?1.5:1.9,.12,13,'#ffe14d',S.X(i),.06,-2.6,.04,{op:.75}));sfx('peek');hint('번개가 와요! 노란 칸에서 피해요.');after(1.4,()=>{if(K.lock||S.fin)return;sfx('thunder');K.quake(.4);K.ui.flash();for(let j=0;j<7;j++)boom(S.X(i),.5,2-j*1.7,6,['#ffe14d','#ffffff']);if(S.ln===i&&!has('giant')){S.h.mode='sad';hint('찌릿! 괜찮아요, 다시 해 봐요.');after(.9,()=>S.h.mode='idle')}else hint('잘 피했어요!');S.zz.visible=false;S.zz=null;S.zt=rnd(3.5,5)})}}
+  if(r===1||r===4){S.zt-=dt;if(S.zt<0&&!S.zz){const i=(S.ln+(S.b.some(q=>q.t&&q.i===S.ln)?1:0))%3;S.zz=add(box(K.PT?1.5:1.9,.12,13,'#ffe14d',S.X(i),.06,-2.6,.04,{op:.75}));sfx('peek');tell('번개가 와요! 노란 칸에서 피해요.');after(1.4,()=>{if(K.lock||S.fin)return;sfx('thunder');K.quake(.4);K.ui.flash();for(let j=0;j<7;j++)boom(S.X(i),.5,2-j*1.7,6,['#ffe14d','#ffffff']);if(S.ln===i&&!has('giant')){S.h.mode='sad';hint('찌릿! 괜찮아요, 다시 해 봐요.');after(.9,()=>S.h.mode='idle')}else hint('잘 피했어요!');S.zz.visible=false;S.zz=null;S.zt=rnd(3.5,5)})}}
   if(r===3&&S.b.length&&S.nw!==S.x2&&S.b.some(q=>q.t&&q.u>.35)){S.x2=S.nw;const q=S.b.find(q=>q.t),i=pick([0,1,2].filter(i=>!S.b.some(b=>b.i===i)).concat(S.b.length>2?[]:[]));if(i!=null){const m=add(star(1.15,'#ff9fe0'),S.k.position.x,3.2,-7.4);S.b.push({o:m,i,t:1,u:-.05,x:S.k.position.x});sfx('throw')}}}});

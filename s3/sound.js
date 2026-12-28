@@ -30,6 +30,7 @@ const F={
  slide(){nz(.28,1500,900,.25)},click(){tone('square',520,620,.04,.1);nz(.03,2000,1200,.3)},block(i=0){mar(60+[0,2,4,5,7,9,11,12][i%8],.4);nz(.04,900,400,.2)},unblock(){tone('sine',400,250,.1,.35)},
  throw(){tone('sine',300,900,.25,.3);nz(.2,800,2200,.2)},hit(){tone('sine',220,80,.2,.6);run([84,88,91],.05,bel,.2)},laugh(){[0,.13,.26].forEach((a,i)=>tone('triangle',300-i*30,240-i*30,.1,.3,a))},rain(){nz(.4,3000,1800,.25);tone('sine',300,200,.2,.2)},
  power(){run([67,71,74,79,83,86],.05,bel,.22);tone('sawtooth',200,900,.35,.06)},event(){run([72,0,76,79],.09);run([84,88],.1,bel,.18)},thunder(){nz(.8,900,80,.6,0,'lowpass');nz(.1,4000,1500,.3)},egg(){nz(.07,2400,900,.45,0,'bandpass',3)},spring(){tone('triangle',180,1100,.4,.4);tone('sine',360,1500,.4,.2,.03)},
+ chime(){run([91,96],.1,bel,.3)},oops(){run([79,76],.11,bel,.24)},
  count(){mar(72,.4)},gogo(){mar(84,.45);bel(84,.2)}
 };
 let lastN={};export function sfx(n,a){if(!AC||window.__mute)return;const now=AC.currentTime;if(now-(lastN[n]??-1)<.045)return;lastN[n]=now;try{F[n](a)}catch(e){}}

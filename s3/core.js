@@ -121,7 +121,7 @@ const ICO={wings:()=>wing(.75),giant:()=>grp(cone(.3,.36,'#ff5b5b',0,.2,0),box(.
 export function item(k,x,y,z,f,touch){const o=add(grp(ball(.58,'#ffffff',0,0,0,{op:.32}),tor(.58,.035,'#ffffff',0,0,0),ICO[k]()),x,y,z),q={o,k,f,touch,y,p:rnd(0,6)};(S.items=S.items||[]).push(q);return q}
 export function take(q){if(q.off||lock)return;q.off=1;zoom(q.o,.01,.2,()=>q.o.visible=false,ez.in);sfx('power');boom(q.o,0,24);if(q.f)q.f();else power(q.k)}
 export const has=k=>S.pw===k;
-export function power(k,d=7,m){unpower();S.pw=k;S.pt=d;const h=S.pb||S.h;hint(m||PN[k]+' 변신!');if(!h)return;S.p0=S.p0||h.scale.x;if(k==='giant')zoom(h,S.p0*1.55,.45);else if(k==='wings'){const w=S.pv=wing(1.25);w.position.set(0,S.pb?1.1:.95,S.pb?-.7:-.42);h.add(w)}else{const w=S.pv=tor(.85,.06,k==='magnet'?'#ff4f4f':'#ffd21f',0,.25,0).ro(Math.PI/2);h.add(w)}}
+export function power(k,d=7,m,v){unpower();S.pw=k;S.pt=d;const h=S.pb||S.h;(v?tell:hint)(m||PN[k]+' 변신!');if(!h)return;S.p0=S.p0||h.scale.x;if(k==='giant')zoom(h,S.p0*1.55,.45);else if(k==='wings'){const w=S.pv=wing(1.25);w.position.set(0,S.pb?1.1:.95,S.pb?-.7:-.42);h.add(w)}else{const w=S.pv=tor(.85,.06,k==='magnet'?'#ff4f4f':'#ffd21f',0,.25,0).ro(Math.PI/2);h.add(w)}}
 export function unpower(){if(!S.pw)return;const h=S.pb||S.h;if(h){if(S.pw==='giant')zoom(h,S.p0,.35);if(S.pv)S.pv.parent&&S.pv.parent.remove(S.pv)}S.pv=null;S.pw=null}
 function itemUpd(dt){if(S.pw){S.pt-=dt;if(S.pv&&S.pw==='wings')S.pv.children.forEach((c,i)=>c.rotation.y=Math.sin(t*14)*(i<2?.6:-.6));if(S.pt<=0)unpower()}
  for(const q of S.items||[]){if(q.off)continue;q.o.position.y=q.y+Math.sin(t*2+q.p)*.12;q.o.children[2].rotation.y=Math.sin(t*2)*.5;if(q.touch&&!lock&&S.h){const a=q.o.position,b=(S.pb||S.h).getWorldPosition(pv);if(Math.hypot(a.x-b.x,a.y-b.y-.8,(a.z-b.z)*q.touch)<1.35)take(q)}}}
@@ -137,7 +137,10 @@ export const drag={start(L,x,y,h=0,u=.7){const q=near(L.filter(q=>!q.done),x,y,u
 export let ui;let tok=0,idle=0,stars=store.get('stars',{});export const starOf=()=>stars;export function wipe(){stars={};store.set('stars',stars)}
 export const setUI=u=>ui=u;
 export function ask(m){S.msg=m;if(lock)return;ui.msg(m);say(m,cur&&cur.age)}
-export function hint(m){ui.msg(m);say(m,cur&&cur.age)}
+/* 놀이 중 짧은 말: 글자는 화면에 보이고 소리는 '띠링' 효과음으로만 낸다 */
+let chT=-9;export function hint(m){ui.msg(m);if(t-chT<.3)return;chT=t;sfx(/^(앗|어이쿠|괜찮|찌릿|여기는 아무도)/.test(m)?'oops':'chime')}
+/* 다음에 할 일을 알려 주는 말: 글을 못 읽는 아이를 위해 목소리로 읽는다 */
+export function tell(m){ui.msg(m);say(m,cur&&cur.age)}
 export function clear(){for(const o of world.children.slice()){free(o);world.remove(o)}tws=[];tms=[];folks.length=0;S={};P.on=false;for(const k in held)held[k]=false;for(const p of PA){p.l=0;p.on=1}ui.pad([]);ui.photo()}
 let live=false;
 export function startGame(g){tok++;live=false;cur=g;round=0;ui.lamp(0);GV={};next(g,tok,true)}

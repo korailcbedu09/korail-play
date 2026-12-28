@@ -1,6 +1,6 @@
 // 4세 숲속 섬: 타이밍·기억·관찰 놀이 6가지
 import * as K from './core.js';import * as M from './models.js';
-const{T,game,view,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,mesh,sign,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P}=K;
+const{T,game,view,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,mesh,sign,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,tell,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P}=K;
 const{friend,hero,pals,land,NM,KIND}=M;
 const JUMP=[{k:'jump',t:'점프',big:1}];
 
@@ -14,7 +14,7 @@ game(4,'run','달려라! 점프 대모험','구멍을 폴짝','친구가 달려�
  key(k){if(k==='jump')this.jump()},tap(){this.jump()},
  jump(){const S=K.S;if(S.bub)return;S.want=.14},
  upd(dt,l){const S=K.S,h=S.h,p=h.position;V.x=p.x+(K.PT?1.5:3);V.y=1.6+Math.max(0,S.y-1.6)*.5;for(const s of S.st)s.rotation.y+=dt*3;if(S.ball){S.ball.position.x=lerp(S.ball.position.x,p.x-(S.bub?6:4.1),Math.min(1,dt*2));S.ball.rotation.z-=dt*3;if(!l&&Math.random()<dt*9)puff(S.ball.position.x,.2,.5,{c:'#ffffff',vy:2,s:.14});if(!l&&Math.random()<dt*1.5)sfx('roll')}if(S.bub||S.end||l)return;S.want=(S.want||0)-dt;const v=2.9+K.round*.12;p.x+=v*dt;
-  const fz=S.fl.find(g=>p.x>g[0]&&p.x<g[1]);if(fz&&!S.fly){S.fly=1;S.fi.visible=false;K.power('wings',60,'날개다! 점프를 톡톡 누르면 위로 훨훨!');S.vy=6;h.air=1}if(!fz&&S.fly){S.fly=0;K.unpower();S.vy=Math.min(S.vy,2);S.gr=0}
+  const fz=S.fl.find(g=>p.x>g[0]&&p.x<g[1]);if(fz&&!S.fly){S.fly=1;S.fi.visible=false;K.power('wings',60,'날개다! 점프를 톡톡 누르면 위로 훨훨!',1);S.vy=6;h.air=1}if(!fz&&S.fly){S.fly=0;K.unpower();S.vy=Math.min(S.vy,2);S.gr=0}
   if(S.fly){if(S.want>0){S.vy=4.4;S.want=0;sfx('swing')}S.vy-=8.5*dt;S.y=clamp(S.y+S.vy*dt,.5,4.3);if(S.y<=.5)S.vy=Math.max(S.vy,1.6);if(S.y>=4.3)S.vy=Math.min(0,S.vy)}else{
   const over=S.gap.some(g=>p.x>g[0]+.16&&p.x<g[1]-.16);if(S.gr){S.co=over?(S.co||0)+dt:0;if(S.co>.1){S.gr=0;S.vy=0}}
   const sp=S.spr.find(q=>!q.u&&Math.abs(q.x-p.x)<.4&&S.y<.6);if(sp){sp.u=1;S.gr=0;S.y=.4;S.vy=13.8;h.air=1;S.want=0;sfx('spring');boom(p.x,.4,0,14);tw(sp.o.scale,{y:.4},.08,()=>tw(sp.o.scale,{y:1},.4,null,ez.back));after(1.5,()=>sp.u=0)}
@@ -55,7 +55,7 @@ game(4,'photo','숲속 꼬마 사진사','찾는 친구를 찰칵','','숲속 �
  q(){const S=K.S;ask('사진기로 찰칵! '+jo(NM[S.q[S.i]],'을','를')+' 찍어 주세요.')},
  tap(x,y){const S=K.S;if(S.w8)return;const q=near(S.a,x,y,1,120);sfx('shutter');K.ui.flash();if(!q){hint('친구가 가운데 오게 톡!');return}
   if(q.k===S.q[S.i]){S.w8=1;q.stop=1;q.z=q.o.position.z;hop(q.o,clamp(q.o.position.x,-1.5,1.5),0,4,.9,.4,()=>{q.o.mode='wave';q.o.face(0)});after(.85,()=>{K.draw();const[a,b]=K.scr(q.o),z=K.H*.3,d=K.ren.getPixelRatio();K.ui.photo(K.ren.domElement,(a-z/2)*d,(b-z*.88)*d,z*d,NM[q.k]);sfx('found');hint('찰칵! '+NM[q.k]+' 사진 완성!')});after(2.7,()=>{K.ui.photo();hop(q.o,q.o.position.x,0,q.z,.9,.4,()=>{q.stop=0;q.o.mode='walk';q.o.face(Math.sign(q.v)*1.4)});S.i++;S.w8=0;if(S.i>=S.q.length)ok('멋진 사진을 다 찍었어요!');else this.q()})}
-  else{hint('이 친구는 '+jo(NM[q.k],'이에요','예요')+'. '+jo(NM[S.q[S.i]],'을','를')+' 찾아봐요!');q.o.hd.rotation.z=.4}},
+  else{tell('이 친구는 '+jo(NM[q.k],'이에요','예요')+'. '+jo(NM[S.q[S.i]],'을','를')+' 찾아봐요!');q.o.hd.rotation.z=.4}},
  upd(dt){const S=K.S;for(const q of S.a){if(q.stop)continue;const p=q.o.position;p.x+=q.v*dt;if(Math.abs(p.x)>S.w&&Math.sign(p.x)===Math.sign(q.v)){q.v*=-1;q.o.face(Math.sign(q.v)*1.4)}}},
  hint(){const S=K.S,q=S.a.find(q=>q.k===S.q[S.i]);return!S.w8&&q&&{o:q.o,h:1}}});
 
@@ -64,7 +64,7 @@ game(4,'rope','하나 둘 줄넘기','초록 불에 폴짝','줄이 돌아와요
  key(k){if(k==='jump')this.tap()},tap(){const S=K.S;if(S.y<=0&&!S.st){S.vy=K.has('giant')||K.has('wings')?8.6:7;S.y=.01;S.h.air=1;sfx('jump')}},
  num(){const S=K.S;K.world.remove(S.tag);S.tag=add(sign(''+S.c,1.5,{fg:'#ffd21f'}),0,3.75,-.6);zoom(S.tag,1.4,.3)},
  upd(dt,l){const S=K.S;if(S.y>0||S.vy>0){S.vy-=18*dt;S.y=Math.max(0,S.y+S.vy*dt);if(S.y===0){S.vy=0;S.h.air=0;S.h.sq=.2}}if(!S.hops)S.h.position.y=S.y;if(S.go>0&&!l){S.go-=dt;if(S.go<=0)hint('시작!')}
-  if(!l&&S.go<=0&&!S.st){const a=S.ph;S.ph+=dt*6.2832/(S.P*(S.ph>3.3&&S.tm||1));if(a<2.2&&S.ph>=2.2)sfx('rope');if(a<Math.PI&&S.ph>=Math.PI){if(S.y>.12){S.c++;S.cb&&S.cb();this.num();sfx('get',S.c);if(S.c>=S.n)after(.45,()=>ok('줄넘기 '+S.n+'번 성공!'))}else{S.st=1;sfx('bump');S.h.sq=.3;hint('괜찮아요! 발밑이 초록색일 때 점프!');after(1.5,()=>{S.st=0;S.ph=0})}}if(S.ph>=6.2832)S.ph-=6.2832}
+  if(!l&&S.go<=0&&!S.st){const a=S.ph;S.ph+=dt*6.2832/(S.P*(S.ph>3.3&&S.tm||1));if(a<2.2&&S.ph>=2.2)sfx('rope');if(a<Math.PI&&S.ph>=Math.PI){if(S.y>.12){S.c++;S.cb&&S.cb();this.num();sfx('get',S.c);if(S.c>=S.n)after(.45,()=>ok('줄넘기 '+S.n+'번 성공!'))}else{S.st=1;sfx('bump');S.h.sq=.3;tell('괜찮아요! 발밑이 초록색일 때 점프!');after(1.5,()=>{S.st=0;S.ph=0})}}if(S.ph>=6.2832)S.ph-=6.2832}
   const tl=(Math.PI-S.ph)/6.2832*S.P,g=tl<.6&&tl>.06&&!S.st;S.gd=g;S.d.material.color.set(g?'#5fe06a':'#ffffff');S.d.material.emissive.set(g?'#2fae3a':'#000000');S.d.material.emissiveIntensity=g?.5:0;
   S.b.forEach((b,i)=>{const u=i/24,q=Math.sin(u*Math.PI)**.7*1.12;b.position.set(lerp(-2.1,2.1,u),1.2+q*Math.cos(S.ph)*(Math.cos(S.ph)<0?1:1.5),q*Math.sin(S.ph)*1.1+.3*(1-Math.sin(u*Math.PI)))});for(const f of S.R){f.aL.rotation.x=f.aR.rotation.x=-1.3-Math.cos(S.ph)*.5}},
  hint(){return{pad:'jump',now:K.S.gd&&K.S.y<=0}}});
@@ -74,7 +74,7 @@ game(4,'vine','덩굴 타고 휙휙','노란색이 되면 휙','덩굴이 노란
   S.v=[];for(let i=0;i<S.n;i++){const g=add(grp(),i*S.G,7.4,0),m=cyl(.085,.085,4.4,'#4c9b3a',0,-2.2,0,{em:'#000000',ei:1});m.material=m.material.clone();m.userData.own=1;g.add(m);for(let j=0;j<5;j++)g.add(egg(.17,.07,.1,'#7ed95f',j%2?.16:-.16,-.6-j*.8,0));S.v.push({g,m,p:i*1.1})}
   S.i=-1;hero(-3,1.75,0).snapTo(Math.PI/2);view({x:0,y:4,z:0,w:K.PT?6.6:11,h:8.2,p:.08,s:4})},
  end(v){const a=v.g.rotation.z;return[v.g.position.x+Math.sin(a)*4.4,7.4-Math.cos(a)*4.4]},
- tap(){const S=K.S,h=S.h;if(S.b)return;if(S.i<0){S.b=1;sfx('jump');const e=this.end(S.v[0]);hop(h,e[0],e[1]-2.3,0,1,.5,()=>this.on(0));return}if(!S.ok&&!K.has('wings')){S.b=1;S.i0=S.i;S.i=-2;sfx('whoosh');hint('앗! 노란색이 될 때까지 기다려요.');h.free=0;h.rotation.set(0,Math.PI/2,0);hop(h,h.position.x+.6,.1,0,.4,.55,()=>{sfx('splash');boom(h,.4,18,['#ffffff','#8fe3ff']);const b=M.bubble();h.add(b);after(.5,()=>{const e=S.v[S.i0].g.position.x;hop(h,e,1.2,0,1.6,1,()=>{h.remove(b);sfx('pop');this.on(S.i0)})})});return}
+ tap(){const S=K.S,h=S.h;if(S.b)return;if(S.i<0){S.b=1;sfx('jump');const e=this.end(S.v[0]);hop(h,e[0],e[1]-2.3,0,1,.5,()=>this.on(0));return}if(!S.ok&&!K.has('wings')){S.b=1;S.i0=S.i;S.i=-2;sfx('whoosh');tell('앗! 노란색이 될 때까지 기다려요.');h.free=0;h.rotation.set(0,Math.PI/2,0);hop(h,h.position.x+.6,.1,0,.4,.55,()=>{sfx('splash');boom(h,.4,18,['#ffffff','#8fe3ff']);const b=M.bubble();h.add(b);after(.5,()=>{const e=S.v[S.i0].g.position.x;hop(h,e,1.2,0,1.6,1,()=>{h.remove(b);sfx('pop');this.on(S.i0)})})});return}
   S.b=1;const k=S.i+1;S.i=-2;sfx('whoosh');h.free=0;h.rotation.set(0,Math.PI/2,0);if(k<S.n)hop(h,S.v[k].g.position.x-.3,1.0,0,1.1,.5,()=>{this.on(k);if(S.fly){S.fly--;after(.25,()=>{S.ok=1;this.tap()})}});else hop(h,S.n*S.G-.2,1.75,0,1.6,.6,()=>{sfx('land');h.mode='cheer';h.face(0);ok('덩굴을 타고 건너왔어요!')})},
  on(k){const S=K.S;S.i=k;S.b=0;S.h.mode='hang';S.h.free=1;S.v[k].p=-K.t*1.75+3.6;S.sw=0;S.on&&S.on(k);sfx('grab');sfx('get',k)},
  upd(dt){const S=K.S;S.v.forEach((v,i)=>{const a=Math.sin(K.t*1.75+v.p)*(i===S.i?.55:.18),o=v.g.rotation.z;v.g.rotation.z=lerp(o,a,Math.min(1,dt*6));const g=i===S.i&&v.g.rotation.z>.2;if(i===S.i){if(g&&!S.ok)sfx('swing');S.ok=g}v.m.material.color.set(g?'#ffd21f':'#4c9b3a');v.m.material.emissive.set(g?'#c99a00':'#000000');v.m.material.emissiveIntensity=g?.5:0});if(S.i>=0){const v=S.v[S.i],e=this.end(v),h=S.h,a=v.g.rotation.z;h.position.set(e[0]-Math.sin(a)*-1.2-Math.sin(a)*1.2+Math.sin(a)*.6,e[1]-1.55,0);h.rotation.set(0,Math.PI/2*.7,a*.8);if(h.rotation.order!=='ZYX')h.rotation.order='ZYX'}V.x=S.h.position.x+1},

@@ -1,6 +1,6 @@
 // 3세 바다 섬: 끌기·꾹 누르기 놀이 6가지
 import * as K from './core.js';import * as M from './models.js';
-const{T,game,view,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,mesh,sign,face,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P,drag}=K;
+const{T,game,view,add,ball,egg,cyl,cone,tor,box,disc,star,heart,grp,bake,mesh,sign,face,tw,go,zoom,after,hop,ez,boom,puff,ok,ask,hint,tell,sfx,near,rnd,ri,pick,shuf,clamp,lerp,col,jo,FX,V,P,drag}=K;
 const{friend,hero,pals,land,NM,KIND}=M;
 
 game(3,'dive','바닷속 진주 줍기','손가락을 따라 헤엄쳐요','손가락으로 끌면 헤엄쳐요. 반짝반짝 진주를 모두 주워요!','바닷속 보물 대장!',{
@@ -21,7 +21,7 @@ game(3,'board','기차에 타요','얼굴을 보고 짝지어요','친구를 끌
   const w0=-(n*gx)/2+.1;S.c=ks.map((k,i)=>{const w=M.wagon(c[i]);w.position.set(w0+gx*i+.1,0,tz);w.scale.set(gx/2.5,1,1);S.T.add(w);const pl=grp(cyl(.62,.62,.08,'#ffffff',0,0,0).ro(Math.PI/2),face(k,1.08).at(0,0,.05));pl.position.set(w.position.x,.72,tz+.64);S.T.add(pl);return{w,k,x:w.position.x}});
   const l=M.loco();l.position.set(w0+gx*n+.2,0,tz);l.scale.setScalar(K.PT?.85:1);S.T.add(l);S.lo=l;const o=shuf(ks),px=K.PT?1.55:2.1;S.a=o.map((k,i)=>{const f=friend(k,{s:.85}),x=col(i,n,px),z=1.5+(K.PT&&i%2?1.1:0);add(f,x,0,z);return{o:f,k,hx:x,hz:z,hy:0}});add(box(n*px+1.4,.12,K.PT?3.2:2.2,'#ffffff',0,-.02,K.PT?2:1.5,.05));S.a.forEach(q=>{q.o.position.y=q.hy=.05});view({x:.5,y:.9,z:.3,w:n*gx+(K.PT?2.9:4.6),h:5.6,p:.42});ask('친구를 끌어서 똑같은 얼굴이 있는 칸에 태워 주세요!')},
  tap(x,y){drag.start(K.S.a,x,y,.05,.8)},move:drag.move,
- up(){const S=K.S,q=S.d;if(!q)return;S.d=null;const X=S.T.position.x,c=S.c.slice().sort((a,b)=>Math.abs(a.x+X-q.o.position.x)-Math.abs(b.x+X-q.o.position.x))[0];if(q.o.position.z>.55){drag.home(q);return}if(c.k!==q.k){sfx('no');hint(NM[q.k]+' 얼굴이 있는 칸은 어디일까요?');drag.home(q);return}
+ up(){const S=K.S,q=S.d;if(!q)return;S.d=null;const X=S.T.position.x,c=S.c.slice().sort((a,b)=>Math.abs(a.x+X-q.o.position.x)-Math.abs(b.x+X-q.o.position.x))[0];if(q.o.position.z>.55){drag.home(q);return}if(c.k!==q.k){sfx('no');tell(NM[q.k]+' 얼굴이 있는 칸은 어디일까요?');drag.home(q);return}
   this.seat(q,c)},
  seat(q,c){const S=K.S;q.done=1;S.stop=K.t+.8;sfx('jump');hop(q.o,c.x+S.T.position.x,.45,-1.6,1,.35,()=>{sfx('land');boom(q.o,1.6,10);q.o.mode='wave';S.T.attach(q.o);if(++S.g===S.n){after(.5,()=>{sfx('train');S.go=1;after(.8,()=>ok('모두 탔어요. 출발!'))})}})},
  upd(dt){const S=K.S;if(S.go){S.v=Math.min(6,(S.v||0)+dt*2.4);S.T.position.x+=S.v*dt;S.lo.spin(S.v*dt*3);S.c.forEach(c=>c.w.spin(S.v*dt*3));if(Math.random()<dt*9){sfx('chug');puff(S.T.position.x+S.lo.position.x+.75,2.2,-1.6,{vy:2,g:-1,s:.3,l:1})}}},
