@@ -1,6 +1,6 @@
 // 소리: 마림바·우쿨렐레 느낌의 직접 지은 음악과 효과음, 음성 안내
 export const store={get(k,d){try{const v=localStorage.getItem('korail3_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('korail3_'+k,JSON.stringify(v))}catch(e){}}};
-export const opt={voice:store.get('voice','f'),music:store.get('music',true),who:store.get('who','bear')};
+export const opt={music:store.get('music',true),who:store.get('who','bear')};
 let AC=null,mainG,musG,nb;
 export function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.connect(AC.destination);mainG=AC.createGain();mainG.gain.value=.55;mainG.connect(c);musG=AC.createGain();musG.gain.value=.2;musG.connect(c);nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
 const midi=n=>440*2**((n-69)/12);
@@ -50,12 +50,10 @@ export function music(age,n=0,r=0){if(mi){clearInterval(mi);mi=null}lastSong=[ag
   if(s%2)nz(.04,8000,7000,.12,d+sw,'highpass',1,musG);if(r===4&&s%4===0){tone('sine',150,45,.13,.8,d,musG)}if(r===4?s%4===2:s%8===4)nz(.09,1900,1300,.2,d,'bandpass',1,musG);at+=sp;i++}},90)}
 const minor=(b,tr,age)=>({1:[57],2:[],3:[50],4:[52],5:[52,45,47]}[age]||[]).includes(b-tr);
 let lastSong=[0,0,0];export const remusic=()=>music(...lastSong);
-/* 음성 */
-let KO=[];const vs=()=>{try{KO=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}catch(e){}};if('speechSynthesis'in window){vs();try{speechSynthesis.onvoiceschanged=vs}catch(e){}}
-const ML=/injoon|hyunsu|minsu|bongjin|gookmin|minho|jinho|\bmale|남성|남자/i;let sid=0,warm=0;
-export function unlock(){audio();if(!warm&&'speechSynthesis'in window){warm=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
-export function say(s,age=3){const id=++sid;if(window.__mute||opt.voice==='x'||!('speechSynthesis'in window))return;const end=()=>{if(id===sid&&musG)musG.gain.value=.2};
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='ko-KR';const m=KO.find(v=>ML.test(v.name)),f=KO.find(v=>!ML.test(v.name)),v=opt.voice==='m'?(m||f):(f||m);if(v)u.voice=v;u.rate=age<4?.88:.96;u.pitch=opt.voice==='m'?(m?1:.55):1.2;u.onend=u.onerror=end;if(musG)musG.gain.value=.07;setTimeout(()=>{if(id===sid)try{speechSynthesis.speak(u)}catch(e){end()}},40);setTimeout(end,1800+s.length*240)}catch(e){end()}}
+/* 목소리: voice.js의 한 가지 목소리. 말하는 동안 음악을 줄인다 */
+let sid=0;
+export function unlock(){audio();KVoice.unlock()}
+export function say(s){const id=++sid;if(window.__mute||!KVoice.on)return Promise.resolve();if(musG)musG.gain.value=.07;const end=()=>{if(id===sid&&musG)musG.gain.value=.2};return KVoice.say(s).then(end,end)}
 /* 리듬 놀이: 가락·반주·장구 */
 export function note(p,d,at,k){if(!AC||window.__mute)return;if(k==='b'){tone('sine',midi(p-12),0,Math.min(1,d),.4,at);uke(p+12,.12,at);uke(p+19,.1,at+.02);uke(p+12,.1,at+d*.6)}else if(k==='h')nz(.05,p?6500:8500,6000,p?.12:.06,at,'highpass');else if(k===3){bel(p+12,.26,at);mar(p+12,.2,at)}else if(k===2){tone('triangle',midi(p),0,d*1.1+.15,.3,at);tone('sine',midi(p+12),0,d+.1,.08,at)}else{mar(p+12,.42,at);if(k===4)bel(p+24,.12,at)}}
 export function drum(k){if(!AC||window.__mute)return;if(k==='D'){nz(.05,2600,1500,.5,0,'bandpass',1.5);tone('triangle',420,300,.07,.4)}else{tone('sine',150,62,.24,.9);nz(.04,500,200,.35)}}

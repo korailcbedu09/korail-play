@@ -46,12 +46,12 @@ const ui={msg(s){$('ms').textContent=s},lamp(n){[...$('lamps').children].forEach
 K.setUI(ui);
 function hud(){const n=Object.values(K.starOf()).reduce((a,b)=>a+b,0);$('sc').textContent=n+'개';$('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:${IS[a].c}"><b>${a}세</b><span>${IS[a].n}</span></button>`).join('');for(const a of[2,3,4,5])$('a'+a).onclick=()=>{if(busy)return;unlock();sfx('tap');if(a===age)return;age=a;store.set('age',a);say(IS[a].n);ui.iris(()=>{hud();map()},()=>{})};
  $('who').innerHTML=M.KIND.map(k=>`<button id="w-${k}" aria-pressed="${k===opt.who}" aria-label="${M.NM[k]}"><img src="${k}.webp" alt="">${M.NM[k]}</button>`).join('');for(const k of M.KIND)$('w-'+k).onclick=()=>{unlock();sfx('get',M.KIND.indexOf(k));opt.who=k;store.set('who',k);hud();map();me.mode='cheer';setTimeout(()=>{if(mapOn&&me)me.mode='idle'},1300);say(K.jo(M.NM[k],'이랑','랑')+' 같이 가요!')};
- for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).setAttribute('aria-pressed',opt.voice===v);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
+ $('vOn').setAttribute('aria-pressed',KVoice.on);$('vOff').setAttribute('aria-pressed',!KVoice.on);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
 const nextOf=g=>{const L=GAMES.filter(q=>q.age===g.age);return L[(L.indexOf(g)+1)%L.length]};let lastG=null;
 $('bk').onclick=()=>{sfx('tap');home()};$('pg').onclick=()=>{sfx('get',4);enter(nodes[me.k].g)};$('px').onclick=()=>{sfx('tap');$('pick').hidden=true;nodes.forEach(q=>q.b.classList.remove('sel'))};$('wh').onclick=home;$('wa').onclick=()=>enter(K.cur);$('wn').onclick=()=>{const g=nextOf(K.cur);store.set('at'+age,g.id);enter(g)};
 $('re').onclick=()=>{unlock();const m=K.S.msg||(K.cur&&K.cur.ask);if(m){ui.msg(m);say(m,K.cur&&K.cur.age)}};
 $('st').onclick=()=>{unlock();sfx('tap');$('set').hidden=false;$('sx').focus()};$('sx').onclick=()=>{$('set').hidden=true;$('st').focus()};
-for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).onclick=()=>{unlock();opt.voice=v;store.set('voice',v);hud();if(v==='x'){try{speechSynthesis.cancel()}catch(e){}}else say('안녕! 우리 같이 모험을 떠나자!')};
+for(const[i,v]of[['vOn',true],['vOff',false]])$(i).onclick=()=>{unlock();KVoice.set(v);hud();if(v)say('안녕! 우리 같이 모험을 떠나자!')};
 $('mu').onclick=()=>{unlock();sfx('tap');opt.music=!opt.music;store.set('music',opt.music);hud();remusic()};
 $('rs').onclick=()=>{$('ask').hidden=false;$('an').focus()};$('an').onclick=()=>$('ask').hidden=true;$('ay').onclick=()=>{K.wipe();$('ask').hidden=$('set').hidden=true;hud();map()};
 function bindCanvas(){cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();if(e.isPrimary===false&&K.P.on)return;try{cv.setPointerCapture(e.pointerId)}catch(x){}K.pDown(e.clientX,e.clientY)});
@@ -63,7 +63,6 @@ const fail=(m,c)=>window.__fail(m,c);
 const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'jump',f:'left',j:'right'};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ask').hidden)$('ask').hidden=true;else if(!$('set').hidden)$('set').hidden=true;else if(!mapOn)home();return}const k=KEY[e.key];if(k&&!mapOn&&K.cur&&$('win').hidden&&!(k==='jump'&&e.target.closest&&e.target.closest('button'))){e.preventDefault();if(!e.repeat){unlock();K.key(k,1)}}});addEventListener('keyup',e=>{const k=KEY[e.key];if(k)K.key(k,0)});
 let pt=null;addEventListener('resize',()=>{measure();const n=innerHeight>innerWidth;if(mapOn&&n!==pt)map();pt=n;setTimeout(()=>{measure();pins()},120)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechSynthesis.cancel()}catch(e){}});
 /* 시작 */
 let cv;
 async function boot(){K.initGL($('gl'));cv=$('gl');bindCanvas();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('화면이 잠깐 멈췄어요. 다시 열기를 눌러 주세요.','G2')});

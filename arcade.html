@@ -63,7 +63,7 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 </style>
 <div class="floor"><div class="wrap" id="ages" role="group" aria-label="나이 고르기"></div></div>
 <div class="wrap set" role="group" aria-label="소리와 별">
- <button id="vf">여자 목소리</button><button id="vm">남자 목소리</button><button id="vx">목소리 끄기</button><button id="mu">배경 음악</button><b id="sc"></b><button id="rs">별 초기화</button><a href="season1.html">시즌 1 놀이마당으로</a><a href="season3.html">시즌 3 모험섬으로</a>
+ <button id="vOn">목소리 켜기</button><button id="vOff">목소리 끄기</button><button id="mu">배경 음악</button><b id="sc"></b><button id="rs">별 초기화</button><a href="season1.html">시즌 1 놀이마당으로</a><a href="season3.html">시즌 3 모험섬으로</a>
 </div>
 <style>
 .cabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px) clamp(8px,2vw,24px);padding-block:14px 40px}
@@ -115,6 +115,7 @@ h1{margin:0;font-size:clamp(25px,6.6vw,54px);line-height:1.15;font-weight:700;te
 <div class="pop" id="win" hidden><div role="dialog" aria-label="놀이 완료"><canvas id="wc" width="72" height="72"></canvas><h3 id="wt"></h3><p id="wp"></p><div class="row"><button id="wa">한 번 더</button><button id="wn" class="hot">다음 놀이</button><button id="wh">오락실로</button></div></div></div>
 <div class="pop" id="ask" hidden><div role="dialog" aria-label="별 초기화"><h3>별을 모두 지울까요?</h3><p>지운 별은 되돌릴 수 없어요.</p><div class="row"><button id="an" class="hot">그대로 두기</button><button id="ay">모두 지우기</button></div></div></div>
 
+<script src="voice.js"></script>
 <script src="sprites.js"></script>
 <script src="engine.js"></script>
 <script src="games2.js"></script>
@@ -142,13 +143,13 @@ function home(){document.documentElement.style.setProperty('--age','var('+AGEC[a
  $('ages').innerHTML=[2,3,4,5].map(a=>`<button id="a${a}" aria-pressed="${a===age}" style="--c:var(${AGEC[a]})">${a}세</button>`).join('');[2,3,4,5].forEach(a=>$('a'+a).onclick=()=>{audio();sfx('coin');age=a;store.set('age',a);home();$('a'+a).focus({preventScroll:true})});
  const L=GAMES.filter(g=>g.age===age);const card=g=>`<button class="cab" id="g-${g.id}"><span class="scr"><canvas></canvas></span><span class="deck"><i></i><i></i><i></i></span><strong>${g.t}</strong><small>${g.d}</small>${stars[g.id]?`<em>★${stars[g.id]}</em>`:''}</button>`;$('cabs').innerHTML=L.filter(g=>!g.ieum).map(card).join('');const I=L.filter(g=>g.ieum);$('ieum').hidden=!I.length;$('icabs').innerHTML=I.map(card).join('');
  L.forEach(g=>{const b=$('g-'+g.id);icon(b.querySelector('canvas'),g);b.onclick=()=>enter(g)});draws();sets()}
-function sets(){for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).setAttribute('aria-pressed',opt.voice===v);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
-let unlocked=0,pos=0;function unlock(){audio();if(!unlocked&&'speechSynthesis'in window){unlocked=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
+function sets(){$('vOn').setAttribute('aria-pressed',KVoice.on);$('vOff').setAttribute('aria-pressed',!KVoice.on);$('mu').setAttribute('aria-pressed',opt.music);$('mu').textContent='배경 음악 '+(opt.music?'켜짐':'꺼짐')}
+let pos=0;function unlock(){audio();KVoice.unlock()}
 function enter(g){unlock();if($('play').hidden)pos=scrollY;$('win').hidden=true;$('play').hidden=false;$('home').hidden=true;$('ti').textContent=g.t;startGame(g)}
 function leave(){stopGame();$('win').hidden=true;$('play').hidden=true;$('home').hidden=false;home();scrollTo(0,pos)}
 $('bk').onclick=leave;$('wh').onclick=leave;$('wa').onclick=()=>enter(cur);$('wn').onclick=()=>{const L=GAMES.filter(g=>g.age===cur.age);enter(L[(L.indexOf(cur)+1)%L.length])};
 $('re').onclick=()=>{if(!lock&&S.msg){ui.msg(S.msg);say(S.msg)}};
-for(const[i,v]of[['vf','f'],['vm','m'],['vx','x']])$(i).onclick=()=>{unlock();opt.voice=v;store.set('voice',v);sets();if(v==='x'){try{speechSynthesis.cancel()}catch(e){}}else say('안녕! 우리 같이 놀자!')};
+for(const[i,v]of[['vOn',true],['vOff',false]])$(i).onclick=()=>{unlock();KVoice.set(v);sets();if(v)say('목소리를 켰어요. 우리 같이 놀자!')};
 $('mu').onclick=()=>{unlock();sfx('tap');opt.music=!opt.music;store.set('music',opt.music);sets()};
 $('rs').onclick=()=>{$('ask').hidden=false;$('an').focus()};$('an').onclick=()=>$('ask').hidden=true;$('ay').onclick=()=>{stars={};store.set('stars',stars);$('ask').hidden=true;home()};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();unlock();try{cv.setPointerCapture(e.pointerId)}catch(x){}pDown(...at(e),e.pointerId)});
@@ -157,7 +158,6 @@ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>pUp(...at(e
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ask').hidden)$('ask').hidden=true;else if(playing)leave()}});
 new ResizeObserver(()=>{if(playing)resize()}).observe($('crt'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){try{speechSynthesis.cancel()}catch(e){}}});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 setInterval(()=>{if(!$('home').hidden&&!document.hidden)hero(calm?0:performance.now()/1000)},140);
 function begin(d){home();hero(0);requestAnimationFrame(frame);const g=d&&GAMES.find(g=>g.id===d.g);if(g)enter(g)}

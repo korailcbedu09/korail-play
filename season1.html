@@ -79,12 +79,10 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
   </div>
   <div class="ctrls" role="group" aria-label="놀이 설정">
    <span class="lvg" id="lvg" role="group" aria-label="나이"></span>
-   <button class="pill" id="voiceBtn" aria-pressed="true">소리 켜짐</button>
-   <span class="vcg" id="vcg" role="group" aria-label="나레이션 목소리"></span>
+   <span class="vcg" role="group" aria-label="목소리"><button class="pill" id="vOn">목소리 켜기</button><button class="pill" id="vOff">목소리 끄기</button></span>
    <span class="stars" id="stars">⭐ 0개</span>
    <button class="pill reset" id="resetBtn">별 초기화</button>
   </div>
-  <p class="vinfo" id="vinfo"></p>
   <style>
   .arc{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,24px);margin:10px 0 4px;padding:12px 18px;border-radius:24px;background:#e8432e;border:6px dotted #ffd860;box-shadow:0 6px 0 #a82c20;color:#fff;text-decoration:none;text-align:left;word-break:keep-all}
   .arc:active{transform:translateY(3px);box-shadow:0 3px 0 #a82c20}
@@ -103,7 +101,7 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 .tile:hover{transform:translateY(-4px)}.tile:active{transform:translateY(3px);box-shadow:0 3px 0 var(--woodD)}
 .tile .pic{position:relative;width:100%;aspect-ratio:1/.85;border-radius:clamp(14px,2.4vw,24px);overflow:hidden;margin-bottom:6px;background-size:cover;background-position:center}
 .tile .pic img{position:absolute;left:50%;bottom:4%;height:84%;transform:translateX(-50%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
-.lvg{display:inline-flex;gap:6px;flex-wrap:wrap}.vcg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}.vinfo{text-align:center;color:var(--soft);font-size:.8em;margin:4px 0 0;font-weight:400}
+.lvg{display:inline-flex;gap:6px;flex-wrap:wrap}.vcg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
 .tile h3{font-size:clamp(14px,2.4vw,26px)}
 .tile span{color:var(--soft);font-size:.9em}
 .tag{font-size:.8em;background:var(--sun);color:#4a2f1c;border-radius:999px;padding:2px 12px;font-weight:800}
@@ -119,7 +117,7 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
   <div class="grid" id="tiles2"></div>
   </div>
   <p class="note">선생님 안내: 나이 단추로 2세부터 5세까지 난이도가 바뀌며, 놀이마다 다섯 번을 해내면 별을 하나 받습니다. 음성과 효과음은 화면을 한 번 누른 뒤부터 나옵니다. 모은 별은 이 기기에만 저장되며, ‘별 초기화’로 0개로 되돌릴 수 있습니다.</p>
-  <details class="note"><summary>동물 소리 출처</summary>실제 녹음 소리를 사용했습니다(Freesound, OpenGameArt; AntumDeluge 사운드 팩 정리). 고양이: blimp66 <a href="https://freesound.org/s/397661/">freesound.org/s/397661</a> (CC BY 3.0), 돼지: yottasounds <a href="https://freesound.org/s/174615/">freesound.org/s/174615</a> (CC BY 3.0). 강아지 ivolipa, 소 JosephSardin, 닭 poorenglishjuggler, 개구리 kayceemixer, 오리 DrMaysta, 양 mikewest, 말 foxen10, 쥐 AntumDeluge, 사자 felix.blume, 벌 DrDufus: CC0. 길이·음량을 다듬어 사용했습니다.</details>
+  <details class="note"><summary>목소리·동물 소리 출처</summary>안내 목소리는 AI(Supertonic 3)로 만든 합성 음성입니다. 동물 소리는 실제 녹음 소리를 사용했습니다(Freesound, OpenGameArt; AntumDeluge 사운드 팩 정리). 고양이: blimp66 <a href="https://freesound.org/s/397661/">freesound.org/s/397661</a> (CC BY 3.0), 돼지: yottasounds <a href="https://freesound.org/s/174615/">freesound.org/s/174615</a> (CC BY 3.0). 강아지 ivolipa, 소 JosephSardin, 닭 poorenglishjuggler, 개구리 kayceemixer, 오리 DrMaysta, 양 mikewest, 말 foxen10, 쥐 AntumDeluge, 사자 felix.blume, 벌 DrDufus: CC0. 길이·음량을 다듬어 사용했습니다.</details>
  </div>
 </main>
 
@@ -195,6 +193,7 @@ h2,h3,.q,.opt,.opt small,.wd,.word .w,.say,.num,.plus,.pat .qm,.dlg h3,.go,.key,
 <div class="dlg" id="yay" role="dialog" aria-modal="true"><div><img id="yayImg" src="rabbit.webp" alt=""><h3 id="yayT">참 잘했어요!</h3><p>다섯 번을 모두 해내서 별 하나를 받았어요 ⭐</p><button id="again">한 번 더</button><button id="toHome">놀이판으로</button></div></div>
 <div class="dlg" id="conf" role="dialog" aria-modal="true"><div><h3>별을 처음부터?</h3><p id="confP">모은 별을 0개로 되돌릴까요?</p><button id="confYes">네, 되돌려요</button><button id="confNo">아니요</button></div></div>
 
+<script src="voice.js"></script>
 <script>
 try{const ua=navigator.userAgent;if(/KAKAOTALK/i.test(ua)&&!/[?&]ext=1/.test(location.search)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+location.pathname+'?ext=1'+location.hash)}else if(/Line\//i.test(ua)&&!/openExternalBrowser/.test(location.search)){location.href=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash}}catch(e){}
 </script>
@@ -205,14 +204,14 @@ const R=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const js=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&c<11172&&c%28)?a:b)};
 const store={get(k,d){try{const v=localStorage.getItem('hanul_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hanul_'+k,JSON.stringify(v))}catch(e){}}};
-const st={vc:({woman:'girl',man:'boy'}[store.get('vc','girl')]||store.get('vc','girl')),lv:store.get('lv',1),voice:store.get('voice',true),stars:store.get('stars',0)};
+const st={lv:store.get('lv',1),stars:store.get('stars',0)};
 const KN=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘','열셋','열넷','열다섯'];
 const ND=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두','열세','열네','열다섯'];
 const cnt=(n,u)=>(ND[n]||n)+' '+u;
 
 /* ── 소리 ── */
 let ac=null,nbuf=null;
-function A(){if(!st.voice)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function A(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
 function tone(f,t0,d,type,vol,f2){const a=A();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 function noise(t0,d,vol,f1,f2,ft){const a=A();if(!a)return;if(!nbuf){nbuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=nbuf.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
  const t=a.currentTime+t0,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=nbuf;f.type=ft||'bandpass';f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.05)}
@@ -235,22 +234,9 @@ const S={
  swoosh(){noise(0,.4,.3,300,3000)},
  click(){tone(1000,0,.05,'sine',.08)}
 };
-let koV=null,VMAP={};const MALE=/injoon|minjun|hyunsu|bongjin|gookmin|jinho|seungwoo|male|남성|남자/i,KID=/seohyeon|child|kid|아이/i;
-function pickV(){try{const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));koV=v[0]||null;
- const M=v.filter(x=>MALE.test(x.name)),F=v.filter(x=>!MALE.test(x.name)),K=F.filter(x=>KID.test(x.name)),nat=x=>/natural|online|neural/i.test(x.name)?0:1,srt=a=>a.slice().sort((a,b)=>nat(a)-nat(b));
- const fs=srt(F.filter(x=>!KID.test(x.name))),ms=srt(M);
- const woman=fs.find(x=>/sunhi/i.test(x.name))||fs[0]||K[0]||koV, man=ms.find(x=>/injoon/i.test(x.name))||ms[0]||null;
- VMAP={girl:K[0]||woman,boy:man,man};vinfo()}catch(e){}}
-
-/* 목소리 4가지: 기기의 한국어 목소리에 높낮이·빠르기를 달리해 만듦 */
-const VC=[{k:'girl',l:'👧 여자 목소리로 놀이하기',g:'f',p:1.3,r:1.05},{k:'boy',l:'👦 남자 목소리로 놀이하기',g:'m',p:1.15,r:1.02,fp:.7}];
-function vc(){return VC.find(x=>x.k===({woman:'girl',man:'boy'}[st.vc]||st.vc))||VC[0]}
-function vinfo(){const el=document.getElementById('vinfo');if(!el)return;if(!('speechSynthesis' in window)){el.textContent='이 화면에서는 음성 안내가 안 나와요. 크롬이나 삼성 인터넷으로 열어 주세요 (효과음은 나와요)';return}
- const c=vc(),v=VMAP[c.k]||VMAP.girl||koV;el.textContent=v?('이 기기 목소리: '+v.name.replace(/ - Korean.*$/,'')+(c.g==='m'&&!VMAP.man?' (남자 목소리가 없어 낮춘 목소리로 대신해요)':'')):(vinfo.n>2?'한국어 음성이 아직 없어요. 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 한국어 음성을 설치해 주세요':'목소리를 찾는 중이에요…')}
-if('speechSynthesis' in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){};vinfo.n=0;const pv=setInterval(()=>{vinfo.n++;pickV();if(koV||vinfo.n>8)clearInterval(pv)},700)}else setTimeout(vinfo,0)
-function speak(t){return new Promise(res=>{if(!st.voice||!('speechSynthesis' in window)){res();return}let fin=false;const end=()=>{if(!fin){fin=true;res()}};setTimeout(end,1500+t.length*230);
- try{const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const c=vc();let v=VMAP[c.k]||koV,p=c.p;if(c.g==='m'&&!VMAP.man){v=VMAP.girl||koV;p=c.fp||p}if(v)try{u.voice=v}catch(e){};u.rate=c.r;u.pitch=p;u.onend=end;u.onerror=end;speechSynthesis.speak(u)};if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90)}else go()}catch(e){end()}})}
-document.addEventListener('pointerdown',()=>{A();try{if(!speak.ok){speak.ok=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}},true);
+/* 목소리: voice.js의 한 가지 목소리 */
+const speak=t=>KVoice.say(t);
+document.addEventListener('pointerdown',()=>{A()},true);
 document.addEventListener('touchstart',()=>{A()},{capture:true,passive:true});
 /* 실제 녹음 동물 소리 (불러오지 못하면 기기에서 만든 소리로 대신) */
 const SND={'강아지':'dog','고양이':'cat','소':'cow','돼지':'pig','닭':'rooster','개구리':'frog','오리':'duck','양':'sheep','말':'horse','쥐':'mouse','사자':'lion','벌':'bee'};
@@ -280,11 +266,10 @@ const AS={
 
 /* ── 설정 ── */
 const LV=['2세','3세','4세','5세'];$('#lvg').innerHTML=LV.map((n,i)=>`<button class="pill" data-lv="${i}">${n}</button>`).join('');
-function paint(){document.querySelectorAll('[data-vc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vc===st.vc));const ie=document.getElementById('ieumSec');if(ie)ie.hidden=st.lv!==3;document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#voiceBtn').setAttribute('aria-pressed',st.voice);$('#voiceBtn').textContent=st.voice?'소리 켜짐':'소리 꺼짐';$('#stars').textContent='⭐ '+st.stars+'개'}
+function paint(){const ie=document.getElementById('ieumSec');if(ie)ie.hidden=st.lv!==3;document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===st.lv));$('#vOn').setAttribute('aria-pressed',KVoice.on);$('#vOff').setAttribute('aria-pressed',!KVoice.on);$('#stars').textContent='⭐ '+st.stars+'개'}
 document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.lv;store.set('lv',st.lv);paint();S.click();speak(LV[st.lv]+' 놀이로 해요')});
-$('#vcg').innerHTML=VC.map(c=>`<button class="pill" data-vc="${c.k}">${c.l}</button>`).join('');
-document.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>{st.vc=b.dataset.vc;store.set('vc',st.vc);paint();vinfo();if(!st.voice){st.voice=true;store.set('voice',true);paint()}speak('안녕! 나랑 같이 놀자')});
-$('#voiceBtn').onclick=()=>{st.voice=!st.voice;store.set('voice',st.voice);paint();S.click();speak('소리가 켜졌어요')};
+$('#vOn').onclick=()=>{KVoice.set(true);paint();S.click();speak('목소리를 켰어요. 우리 같이 놀자!')};
+$('#vOff').onclick=()=>{KVoice.set(false);paint();S.click()};
 $('#resetBtn').onclick=()=>{$('#confP').textContent='지금 모은 별 '+st.stars+'개를 0개로 되돌릴까요?';$('#conf').classList.add('on');$('#confNo').focus()};
 $('#confNo').onclick=()=>$('#conf').classList.remove('on');
 $('#confYes').onclick=()=>{st.stars=0;store.set('stars',0);paint();$('#conf').classList.remove('on');S.swoosh();speak('별을 처음부터 다시 모아요')};
@@ -293,7 +278,7 @@ $('#confYes').onclick=()=>{st.stars=0;store.set('stars',0);paint();$('#conf').cl
 const FR=[{c:'bear',n:'곰',o:'50% 55%'},{c:'rabbit',n:'토끼',o:'72% 12%'},{c:'penguin',n:'펭귄',o:'28% 14%'},{c:'fox',n:'여우',o:'18% 12%'},{c:'squirrel',n:'다람쥐',o:'36% 88%'}];
 const box=$('#box');let cur=null,rd=0,lock=false,timers=[];
 const T=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
-let okTok=0;function stopAll(){okTok++;timers.forEach(clearTimeout);timers=[];lock=false;try{speechSynthesis.cancel()}catch(e){}}
+let okTok=0;function stopAll(){okTok++;timers.forEach(clearTimeout);timers=[];lock=false;KVoice.stop()}
 function ask(t,s){$('#q').textContent=t;speak(s||t)}
 function add(h,c){const d=document.createElement('div');if(c)d.className=c;d.innerHTML=h;box.appendChild(d);return d}
 function dots(){$('#dots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<rd?'on':''}">${i<rd?'⭐':''}</i>`).join('')}
@@ -382,7 +367,7 @@ const games=[
  add(`<div class="recipe" id="recipe">${rc.steps.map(s=>`<b>${s.e}</b>`).join('')}</div><svg class="ball" id="ball" viewBox="0 0 200 170" aria-label="주먹밥"></svg>`);drawBall();
  if(st.lv===3){g1.hide=true;ask('레시피 순서를 잘 기억해요!');T(()=>{[...$('#recipe').children].forEach((b,i)=>{if(i>=rc.i)b.textContent='?'});g1.hide=false;ask('기억한 순서대로 넣어요')},4500)}else{g1.hide=false;riceAsk()}
  opts(shuf([RICE,NORI,...ING]),x=>x.e,x=>!g1.hide&&rc.steps[rc.i]&&x.n===rc.steps[rc.i].n,(x,b)=>{S.tok();const c=$('#recipe').children[rc.i];c.textContent=x.e;c.classList.add('ok');rc.i++;drawBall();
-  if(rc.i>=rc.steps.length){$('#q').textContent='주먹밥 완성!';ok('맛있는 주먹밥 완성!',1700)}else if(st.lv<2)T(riceAsk,500);else $('#q').textContent='다음 재료는 무엇일까요?'},x=>g1.hide?'레시피를 먼저 기억해요':st.lv<2?'이건 '+x.n+'이에요. '+js(rc.steps[rc.i].n,'을','를')+' 찾아 봐요':'레시피 순서를 다시 생각해 봐요')}},
+  if(rc.i>=rc.steps.length){$('#q').textContent='주먹밥 완성!';ok('맛있는 주먹밥 완성!',1700)}else if(st.lv<2)T(riceAsk,500);else $('#q').textContent='다음 재료는 무엇일까요?'},x=>g1.hide?'레시피를 먼저 기억해요':st.lv<2?'이건 '+js(x.n,'이에요','예요')+'. '+js(rc.steps[rc.i].n,'을','를')+' 찾아 봐요':'레시피 순서를 다시 생각해 봐요')}},
 {id:'match',bg:'winter',ch:'jiho',t:'같은 그림 찾기',tag:'기억력',d:'지호와 짝 맞추기',win:'기억력 대장!',round(){
  const n=L(2,3,4,6),set=shuf(PICS).slice(0,n),deck=shuf([...set,...set]);let open=[],left=n,busy=false;ask('똑같은 그림 두 장을 찾아요');
  const d=add(deck.map((p,i)=>`<button class="cd" data-p="${p}" aria-label="카드 ${i+1}">${p}</button>`).join(''),'cards');d.style.gridTemplateColumns=`repeat(${n===3?3:4},minmax(0,1fr))`;
@@ -407,13 +392,13 @@ const games=[
  const cs=shuf(COL).slice(0,L(3,4,6,6)),tg=st.lv===3?cs.slice(0,2):[cs[R(cs.length)]],tn=tg.map(x=>x[0]);
  ask(tn.join('과 ')+' 풍선을 모두 터뜨려요');
  const s=add(shuf([...tg,...tg,...cs]).map(([n,c])=>`<button class="bal" data-n="${n}" aria-label="${n} 풍선"><svg viewBox="0 0 60 90"><path d="M30 60 q-4 14 2 28" stroke="#888" stroke-width="2" fill="none"/><ellipse cx="30" cy="30" rx="24" ry="29" fill="${c}"/><ellipse cx="21" cy="18" rx="6" ry="9" fill="#fff" opacity=".45"/><path d="M26 58 h8 l-4 6z" fill="${c}"/></svg></button>`).join(''),'sky');
- s.querySelectorAll('.bal').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('pop'))return;if(!tn.includes(b.dataset.n)){no(b,'이건 '+b.dataset.n+'이에요');return}
+ s.querySelectorAll('.bal').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('pop'))return;if(!tn.includes(b.dataset.n)){no(b,'이건 '+js(b.dataset.n,'이에요','예요'));return}
   b.classList.add('pop');S.pop();if(![...s.querySelectorAll('.bal:not(.pop)')].some(x=>tn.includes(x.dataset.n)))T(()=>ok('풍선을 다 터뜨렸어요!'),350)})}},
 {id:'who',bg:'spring',ch:'haneul',t:'누구일까요?',tag:'관찰',d:'하늘이와 살짝 보기',win:'친구를 모두 찾았어요!',init(){g1.f=shuf(FR)},round(r){
  const f=g1.f[r];ask('살짝 보이는 친구는 누구일까요?');const p=add(`<img src="${f.c}.webp" alt="확대된 친구 그림" style="transform-origin:${f.o};transform:scale(${L(3,3.3,4.2,5)})">`,'peek');
  opts(pickN(f,FR,L(2,3,4,5)),x=>`<img src="${x.c}.webp" alt="">${x.n}`,x=>x===f,(x,b)=>{b.classList.add('yes');p.firstChild.style.transform='scale(1)';S.swoosh();ok(f.n+' 친구였어요!',2000)},()=>'다시 잘 보세요','face')}},
 {id:'animal',bg:'farm',ch:'panpan',t:'누구 소리일까요?',tag:'소리 듣기',d:'판판과 동물 소리',win:'귀가 쫑긋 소리 박사!',init(){g1.a=shuf(ANI);Object.keys(SND).forEach(k=>loadSnd(k).catch(()=>{}))},round(r){
- const a=g1.a[r],say=async()=>{let d=0;if(st.voice){d=await playReal(a[1]);if(cur.id!=='animal')return}T(()=>speak(a[2]+'! '+a[2]+'! 누구 소리일까요?'),d*1000+250)};$('#q').textContent='누구 소리일까요?';say();
+ const a=g1.a[r],say=async()=>{KVoice.stop();const d=await playReal(a[1]);if(cur.id!=='animal')return;T(()=>speak(a[2]+'! '+a[2]+'! 누구 소리일까요?'),d*1000+250)};$('#q').textContent='누구 소리일까요?';say();
  const b=add(`<button class="say">🔊 ${st.lv<2?a[2]+'!':'다시 듣기'}</button>`);b.firstChild.onclick=()=>{S.click();say()};
  opts(pickN(a,ANI,L(2,3,4,6)),x=>`${x[0]}<small>${x[1]}</small>`,x=>x===a,(x,bt)=>{bt.classList.add('yes');ok(js(a[1],'이','가')+' '+a[2]+' 해요')},x=>js(x[1],'은','는')+' 아니에요. 다시 들어 봐요')}},
 {id:'shadow',bg:'stream',ch:'minho',t:'그림자 주인 찾기',tag:'모양 관찰',d:'민호와 그림자 탐정',win:'그림자 탐정!',init(){g1.s=shuf(SH)},round(r){
@@ -440,7 +425,7 @@ const games=[
 {id:'order',bg:'space',ch:'jiho',t:'순서대로 누르기',tag:'수 순서',d:'지호와 차례차례',win:'차례차례 대장!',round(r){
  const n=L(3,5,8,10)+(st.lv<3&&r>=3?1:0);let exp=1;ask('1부터 '+n+'까지 차례로 눌러요','하나부터 '+KN[n]+'까지 차례로 눌러요');
  const d=add(shuf(Array.from({length:n},(_,i)=>i+1)).map(v=>`<button class="num" data-v="${v}" style="background:${NC[(v-1)%6]};margin-top:${R(30)}px">${v}</button>`).join(''),'nums');
- d.querySelectorAll('.num').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('done'))return;if(+b.dataset.v!==exp){no(b,exp+'을 찾아요');return}
+ d.querySelectorAll('.num').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('done'))return;if(+b.dataset.v!==exp){no(b,exp+([2,4,5,9].includes(exp%10)?'를':'을')+' 찾아요');return}
   b.classList.add('done');S.tick(exp);speak(KN[exp]);exp++;if(exp>n)T(()=>ok('끝까지 잘 눌렀어요!'),400)})}},
 {id:'pattern',bg:'art',ch:'fairy',t:'다음은 무엇?',tag:'규칙',d:'별요정과 규칙 찾기',win:'규칙 탐정!',round(){
  const u=UNITS[[[0],[0,1],[1,2,3,4],[3,4,5]][st.lv][R([1,2,4,3][st.lv])]],sym=shuf(PAT),len=Math.max(6,u.length*2+1),seq=Array.from({length:len+1},(_,i)=>sym[u[i%u.length]]);
@@ -497,7 +482,7 @@ const games=[
 /* ── 5세 이음놀이: 초등학교 준비 ── */
 {id:'bag',ieum:1,bg:'school',ch:'jiho',t:'책가방 챙기기',tag:'5세 이음 · 스스로',d:'지호와 학교 준비물',win:'스스로 척척 1학년 준비 끝!',round(){
  const need=shuf(BAGY).slice(0,3),not=shuf(BAGN).slice(0,3);let got=0;ask('학교 갈 가방에 넣을 것 3개를 골라요');
- add('🎒','big');opts(shuf([...need,...not]),x=>`${x[0]}<small>${x[1]}</small>`,x=>need.includes(x),(x,b)=>{if(b.classList.contains('yes'))return;b.classList.add('yes');S.tok();got++;if(got>=3)ok('가방 준비 끝! 스스로 챙겼어요')},x=>x[1]+'은 집에 두고 가요')}},
+ add('🎒','big');opts(shuf([...need,...not]),x=>`${x[0]}<small>${x[1]}</small>`,x=>need.includes(x),(x,b)=>{if(b.classList.contains('yes'))return;b.classList.add('yes');S.tok();got++;if(got>=3)ok('가방 준비 끝! 스스로 챙겼어요')},x=>js(x[1],'은','는')+' 집에 두고 가요')}},
 {id:'day',ieum:1,bg:'spring',ch:'seoa',t:'1학년의 하루',tag:'5세 이음 · 생활 순서',d:'서아와 하루 순서',win:'하루 순서 척척박사!',init(){g1.d=shuf(DAY)},round(r){
  const d=g1.d[r];let nx=0;ask(d.t+', 무엇부터 할까요? 차례로 눌러요');
  const slot=add(d.s.map((_,i)=>`<b>${i+1}</b>`).join(''),'slots');

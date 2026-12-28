@@ -6,7 +6,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
 const col=(i,n,m=0,w=W)=>m+(w-2*m)*(i+.5)/n; // n칸 중 i번째 가운데
 const store={get(k,d){try{const v=localStorage.getItem('korail2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('korail2_'+k,JSON.stringify(v))}catch(e){}}};
-const opt={voice:store.get('voice','f'),music:store.get('music',true)};
+const opt={music:store.get('music',true)};
 let stars=store.get('stars',{});
 
 /* ── 소리: 8비트 합성음 ── */
@@ -55,14 +55,10 @@ let mus=null;
 function music(on,g){if(mus){clearInterval(mus.i);mus=null}if(!on||!opt.music||!AC||window.__mute)return;const u=TUNES[g.age],ms=u.m.split(' '),tr=(g.n*5)%7-3,sp=60/(u.b+(g.n%4)*4)/2;let i=0,t=AC.currentTime+.15;const wave=['square','triangle','square'][g.n%3];
  mus={};mus.i=setInterval(()=>{if(!AC||document.hidden)return;if(t<AC.currentTime)t=AC.currentTime+.05;while(t<AC.currentTime+.35){const at=t-AC.currentTime,s=i%32,c=u.c[s>>3]+tr;if(ms[s]!=='.')tone(wave,midi(+ms[s]+tr),0,sp*1.5,.35,at,musG);if(s%4===0)tone('triangle',midi(c),0,sp*2.4,.8,at,musG);if(s%4===2)tone('triangle',midi(c+7),0,sp*1.4,.5,at,musG);t+=sp;i++}},90)}
 /* ── 음성 안내 ── */
-let KOV=[];function voices(){try{KOV=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}catch(e){}}
-if('speechSynthesis'in window){voices();try{speechSynthesis.onvoiceschanged=voices}catch(e){}}
-const MALE=/injoon|hyunsu|minsu|bongjin|gookmin|minho|jinho|\bmale|남성|남자/i;
 let sayId=0;
-function say(t,cb){const id=++sayId;let fin=false;const end=()=>{if(!fin){fin=true;if(musG)musG.gain.value=.16;cb&&cb()}};
- if(window.__mute||opt.voice==='x'||!('speechSynthesis'in window)){end();return}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const m=KOV.find(v=>MALE.test(v.name)),f=KOV.find(v=>!MALE.test(v.name));const v=opt.voice==='m'?(m||f):(f||m);if(v)u.voice=v;u.rate=cur&&cur.age<4?.88:.96;u.pitch=opt.voice==='m'?(m?1:.55):1.25;u.onend=end;u.onerror=end;if(musG)musG.gain.value=.05;setTimeout(()=>{if(id===sayId)try{speechSynthesis.speak(u)}catch(e){end()}else end()},40)}catch(e){end()}
- setTimeout(end,1800+t.length*240)}
+function say(t,cb){const id=++sayId;let fin=false;const end=()=>{if(fin)return;fin=true;if(musG&&id===sayId)musG.gain.value=.16;cb&&cb()};
+ if(window.__mute||!KVoice.on){end();return}
+ if(musG)musG.gain.value=.05;KVoice.say(t).then(end,end)}
 /* ── 그리기 ── */
 function spr(n,x,y,s=1,o){const c=getSpr(n);cx.save();if(o&&o.a!=null)cx.globalAlpha=o.a;cx.translate(Math.round(x),Math.round(y));if(o){if(o.rot)cx.rotate(o.rot);if(o.flip)cx.scale(-1,1);if(o.sx)cx.scale(o.sx,o.sy||1)}const w=c.width*s,h=c.height*s;cx.drawImage(c,-Math.round(w/2),-Math.round(h/2),w,h);cx.restore()}
 function sil(n,x,y,s,c){const k='~'+n+c;let q=CACHE[k];if(!q){const o=getSpr(n);q=document.createElement('canvas');q.width=o.width;q.height=o.height;const g=q.getContext('2d');g.drawImage(o,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,o.width,o.height);CACHE[k]=q}cx.drawImage(q,Math.round(x-q.width*s/2),Math.round(y-q.height*s/2),q.width*s,q.height*s)}
@@ -122,7 +118,7 @@ function next(){tok++;R++;if(R>=5)clear();else round()}
 function round(){S={};T=0;lastNo=-9;timers=[];tweens=[];parts=[];pops=[];idle=0;ptr.clear();lock=false;cur.init(R);if(!S.msg)ask(cur.say,R>0)}
 function clear(){lock=true;music(false);sfx('clear');confetti();stars[cur.id]=(stars[cur.id]||0)+1;store.set('stars',stars);ui.clear();say(cur.win+' 별 하나를 받았어요!')}
 function startGame(g){tok++;cur=g;R=0;GV={};playing=true;ui.lamp(0);resize(true);sfx('start');music(true,g);round()}
-function stopGame(){tok++;playing=false;lock=true;cur=null;music(false);sayId++;try{speechSynthesis.cancel()}catch(e){}}
+function stopGame(){tok++;playing=false;lock=true;cur=null;music(false);sayId++;KVoice.stop()}
 function step(dt){T+=dt;idle+=dt;shake=Math.max(0,shake-dt);
  for(const t of timers.slice()){t.t-=dt;if(t.t<=0){const i=timers.indexOf(t);if(i>=0){timers.splice(i,1);t.fn();if(!playing)return}}}
  for(const w of tweens.slice()){if(!tweens.includes(w))continue;w.t+=dt;const p=Math.min(1,w.t/w.d);for(const k in w.to)w.o[k]=w.f[k]+(w.to[k]-w.f[k])*w.ez(p);if(p>=1){tweens.splice(tweens.indexOf(w),1);w.cb&&w.cb()}}

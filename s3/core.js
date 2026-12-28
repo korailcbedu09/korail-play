@@ -146,12 +146,12 @@ let live=false;
 export function startGame(g){tok++;live=false;cur=g;round=0;ui.lamp(0);GV={};next(g,tok,true)}
 export let GV={};
 function next(g,k,first){lock=true;ui.iris(()=>{if(k!==tok)return;clear();music(g.quiet?0:g.age,g.n,round);g.init(round);live=true;snap=true;idle=0},()=>{if(k!==tok)return;lock=false;if(!S.msg)ask(g.ask);else{ui.msg(S.msg);say(S.msg,g.age)}if(first)sfx('start')},()=>{const e=g.ev&&g.ev[round];if(e&&k===tok){ui.event(round,MOOD[round],e);sfx('event');return true}})}
-export function ok(m='참 잘했어요!'){if(lock)return;lock=true;P.on=false;const k=tok,g=cur;round++;ui.lamp(round);ui.msg(m);sfx('ok');say(m,g.age);for(const f of folks)if(!f.busy)f.mode='cheer';
+export function ok(m='참 잘했어요!'){if(lock)return;lock=true;P.on=false;const k=tok,g=cur;round++;ui.lamp(round);ui.msg(m);sfx('ok');let said=false;say(m,g.age).then(()=>said=true);for(const f of folks)if(!f.busy)f.mode='cheer';
  for(let i=0;i<4;i++)after(i*.22,()=>boom(look.x+rnd(-3,3),look.y+rnd(.5,2.5),look.z+1,14));
- after(2.1,()=>{if(k!==tok)return;if(round<5)next(g,k);else{stars[g.id]=(stars[g.id]||0)+1;store.set('stars',stars);sfx('clear');ui.win(g,stars[g.id]);say(g.win,g.age)}})}
+ const fin=()=>{if(k!==tok)return;if(!said){after(.15,fin);return}if(round<5)next(g,k);else{stars[g.id]=(stars[g.id]||0)+1;store.set('stars',stars);sfx('clear');ui.win(g,stars[g.id]);say(g.win,g.age)}};after(2.1,fin)}
 export const pad=L=>ui.pad(L);
 export function again(){next(cur,tok)}
-export function stopGame(){tok++;live=false;cur=null;lock=true;music(0);try{speechSynthesis.cancel()}catch(e){}}
+export function stopGame(){tok++;live=false;cur=null;lock=true;music(0);KVoice.stop()}
 export function scene0(f){clear();f();snap=true}   // 섬 지도처럼 놀이가 아닌 장면
 let mapUpd=null;export const onMap=f=>mapUpd=f;
 
