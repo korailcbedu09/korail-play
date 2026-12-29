@@ -257,7 +257,7 @@ const cardList = () => [
     BOX('<h4>고유 식별 정보 수집·이용 내역</h4>' + T.pi3), Q('pi3', '고유 식별 정보 처리', YN), BOX('<h4>개인정보 3자 제공 내역</h4>' + T.pi4), Q('pi4', '개인정보 제3자 제공', YN), BOX('<h4>개인정보 보호 책임자</h4><p>' + T.piMan + '</p>' + T.piWho) ] },
   { id: 'c5', title: `${WEL} 보고용 동의`, items: [H(`<p>${T.welIntro}</p><p class="nt">이 화면에서는 주민등록번호를 받지 않습니다.</p>`), BOX(T.wel1), Q('wel1', '개인정보 수집·이용 동의', YN), BOX(T.wel2), Q('wel2', '개인정보 제3자 제공 동의', YN)] },
   { id: 'c8', title: '온라인 제출을 위한 개인정보 보관', items: [H('<p>이 화면에서 제출하면 서류가 아래 업체의 서버에 보관됩니다. 읽어 보시고 동의 여부를 골라 주세요.</p>'), BOX(T.net), Q('net', '온라인 보관과 국외 조회', AG), H('<p class="red"><b>동의하지 않으시면 온라인으로 제출되지 않습니다. 원장님께 말씀하시고 종이 서류로 내 주세요.</b></p>', { show: a => a.net === AG[1] })] },
-  { id: 'c9', title: '교직원 서명', items: [H(`<p>위 서류의 내용을 모두 읽고 확인하였으며, 체크한 대로 서약·동의합니다. 이 서명은 서류 ${NDOC()}종의 서명 칸에 모두 들어갑니다. 제출한 뒤 내용을 고치면 다시 서명해 주셔야 합니다.</p>`), { t: 'sign', k: 'sign', label: '서명', req: 1 }, ...(SRV ? [I('code', '접수 코드', { req: 1, ph: '원장님이 알려 드린 코드' })] : [])] }
+  { id: 'c9', title: '교직원 서명', items: [H(`<p>위 서류의 내용을 모두 읽고 확인하였으며, 체크한 대로 서약·동의합니다. 이 서명은 서류 ${NDOC()}종의 서명 칸에 모두 들어갑니다. ${SRV ? '제출한 뒤에는 다시 보거나 고칠 수 없으니, 내용을 확인하고 제출해 주세요.' : '제출한 뒤 내용을 고치면 다시 서명해 주셔야 합니다.'}</p>`), { t: 'date', k: 'wdate', label: '작성일', tip: '서류에 찍히는 날짜입니다. 오늘 날짜가 들어 있으며, 다른 날짜가 필요하면 바꾸시면 됩니다.' }, { t: 'sign', k: 'sign', label: '서명', req: 1 }, ...(SRV ? [I('code', '접수 코드', { req: 1, ph: '원장님이 알려 드린 코드' })] : [])] }
 ];
 
 /* ───────── A4 출력 : 서류마다 한 장 ───────── */
@@ -265,6 +265,7 @@ const b = c => `<i class="ck${c ? ' on' : ''}"></i>`;
 const cks = (v, opts, names) => opts.map((o, i) => `<span class="cko">${b(Array.isArray(v) ? v.includes(o) : v === o)} ${names ? names[i] : o}</span>`).join(' ');
 const v = (a, k) => h(a[k] || '').replace(/\n/g, '<br>');
 const dt = s => { const m = String(s || '').split('.'); return m.length > 2 ? `${+m[0]}년 ${+m[1]}월 ${+m[2]}일` : ''; };
+const wd = a => dt(/^\d{4}-\d\d-\d\d$/.test(a.wdate || '') ? a.wdate.replace(/-/g, '.') : a.date);
 const sig = s => /^data:image\//.test(s || '') ? `<img class="sg" src="${h(s)}" alt="서명">` : '';
 const role = a => h(a.role === '기타' ? a.roleE : a.role);
 const DOCN = { '1': '윤리강령 서약서', '2': '개인정보·비밀 유지·업무 윤리 서약서', '3': '아동학대 예방 서약서', '4': '개인정보 처리 동의서', '5': '인건비 지원기관 동의서', '별지': '온라인 제출 보관 동의' };
@@ -279,14 +280,14 @@ function make(a) {
     pg('1', '어린이집 윤리강령 서약서', `<p class="lg c"><b>${T.eth}</b></p><table class="f c ro"><tr><th>직 무</th><th>이름</th><th>서명</th></tr>${rows.map(r => `<tr><td>${h(r.role || '')}</td><td>${h(r.name || '')}</td><td>${sig(r.sign)}</td></tr>`).join('')}</table>`);
     im('전체', '윤리강령 전체', IMG.k1); im('전문', '윤리강령 전문', IMG.k2); return P;
   }
-  const end = `<p class="c day">${dt(a.date)}</p><p class="c cf">확인 : <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p><p class="r"><b>${ORG} 원장 귀중</b></p>`;
+  const end = `<p class="c day">${wd(a)}</p><p class="c cf">확인 : <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p><p class="r"><b>${ORG} 원장 귀중</b></p>`;
   const me = `<b><u>본인 ${v(a, 'name')}</u>은(는) ${dt(a.birth)} 자로 ${ORG}에 근무 함에 있어</b>`;
-  pg('2', `${YEAR}년 교직원 개인정보 보호·비밀 유지 및 업무 윤리 준수 서약·확인서`, `<div class="tt"><p class="c">${me}</p><p>${T.mgIntro}</p>${T.mg.map(([t, x]) => `<h4>${t}</h4>${x}`).join('')}<p style="margin-top:3mm">${b(a.mg)} <b>${T.mgEnd}</b></p><p class="c day">${dt(a.date)}</p><p class="c cf">직책 : <b>${role(a)}</b> &emsp; 확인 : <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p><p class="r"><b>${ORG} 원장 귀중</b></p></div>`);
+  pg('2', `${YEAR}년 교직원 개인정보 보호·비밀 유지 및 업무 윤리 준수 서약·확인서`, `<div class="tt"><p class="c">${me}</p><p>${T.mgIntro}</p>${T.mg.map(([t, x]) => `<h4>${t}</h4>${x}`).join('')}<p style="margin-top:3mm">${b(a.mg)} <b>${T.mgEnd}</b></p><p class="c day">${wd(a)}</p><p class="c cf">직책 : <b>${role(a)}</b> &emsp; 확인 : <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p><p class="r"><b>${ORG} 원장 귀중</b></p></div>`);
   pg('3', '영·유아 학대 예방 지침', `${ul(T.abG)}<h2 class="mid2">아동학대 예방 및 금지 서약서</h2>${ol(T.abP)}<p class="c" style="margin-top:5mm">${me}<br><b>${T.abEnd}</b></p>${end}`);
   const q = (k, t) => `<p>☞ <b>위와 같이 ${t} 동의하십니까?</b> ( ${cks(a[k], YN)} )</p>`;
   pg('4', '개인정보 제공 및 고유 식별정보 처리동의서', `<p>${T.piIntro}</p><h3>□ 개인정보 보유·이용 기간</h3><div class="bx">${T.piTerm}</div><h3>□ 개인정보 수집·이용 내역 (필수사항)</h3>${T.pi1}${q('pi1', '개인정보를 수집·이용하는데')}<h3>□ 민감정보 처리 내역</h3>${T.pi2}${q('pi2', '민감 정보를 처리하는데')}<h3>□ 고유 식별 정보 수집·이용 내역</h3>${T.pi3}${q('pi3', '고유 식별 정보를 처리하는데')}<h3>□ 개인정보 3자 제공 내역</h3>${T.pi4}${q('pi4', '개인정보를 제3자에게 제공하는데')}<h3>□ 개인정보 보호 책임자</h3><p>${T.piMan}</p>${T.piWho}${end}`);
   const cn = (k, t) => `<table class="f c yn"><tr><th>${t}</th><td>${cks(a[k], YN)}</td></tr></table>`;
-  if (WEL) pg('5', '개인정보 수집 · 이용 및 제3자 제공 동의서', `<p class="big2">${T.welIntro}</p><h3>□ 개인정보 수집 · 이용 동의</h3>${T.wel1}${cn('wel1', '개인정보 수집·이용 동의')}<h3 style="margin-top:9mm">□ 개인정보 제 3자 (수탁사) 제공 동의</h3>${T.wel2}${cn('wel2', '개인정보 제3자 제공 동의')}<p class="c day">${dt(a.date)}</p><p class="c cf"><b>보육교직원 성명</b> <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p>`, '- ' + WEL);
+  if (WEL) pg('5', '개인정보 수집 · 이용 및 제3자 제공 동의서', `<p class="big2">${T.welIntro}</p><h3>□ 개인정보 수집 · 이용 동의</h3>${T.wel1}${cn('wel1', '개인정보 수집·이용 동의')}<h3 style="margin-top:9mm">□ 개인정보 제 3자 (수탁사) 제공 동의</h3>${T.wel2}${cn('wel2', '개인정보 제3자 제공 동의')}<p class="c day">${wd(a)}</p><p class="c cf"><b>보육교직원 성명</b> <b>${v(a, 'name')}</b> (서명 또는 인) ${sig(a.sign)}</p>`, '- ' + WEL);
   if (a.net || a.netSee) pg('별지', '온라인 제출 개인정보 보관 동의', `<p class="big2">교직원 서류를 온라인으로 제출하면서 개인정보의 보관을 아래와 같이 맡기는 것과 국외에서 조회될 수 있음을 안내받았습니다.</p>${T.net}<table class="f c yn"><tr><th>온라인 보관과 국외 조회</th><td>${cks(a.net, AG)}</td></tr></table>${end}`);
   return P;
 }
@@ -332,6 +333,7 @@ function draw(i) {
   if (i.t === 'row') return `<div class="it row" data-n="${i.n}" style="--n:${i.items.length}">${i.items.map(draw).join('')}</div>`;
   let x = '';
   if (i.t === 'text') x = lab(i, id) + `<input id="${id}" data-k="${i.k}" type="text" maxlength="80" autocomplete="off" ${i.tel ? 'inputmode="tel" data-tel="1"' : i.num ? 'inputmode="decimal"' : ''} placeholder="${h(i.ph || (i.tel ? '010-0000-0000' : ''))}">`;
+  if (i.t === 'date') x = `<label class="lab" for="${id}">${i.label}</label><input id="${id}" data-wd="1" type="date" min="${YEAR - 1}-01-01" max="${YEAR + 1}-12-31"><p class="nt" style="margin-top:8px">${i.tip}</p>`;
   if (i.t === 'area') x = lab(i, id) + `<textarea maxlength="200" id="${id}" data-k="${i.k}" placeholder="${h(i.ph || '')}"></textarea>`;
   if (i.t === 'select') x = lab(i, id) + `<select id="${id}" data-k="${i.k}"><option value="">골라 주세요</option>${i.opts.map(o => `<option>${o}</option>`).join('')}</select>`;
   if (i.t === 'pick' || i.t === 'multi') x = lab(i) + `<div class="ops" role="group" aria-label="${h(i.label.replace(/<[^>]*>/g, ' '))}">${i.opts.map((o, n) => `<label class="op ${i.opts.length > 3 ? 'w' : ''}"><input type="${i.t === 'pick' ? 'radio' : 'checkbox'}" name="${id}" id="${id}-${n}" data-${i.t === 'pick' ? 'k' : 'm'}="${i.k}" value="${h(o)}"><span>${o}${i.sub ? `<small>${i.sub[n]}</small>` : ''}</span></label>`).join('')}</div>`;
@@ -360,7 +362,8 @@ function keep(root) { const w = document.createTreeWalker(root, 4), l = []; whil
 
 /* ── 상태 ── */
 const seen = i => i.ps.every(f => f(A));
-const filled = i => i.t === 'multi' ? (A[i.k] || []).length > 0 : i.t === 'file' ? !!(A[i.k]?.paper || A[i.k]?.files?.length) : i.t === 'birth' ? /^\d{4}\.\d\d\.\d\d$/.test(A.birth || '') : !!String(A[i.k] ?? '').trim();
+const iso = () => today().replace(/\./g, '-'), wday = a => /^\d{4}-\d\d-\d\d$/.test(a.wdate || '') ? a.wdate : '';
+const filled = i => i.t === 'date' ? true : i.t === 'multi' ? (A[i.k] || []).length > 0 : i.t === 'file' ? !!(A[i.k]?.paper || A[i.k]?.files?.length) : i.t === 'birth' ? /^\d{4}\.\d\d\.\d\d$/.test(A.birth || '') : !!String(A[i.k] ?? '').trim();
 const need = () => ALL.filter(i => i.req && i.k && seen(i));
 function sync() {
   CARDS.forEach(c => $(c.id).hidden = !!c.show && !c.show(A));
@@ -376,6 +379,7 @@ function fill() {
   document.querySelectorAll('#form [data-m]').forEach(e => e.checked = has(A, e.dataset.m, e.value));
   document.querySelectorAll('#form [data-o]').forEach(e => e.checked = !!A[e.dataset.o]);
   const bd = (A.birth || '..').split('.'); ['y', 'm', 'd'].forEach((p, i) => $('i-birth-' + p).value = bd[i] || '');
+  $('i-wdate').value = wday(A) || iso();
   document.querySelectorAll('[data-l]').forEach(e => files(e.dataset.l)); document.querySelectorAll('canvas.sig').forEach(paint); sync();
 }
 function files(k) {
@@ -388,6 +392,7 @@ $('form').addEventListener('input', e => {
   const t = e.target, d = t.dataset;
   if (d.tel) { const n = t.value.replace(/\D/g, '').slice(0, 11); if (t.selectionStart === t.value.length) t.value = n.startsWith('02') ? n.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3') : n.length > 10 ? n.replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3') : n.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'); }
   if (d.k) A[d.k] = t.value; else if (d.m) A[d.m] = [...document.querySelectorAll(`[data-m="${d.m}"]:checked`)].map(x => x.value); else if (d.o) A[d.o] = t.checked;
+  else if (d.wd) A.wdate = t.value;
   else if (d.b) A.birth = ['y', 'm', 'd'].map(p => $('i-birth-' + p).value).join('.'); else return;
   if (d.k === 'name' || d.k === 'g1n') { if (d.k === 'g1n' && (!A.signN || A.signA)) { A.signN = t.value; A.signA = 1; $('i-signN').value = t.value; } } if (d.k === 'signN') A.signA = 0; if (d.k === 'g1r' && (!A.signR || A.signB)) { A.signR = t.value; A.signB = 1; $('i-signR').value = t.value; } if (d.k === 'signR') A.signB = 0;
   touch();
@@ -426,6 +431,8 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault(); tried = true; sync(); const miss = need().filter(i => !filled(i)).sort((p, q) => p.n - q.n);
   if (miss.length) { NODE.get(miss[0].n).scrollIntoView({ block: 'center' }); NODE.get(miss[0].n).querySelector('input,select,textarea')?.focus({ preventScroll: true }); return say(`아직 ${miss.length}개 항목이 비어 있어요. 빨간 표시를 확인해 주세요.`); }
   if (new Date(A.birth.replace(/\./g, '-')).getDate() !== +A.birth.slice(8)) { NODE.get(ALL.find(i => i.k === 'birth').n).scrollIntoView({ block: 'center' }); return say('날짜를 다시 확인해 주세요.'); }
+  if (!$('i-wdate').value || !$('i-wdate').checkValidity()) { $('i-wdate').scrollIntoView({ block: 'center' }); return say('작성일을 다시 확인해 주세요.'); }
+  A.wdate = $('i-wdate').value;
   if (SRV) return send();
   clearTimeout(dt0); dt0 = 0; const old = A.id && await Store.get(A.id), rec = { ...A, name: A.name.trim(), id: A.id || 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), date: today(), at: Date.now(), mine: 1, txt: JSON.parse(JSON.stringify({ cfg: { ...CUR }, full: T })) };
   try { await Store.put(rec.id, rec); await Store.del('draft'); } catch (x) { return say('저장하지 못했어요. 첨부 파일 수를 줄여 다시 눌러 주세요.'); }
@@ -470,7 +477,7 @@ async function admin() {
   const on = ROS.filter(r => r.name.trim()), off = on.filter(r => !ofs(r).length), ex = KIDS.filter(a => !ROS.some(r => same(r, a)));
   $('sum').innerHTML = [['명단에 있는 교직원', on.length + '명'], ['제출', on.length - off.length + '명'], ['아직 제출 전', off.length + '명'], ['미동의 항목이 있는 분', new Set(KIDS.filter(a => nos(a).length).map(a => a.name)).size + '명']].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join('');
   const act = (a, old) => `<div class="act">${old ? '' : '<button class="ghost p1" data-a="all">일괄 출력</button>'}<button class="ghost" data-a="see">골라서 출력</button><button class="link" data-a="del">삭제</button></div>`;
-  const st = (a, old) => `<p>${old ? '이전 제출 ' : '제출 '}${h(a.date)}${nos(a).length ? `<br><span class="red">미동의: ${nos(a).join(', ')}</span>` : ''}</p>`;
+  const st = (a, old) => `<p>${old ? '이전 제출 ' : '제출 '}${h(a.date)}${wday(a) && wday(a).replace(/-/g, '.') !== a.date ? `<br>작성일 ${wday(a).replace(/-/g, '.')}` : ''}${nos(a).length ? `<br><span class="red">미동의: ${nos(a).join(', ')}</span>` : ''}</p>`;
   $('kids').innerHTML = ROS.map((r, n) => { const l = ofs(r); return `<article class="st1" data-r="${n}" data-id="${h(l[0]?.id || '')}"><input id="ro${n}" data-u="role" value="${h(r.role)}" placeholder="직무" maxlength="20" aria-label="직무"><input id="rn${n}" data-u="name" value="${h(r.name)}" placeholder="이름" maxlength="20" aria-label="이름">${l[0] ? st(l[0]) + act(l[0]) : `<p class="no">${r.name.trim() ? '아직 제출 전' : '이름을 적어 주세요'}</p><div class="act"><button class="link" data-a="rm">명단에서 빼기</button></div>`}</article>${l.slice(1).map(a => `<article class="st1" data-id="${h(a.id)}"><p>${h(a.role)}</p><p>${h(a.name)}</p>${st(a, 1)}${act(a, 1)}</article>`).join('')}`; }).join('') + ex.map(a => `<article class="st1" data-id="${h(a.id)}"><p>${role(a)}</p><p><b>${h(a.name)}</b> (명단에 없음)</p>${st(a)}<div class="act"><button class="ghost p1" data-a="all">일괄 출력</button><button class="ghost" data-a="see">골라서 출력</button><button class="ghost" data-a="join">명단에 넣기</button><button class="link" data-a="del">삭제</button></div></article>`).join('');
 }
 $('kids').addEventListener('change', async e => { if (BKP) return admin(); const r = ROS[e.target.closest('.st1').dataset.r]; if (!r) return; r[e.target.dataset.u] = e.target.value.trim(); await saveR(); setTimeout(async () => { const f = document.activeElement?.id; await admin(); f && $(f)?.focus(); }); });
@@ -484,7 +491,7 @@ const ethic = () => ({ ethic: 1, name: '전체 교직원', rows: ROS.filter(r =>
 $('peth').addEventListener('click', () => show([ethic()], 'admin'));
 $('pall').addEventListener('click', () => { const l = [...ROS.map(r => ofs(r)[0]).filter(Boolean), ...KIDS.filter(a => !ROS.some(r => same(r, a)))]; l.length ? show([ethic(), ...new Set(l)], 'admin') : say('아직 제출한 분이 없습니다.'); });
 $('cp').addEventListener('click', async () => {
-  const row = [['직무', '이름', '제출 여부', '제출일', '근무 기준일', '미동의 항목'], ...ROS.filter(r => r.name.trim()).map(r => { const a = ofs(r)[0]; return [r.role, r.name, a ? '제출' : '미제출', a?.date, a?.birth, a ? nos(a).join(', ') : '']; })];
+  const row = [['직무', '이름', '제출 여부', '제출일', '작성일', '근무 기준일', '미동의 항목'], ...ROS.filter(r => r.name.trim()).map(r => { const a = ofs(r)[0]; return [r.role, r.name, a ? '제출' : '미제출', a?.date, a ? wday(a).replace(/-/g, '.') || a.date : '', a?.birth, a ? nos(a).join(', ') : '']; })];
   const t = row.map(r => r.map(x => String(x ?? '').replace(/[\t\r\n]+/g, ' ').replace(/^(?=[=+@-])/, "'")).join('\t')).join('\n'); try { await navigator.clipboard.writeText(t); say('복사했습니다. 엑셀에서 붙여넣기 하세요.'); } catch (x) { say('이 브라우저에서 복사가 막혀 있어요.'); }
 });
 
