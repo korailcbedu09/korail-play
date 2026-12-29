@@ -16,10 +16,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 html{scroll-padding-top:80px}[hidden]{display:none!important}
 .wrap{width:min(720px,100% - 32px);margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body:not(.isv) .srv,.isv .loc{display:none!important}
 .demo{background:var(--ink);color:#fff;font-size:14px}.demo div{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;width:min(1080px,100% - 32px);margin:auto;padding:6px 0}
 .demo nav{display:flex;gap:6px}.demo button{background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;color:#fff}.demo button[aria-current=page]{background:var(--sun);color:var(--ink);font-weight:600}
 </style></head><body>
-<div class="demo"><div><span>연습용입니다. 이 기기에만 저장되니 실제 아이 정보는 넣지 마세요.</span><nav aria-label="화면 선택"><button id="goF">학부모 화면</button><button id="goA">원장 화면</button></nav></div></div>
+<div class="demo"><div><span><span class="loc">연습용입니다. 이 기기에만 저장되니 실제 아이 정보는 넣지 마세요.</span><span class="srv">제출한 서류는 어린이집 원장님만 볼 수 있습니다.</span></span><nav aria-label="화면 선택"><button id="goF">학부모 화면</button><button id="goA">원장 화면</button></nav></div></div>
 
 <main id="vF">
 <style>
@@ -86,8 +87,14 @@ canvas.sig{display:block;width:100%;height:170px;border:2px dashed var(--edge);b
 .sat{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.sat th,.sat td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.sat th{background:var(--sky)}
 </style>
 <h1>입소서류 제출 현황</h1><div class="sum" id="sum"></div>
+<div class="tools srv"><button class="ghost" id="sRe">새로고침</button><button class="ghost" id="sBk">전체 백업 저장</button><label class="ghost bkl">백업 파일 보기<input type="file" id="sOpen" accept=".json,application/json"></label><button class="ghost" id="sOut">로그아웃</button></div><p id="sNote" class="srv red" role="status"></p>
+<p id="sOld" hidden>연습하면서 이 기기에서 고쳐 둔 문구나 금액이 있습니다. <button class="ghost">그대로 가져오기</button></p>
 <div class="tools"><input id="q" type="search" placeholder="아이 이름으로 찾기" aria-label="아이 이름으로 찾기"><select id="qc" aria-label="반 고르기"></select><button class="ghost" id="pall">보이는 아이 모두 출력</button><button class="ghost" id="ed">문구 고치기</button><button class="ghost" id="cp">현황표 복사 (엑셀용)</button></div>
-<p id="feeN" class="red" hidden>기타필요경비의 금액이 아직 비어 있습니다. <button class="ghost">금액 적기</button></p><div id="kids"></div><h2>급식실·담임교사가 볼 알레르기와 민감군</h2><div class="scroll" id="alt"></div><h2>동의하지 않은 항목</h2><div id="nos"></div></main>
+<p id="feeN" class="red" hidden>기타필요경비의 금액이 아직 비어 있습니다. <button class="ghost">금액 적기</button></p><div id="kids"></div><h2>급식실·담임교사가 볼 알레르기와 민감군</h2><div class="scroll" id="alt"></div><h2>동의하지 않은 항목</h2><div id="nos"></div><section class="srv"><h2>접수 코드</h2><p>이 코드를 아는 사람만 서류를 낼 수 있습니다. 주소를 복사해 부모님들께 보내면 코드가 저절로 들어갑니다.</p><div class="tools"><input id="sCode" maxlength="30" autocomplete="off" placeholder="6자 이상" aria-label="접수 코드"><button class="ghost p1" id="sSet">코드 저장하고 접수 열기</button><button class="ghost" id="sLink">보낼 주소 복사</button><button class="ghost" id="sClose">접수 닫기</button></div><p id="sState" role="status"></p></section></main>
+
+<main id="vL" hidden>
+<style>#vL{width:min(420px,100% - 32px);margin:auto;padding:56px 0 90px}#vL h1{font-size:34px;margin:0 0 8px}#vL label{display:block;font-weight:600;margin-top:16px}#vL input{font-weight:400;margin-top:6px}#vL .send{margin-top:22px}.bkl{position:relative;display:inline-flex;align-items:center;overflow:hidden}.bkl input{position:absolute;inset:0;opacity:0;cursor:pointer}</style>
+<form id="lf"><h1>원장 로그인</h1><p>제출된 서류를 보려면 로그인해 주세요.</p><label>이메일<input id="lE" type="email" autocomplete="username" required></label><label>비밀번호<input id="lP" type="password" autocomplete="current-password" required></label><p id="lM" class="red" role="alert"></p><button class="send">로그인</button></form></main>
 
 <main id="vE" hidden>
 <style>
@@ -102,7 +109,7 @@ canvas.sig{display:block;width:100%;height:170px;border:2px dashed var(--edge);b
 <div id="et"><button class="ghost" id="eBack">돌아가기</button><select id="eg" aria-label="고칠 서류"></select><button class="ghost p1" id="eSee">A4로 확인</button><button class="ghost" id="eBold">굵게</button><span id="est" role="status"></span></div>
 <div id="eb"><h1>문구 고치기</h1><p>고칠 글을 누르고 바로 쓰시면 됩니다. <b>엔터를 치면 그 자리에서 줄이 바뀝니다.</b> 고친 내용은 자동으로 저장되고, 학부모 화면과 A4 출력에 함께 들어갑니다. 이미 제출된 서류는 보호자가 서명할 때 본 문구 그대로 출력됩니다.</p>
 <div class="cfg"><label>학년도<input id="cYEAR" inputmode="numeric" maxlength="4"></label><label>기관 지정 의료기관<input id="cHOSPITAL" maxlength="30"></label><label>전화번호<input id="cTEL" maxlength="20"></label></div>
-<div id="ef" hidden></div><div id="el"></div><p style="margin-top:26px"><button class="ghost" id="eCopy">고친 문구 모두 복사</button> <button class="link" id="eReset">이 서류를 모두 원래대로</button></p><p class="nt">고친 문구는 이 기기에만 저장됩니다. 다른 컴퓨터에서도 쓰시려면 "고친 문구 모두 복사"를 눌러 Claude에게 붙여넣어 주세요. 앱에 아예 넣어 드립니다.</p></div></main>
+<div id="ef" hidden></div><div id="el"></div><p style="margin-top:26px"><button class="ghost loc" id="eCopy">고친 문구 모두 복사</button> <button class="link" id="eReset">이 서류를 모두 원래대로</button></p><p class="nt loc">고친 문구는 이 기기에만 저장됩니다. 다른 컴퓨터에서도 쓰시려면 "고친 문구 모두 복사"를 눌러 Claude에게 붙여넣어 주세요. 앱에 아예 넣어 드립니다.</p></div></main>
 
 <main id="vP" hidden>
 <style>
@@ -125,6 +132,7 @@ canvas.sig{display:block;width:100%;height:170px;border:2px dashed var(--edge);b
 .sheet .pic{padding:1mm;text-align:center}.sheet .ph{width:26mm;height:34mm;object-fit:cover}.sheet .red{color:#c00}.sheet .gr{color:#0a7a1e}
 .cover{background:#f1f7dd;overflow:hidden;height:297mm}.cover .yr{position:absolute;left:20mm;top:9mm;margin:0;font-size:8.5pt}.sheet.cover h2{font:400 42pt/1.1 Jua,"IBM Plex Sans KR",sans-serif;color:#35501a;margin:4mm 0 0}.cover .who{text-align:center;font-size:21pt;font-weight:700;margin:7mm 0 8mm!important}.cover .who u{text-decoration:none;border-bottom:4px double #35501a;padding:0 8mm}.sheet.cover table{table-layout:auto;background:#fff;font-size:9.6pt;line-height:1.3;position:relative;z-index:1}.sheet.cover td{padding:.75mm 3mm}.sheet.cover td:first-child{text-align:center;width:14mm}.cover .bg{position:absolute;left:0;bottom:0;width:210mm;height:118mm;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .sheet h2 em{font-style:normal;font-size:11pt}.sheet .mx{font-size:7.8pt}.sheet .mx th,.sheet .mx td{padding:.45mm .6mm;line-height:1.3}.sheet .mx .fo{width:29%}.sheet .mx th{font-size:7.2pt}.sheet .dt{font-size:8.6pt}
+.sheet .nt2 th:first-child{width:22%}.sheet .nt2 td{height:10mm}.sheet .nt2 td:last-child{text-align:left!important}.kid.old{opacity:.8}
 .sheet .air{font-size:10.6pt;line-height:1.65}.sheet .air .f td,.sheet .air .f th{padding:1.8mm 2mm}.sheet .air li{margin:.9mm 0}.sheet .air h3{font-size:11.4pt}.sheet .air>p.c{margin:5mm 0}.sheet .air .ages td,.sheet .air .ages th{padding:1.4mm .8mm;font-size:9pt;line-height:1.4}.sheet .edu td{height:19mm;line-height:1.9}
 .att>img{display:block;max-width:100%;max-height:250mm;margin:0 auto}
 @page{size:A4;margin:0}
@@ -138,6 +146,7 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 /* ───────── 우리 원 정보와 양식 문구 : 해마다 여기만 고치면 화면과 A4 출력이 함께 바뀝니다 ───────── */
 let YEAR, TEL, HOSPITAL, FEE;
 const CFG = { YEAR: 2027, HOSPITAL: '명지병원', TEL: '043-643-7701' };   // 학년도, 기관 지정 의료기관, 전화번호
+const SRV = {"url": "https://bmhuvywgspujxuhhapfl.supabase.co", "key": "sb_publishable_3Zve0K-IWUikVrAOlyHDfA_IhpeTRNy"};   // 있으면 서버 접수판
 const ORG = '코레일제천어린이집';
 /* 15번 기타필요경비 : 금액은 원장 화면에서 적습니다. y = 0세~5세 금액, 빈칸이면 그 나이에는 없는 비용 */
 const FEE0 = [['s1', '특별활동비', '', '매월'], ['s2', '특별활동비', '', '매월'], ['s3', '특별활동비', '', '매월'], ['s4', '특별활동비', '', '매월'], ['tr', '현장학습비', '입장료, 시설 사용료, 교통비 등', '분기마다'], ['ev', '부모부담 행사비', '', '1년에 한 번'], ['bus', '차량운행비', '차량을 이용하는 아이만', '매월'], ['ml', '아침·저녁 급식비', '먹는 아이만', '매월'], ['l1', '특성화비', '', '매월'], ['l2', '특성화비', '', '매월']].map(([id, g, n, cyc]) => ({ id, g, n, cyc, cap: '', y: ['', '', '', '', '', ''] }));
@@ -150,7 +159,7 @@ const tbl = (head, rows, cls = '') => `<table class="t ${cls}${head.length > 3 ?
 
 const makeText = () => {
 const T = {
-  hello: '<p>안녕하세요, 학부모님. 종이로 받던 입소서류 16종을 이 화면에서 한 번에 작성하실 수 있습니다.</p><p>내용을 읽고 동의 여부를 고르신 뒤, 맨 아래에 <b>한 번만 서명</b>해 주세요. 쓰시던 내용은 이 기기에 자동으로 남아 있어서 나중에 이어서 쓰셔도 됩니다.</p><p>제출한 뒤에도 같은 휴대폰에서 다시 열어 고칠 수 있습니다.</p>',
+  hello: '<p>안녕하세요, 학부모님. 종이로 받던 입소서류 16종을 이 화면에서 한 번에 작성하실 수 있습니다.</p><p>내용을 읽고 동의 여부를 고르신 뒤, 맨 아래에 <b>한 번만 서명</b>해 주세요. 쓰시던 내용은 이 기기에 자동으로 남아 있어서 나중에 이어서 쓰셔도 됩니다.</p>' + (SRV ? '<p>제출한 뒤에는 이 화면에서 다시 보거나 고칠 수 없습니다. 고칠 내용이 있으면 다시 작성해 제출해 주세요.</p>' : '<p>제출한 뒤에도 같은 휴대폰에서 다시 열어 고칠 수 있습니다.</p>'),
   em1: '응급상황 발생 시 위의 보호자에게 연락하여 주십시오.', home1: '위 영유아의 귀가 시 위의 보호자에게 인도하여 주십시오.', home2: '정해진 보호자 외 다른 사람에게 인계할 경우 사전에 반드시 연락을 취하겠습니다.',
   keep: '해당 정보는 원 퇴소 시까지 보유합니다. 원 퇴소 시 개인정보는 즉시 파기합니다.',
   refuse: '고객님은 동의를 거부할 권리가 있으며 동의를 거부할 경우에는 입소신청이(거부)될 수 있습니다.',
@@ -220,6 +229,7 @@ const T = {
   fees: ['비용은 표에 적힌 시기에 어린이집 통장으로 입금하시면 됩니다. 업체에 직접 내지 않습니다.', '특별활동을 신청하지 않은 아이에게는 그 시간에 다른 놀이를 준비합니다.', '특별활동비, 특성화 비용은 운영위원회를 거쳐 반기별로 정산하여 알려 드립니다.', '지자체나 철도공사의 지원으로 부담하실 금액이 바뀌면 미리 알려 드립니다.'],
   /* 16번 */
   eduIntro: '부모님과 함께하는 어린이집이 되겠습니다. 부모교육과 부모참여활동을 준비할 때 반영할 예정입니다. 아래의 내용을 확인 후 표시해 주세요.',
+  net: tbl(['구분', '내용'], [['맡기는 업체', 'Supabase, Inc. (미국) / 연락처 privacy@supabase.io'], ['맡기는 일', '온라인으로 제출한 입소서류의 보관'], ['보관 장소', '대한민국 서울에 있는 서버'], ['보관 항목', '아이의 이름, 성별, 생년월일, 주소, 사진, 생활 습관, 건강·알레르기 정보와 보호자·비상연락처의 이름, 관계, 연락처, 동의 내용, 서명, 제출 일시'], ['국외 조회', '기술 지원 요청이나 보안 사고 조사 때 국외에 있는 업체 직원이 필요한 범위에서 인터넷으로 접속해 볼 수 있음'], ['보관 기간', '퇴소 시까지. 원장이 출력해 보관한 뒤 먼저 삭제할 수 있음']], 'nt2') + '<p class="nt">※ 보호자는 만 14세 미만 아동의 법정대리인으로서 동의합니다. 동의를 거부할 권리가 있으며, 동의하지 않으시면 종이 서류로 내시면 됩니다. 이로 인한 불이익은 없습니다.</p>',
   algWhat: '식품으로 인한 면역반응을 의미하며 위장관이 미숙한 영유아 또는 어린이에게 흔히 발생하고 나이가 들수록 감소합니다. 알레르기 반응은 거의 즉각적이며, 위장관(구토, 복통, 설사), 피부(두드러기, 아토피피부염, 피부발진), 호흡기(콧물, 기침, 호흡곤란) 및 심혈관계(저혈압, 과민증 쇼크)에 영향을 미칩니다. 식품 알레르기의 증상은 일정하지 않으며 개인차도 심하고 섭취량에 따라서도 반응이 다르게 나타날 수 있습니다.',
   algSym: tbl(['부위', '증상'], [['입', '가려움, 따끔거림, 입술, 혀, 입이 부풀어 오름'], ['피부', '가려움, 붉어짐, 두드러기, 얼굴이나 피부가 부풀어 오름'], ['소화기', '구토, 설사, 메스꺼움, 복부 경련'], ['목', '목이 조여옴, 목이 쉼, 기침'], ['폐', '숨이 가쁨, 반복 기침, 천식'], ['심장', '저혈압, 기절, 창백해짐, 얼굴과 피부가 푸르게 변함']], 'n1'),
   algAlt: tbl(['구분', '알레르기를 유발하기 쉬운 식품', '대체식품', '실질적인 대체식품<br>(주찬일 경우)'], [['곡류', '메밀, 밀(빵, 과자, 국수)', '곡류 가공품', '곡류 가공품 및 백미밥'], ['두류', '대두(두유, 두부)', '현미, 흑미', '해조류'], ['육류, 난류', '돼지고기, 닭고기, 달걀', '닭고기, 쇠고기, 흰살생선', '해조류 혹은 곡류 가공품'], ['어류, 갑각류, 패류', '등푸른생선(고등어 등), 게, 조개, 새우', '두부, 닭고기, 치즈', '해조류'], ['우유 및 유제품', '우유', '해조류', '두유 및 주스'], ['채소류 및 과일류', '토마토, 복숭아, 귤, 오렌지', '당근, 단호박', '주스류'], ['견과류', '땅콩, 호두', '고구마, 감자', '해조류']]),
@@ -267,18 +277,23 @@ const OUTS = ['17:00~17:30', '17:30~18:00', '18:00~18:30', '18:30~19:00', '19:00
 
 /* ── 원장이 고친 문구 : 원문 위에 덮어씁니다. 제출된 서류는 제출 당시 문구로 출력됩니다 ── */
 const GROUPS = [['첫 화면 인사', ['hello']], ['1. 입소신청서', ['col1', 'keepLong', 'col2', 'refuse'], '1'], ['3. 부모 동의서 및 서약서', ['rulesIntro', 'rules', 'rulesEnd', 'ruleOk'], '3'], ['4-1. 응급처치·귀가·알레르기', ['p4intro', 'em1', 'home1', 'home2', 'sib', 'algIntro', 'algRed', 'algNote'], '4-1'], ['4-2. 개인정보·안전수칙·초상권', ['piIntro', 'pi1', 'pi2', 'safe', 'portrait'], '4-2'], ['4-3. 무단결석·미세먼지', ['abs', 'abs1', 'abs2', 'abs3', 'dust', 'dustEx'], '4-3'], ['4-4. 보육료·산책·텃밭·현물·생물', ['fee', 'walk', 'garden', 'goods', 'bio'], '4-4'], ['4-5. 외부 음식·운영내용', ['outIntro', 'outWhy', 'outCare', 'outEnd', 'ops', 'opsL', 'opsD', 'opsEnd'], '4-5'], ['5. 알레르기 지침', ['algWhat', 'algSym', 'algAlt', 'algDoc'], '5'], ['7. CCTV 동의서', ['cctvIntro', 'cctv', 'cctvEnd'], '7'], ['8. 운영계획 수요조사서', ['need', 'needNote'], '8'], ['9. 연장보육 신청서', ['extDoc', 'ext'], '9'], ['10. 등하원 알림 동의서', ['att', 'att1', 'att2'], '10'], ['11. 토요 보육 수요조사', ['sat', 'sat2'], '11'], ['12. 근로복지공단 동의서', ['wel1', 'wel2'], '12'], ['13. 통합보육·가정학습기간', ['holIntro', 'hol'], '13'], ['14. 외부음식 제공 동의서', ['out2'], '14'], ['15. 기타필요경비 (금액 적기)', ['feeIntro', 'fees'], '15'], ['16. 부모교육·참여 수요조사', ['eduIntro'], '16']];
+if (SRV) GROUPS.push(['별지. 온라인 제출 보관 동의', ['net'], '별지']);
 const BLK = 'p,li,td>span,th,h4';
 const parse = s => { const e = document.createElement('template'); e.innerHTML = `<div>${s}</div>`; return e.content.firstChild; };
 const leaves = (x, p, f) => { if (Array.isArray(x)) x.forEach((y, i) => x[i] = leaves(y, `${p}.${i}`, f)); else { const r = f(x, p); if (r !== undefined) return r; } return x; };
 /* 문단·목록·표 칸 하나하나를 고칠 수 있는 단위로 나눕니다 */
 const units = (s, p) => { const d = parse(s), l = [...d.querySelectorAll(BLK)].filter(e => !e.querySelector(BLK)); return { d, l: (l.length ? l : [d]).map((e, i) => ({ e, id: `${p}#${i}`, kind: e === d ? 'P' : e.tagName, th: e.closest('td')?.dataset.h || '' })) }; };
+/* 제출된 문구는 남이 보낸 글이므로, 허용한 꾸밈말만 남기고 같은 모양일 때만 씁니다 */
+const OKTAG = /^(P|B|BR|U|UL|OL|LI|H4|TABLE|THEAD|TBODY|TR|TH|TD|SPAN|DIV|SMALL)$/;
+const safe = s => { const e = document.createElement('template'); e.innerHTML = s; [...e.content.querySelectorAll('*')].forEach(x => { if (!OKTAG.test(x.tagName)) return x.remove(); [...x.attributes].forEach(y => { if (!/^(class|data-h|start)$/.test(y.name)) x.removeAttribute(y.name); }); }); const d = document.createElement('div'); d.append(e.content); return d.innerHTML; };
+const blend = (a, b) => typeof a === 'string' ? (typeof b === 'string' ? safe(b) : a) : Array.isArray(a) ? (Array.isArray(b) && b.length < 60 ? b.map((y, i) => blend(a[i] ?? a[0], y)) : a) : a && typeof a === 'object' ? Object.fromEntries(Object.keys(a).map(k => [k, b && Object.hasOwn(b, k) ? blend(a[k], b[k]) : a[k]])) : a;
 let T, TXT = { cfg: {}, ov: {} };
 function useText(t) {
-  const c = { ...CFG, ...(t?.cfg || {}) }; YEAR = +c.YEAR || CFG.YEAR; TEL = c.TEL; HOSPITAL = c.HOSPITAL; FEE = FEE0.map(r => ({ ...r, y: [...r.y], ...(c.FEE || []).find(x => x.id === r.id) })); T = makeText(); if (t?.full) { T = { ...T, ...JSON.parse(JSON.stringify(t.full)) }; if (!t.full.opsL) T.opsL = null; if (!t.full.hol) T.hol = null; if (!t.full.ruleOk) { T.ruleOk = '위의 사항을 동의합니다.'; T.r3 = '부모 동의서'; } return T; } const ov = t?.ov || {}; if (!Object.keys(ov).length) return T;
+  const c = { ...CFG, ...(t?.cfg || {}) }; YEAR = +c.YEAR || CFG.YEAR; TEL = c.TEL; HOSPITAL = c.HOSPITAL; FEE = FEE0.map(r => ({ ...r, y: [...r.y], ...(c.FEE || []).find(x => x.id === r.id) })); T = makeText(); if (t?.full) { T = SRV ? blend(T, t.full) : { ...T, ...JSON.parse(JSON.stringify(t.full)) }; if (!t.full.opsL) T.opsL = null; if (!t.full.hol) T.hol = null; if (!t.full.ruleOk) { T.ruleOk = '위의 사항을 동의합니다.'; T.r3 = '부모 동의서'; } return T; } const ov = t?.ov || {}; if (!Object.keys(ov).length) return T;
   for (const k in T) T[k] = leaves(T[k], k, (s, p) => { const u = units(s, p); let hit = 0; u.l.forEach(({ e, id }) => { const o = ov[id]; if (!o || o.from !== e.innerHTML) return; hit = 1; if (!o.to && e !== u.d && e.tagName !== 'SPAN' && e.tagName !== 'TH') e.remove(); else e.innerHTML = o.to; }); return hit ? u.d.innerHTML : undefined; });
   return T;
 }
-try { TXT = JSON.parse(localStorage.getItem('korail-text')) || TXT; for (const k in TXT.ov) if (/^hello#/.test(k)) TXT.ov[k].from = TXT.ov[k].from.replace(/1[27]종/, '16종'); for (const k in TXT.ov) TXT.ov[k].from = TXT.ov[k].from.replace('근로자의 날', '노동절'); for (let n = 1; n < 10; n++) if (TXT.ov['ops#' + n]) { TXT.ov[n < 9 ? `opsL.${n - 1}#0` : 'opsEnd#0'] = TXT.ov['ops#' + n]; delete TXT.ov['ops#' + n]; } } catch (e) { }
+if (!SRV) try { TXT = JSON.parse(localStorage.getItem('korail-text')) || TXT; for (const k in TXT.ov) if (/^hello#/.test(k)) TXT.ov[k].from = TXT.ov[k].from.replace(/1[27]종/, '16종'); for (const k in TXT.ov) TXT.ov[k].from = TXT.ov[k].from.replace('근로자의 날', '노동절'); for (let n = 1; n < 10; n++) if (TXT.ov['ops#' + n]) { TXT.ov[n < 9 ? `opsL.${n - 1}#0` : 'opsEnd#0'] = TXT.ov['ops#' + n]; delete TXT.ov['ops#' + n]; } } catch (e) { }
 useText(TXT);
 
 /* ───────── 학부모 작성 화면의 항목 ───────── */
@@ -332,7 +347,7 @@ const ORDER = [
   ['보육 시간과 이용 신청', ['c21', 'c22', 'c16', 'c23']],
   ['지원금 보고', ['c17']],
   ['함께 지키는 약속', ['c28', 'c31', 'c32']],
-  ['확인과 제출', ['c25', 'c26']]];
+  ['확인과 제출', ['c25', ...(SRV ? ['c34'] : []), 'c26']]];
 const makeCards = () => { const l = cardList(); return ORDER.flatMap(([stage, c]) => c.map(id => ({ ...l.find(x => x.id === id), stage }))); };
 const cardList = () => [
   { id: 'c1', title: '영유아 기본 정보 (입소 신청서)', items: [
@@ -429,18 +444,23 @@ const cardList = () => [
   { id: 'c25', title: '추가 준비 서류', items: [
     H('<p><b>1~5번은 모두 꼭 내셔야 하는 서류입니다.</b> 6번은 연장보육을 신청하시는 분, 7번은 식품알레르기가 있는 아이만 내시면 됩니다. 개인정보가 많이 들어 있어 사진이나 파일로 받지 않습니다. 아래 서류를 준비해 <b>원으로 직접 제출</b>해 주세요.</p>'),
     BOX(`<ol class="plist">${DOCS.map(d => `<li><b>${d.label}${d.show ? ' (해당하는 분만)' : ''}</b>${d.tip ? `<br>${d.tip}` : ''}</li>`).join('')}</ol>`), OK('paperOk', '해당하는 서류를 준비해 원으로 직접 제출하겠습니다.') ] },
+  { id: 'c34', title: '온라인 제출을 위한 개인정보 보관', items: [
+    H('<p>이 화면에서 제출하시면 서류가 아래 업체의 서버에 보관됩니다. 읽어 보시고 동의 여부를 골라 주세요.</p>'), BOX(T.net), Q('net', '온라인 보관과 국외 조회', AG), Q('netH', '아이의 건강·알레르기 정보(민감정보) 보관', AG),
+    H('<p class="red"><b>두 가지 모두 동의하셔야 온라인으로 제출됩니다. 동의하지 않으시면 어린이집에 말씀하시고 종이 서류로 내 주세요.</b></p>', { show: a => a.net === AG[1] || a.netH === AG[1] }) ] },
   { id: 'c26', title: '보호자 서명', items: [
-    H('<p>위 서류의 내용을 모두 읽고 확인하였으며, 체크한 대로 동의·신청합니다. 이 서명은 작성하신 서류 전체의 보호자 서명 칸에 들어갑니다. 제출한 뒤 내용을 고치면 다시 서명해 주셔야 합니다.</p>'),
-    R(I('signN', '서명하는 보호자 이름', { req: 1 }), S('signR', '아이와의 관계', REL, { req: 1 })), { t: 'sign', k: 'sign', label: '서명', req: 1 } ] }
+    H('<p>위 서류의 내용을 모두 읽고 확인하였으며, 체크한 대로 동의·신청합니다. 이 서명은 작성하신 서류 전체의 보호자 서명 칸에 들어갑니다. ' + (SRV ? '제출한 뒤에는 다시 보거나 고칠 수 없으니, 내용을 확인하고 제출해 주세요.' : '제출한 뒤 내용을 고치면 다시 서명해 주셔야 합니다.') + '</p>'),
+    R(I('signN', '서명하는 보호자 이름', { req: 1 }), S('signR', '아이와의 관계', REL, { req: 1 })), { t: 'date', k: 'wdate', label: '작성일', tip: '서류에 찍히는 날짜입니다. 오늘 날짜가 들어 있으며, 다른 날짜가 필요하면 바꾸시면 됩니다.' },
+    { t: 'sign', k: 'sign', label: '서명', req: 1 }, ...(SRV ? [I('code', '접수 코드', { req: 1, ph: '어린이집에서 알려 드린 코드' })] : []) ] }
 ];
 
 /* ───────── A4 출력 : 원본 양식과 같은 순서·쪽 번호 ───────── */
 const b = c => `<i class="ck${c ? ' on' : ''}"></i>`;
 const cks = (v, opts, names) => opts.map((o, i) => `<span class="cko">${b(Array.isArray(v) ? v.includes(o) : v === o)} ${names ? names[i] : o}</span>`).join(' ');
 const v = (a, k) => h(a[k] || '').replace(/\n/g, '<br>');
-const dt = s => { const m = (s || '').split('.'); return m.length > 2 ? `${m[0]}년 ${+m[1]}월 ${+m[2]}일` : ''; };
+const dt = s => { const m = String(s || '').split('.'); return m.length > 2 ? `${+m[0]}년 ${+m[1]}월 ${+m[2]}일` : ''; };
+const wd = a => dt(/^\d{4}-\d\d-\d\d$/.test(a.wdate || '') ? a.wdate.replace(/-/g, '.') : a.date);
 const sig = s => /^data:image\//.test(s || '') ? `<img class="sg" src="${h(s)}" alt="서명">` : '';
-const signRow = (a, date = 1) => `<p class="signrow">${date ? `<span>${dt(a.date)}</span>` : ''}<b>보호자 성명</b> <span class="nm">${v(a, 'signN')}</span> <span>(서명 또는 인)</span>${sig(a.sign)}</p>`;
+const signRow = (a, date = 1) => `<p class="signrow">${date ? `<span>${wd(a)}</span>` : ''}<b>보호자 성명</b> <span class="nm">${v(a, 'signN')}</span> <span>(서명 또는 인)</span>${sig(a.sign)}</p>`;
 const ag = (a, k, o = AG) => `<p class="ag">${cks(a[k], o)}</p>`;
 const par = (a, r) => [1, 2].find(n => a[`g${n}n`] && a[`g${n}r`] === r);
 const tel = (a, p) => [a[p + 'n'], a[p + 'r'], a[p + 'p']].filter(Boolean).map(h).join(' / ');
@@ -448,17 +468,17 @@ const full = a => h([a.zip && `(우: ${a.zip})`, a.addr, a.addr2].filter(Boolean
 const pic = a => /^data:image\//.test(a.photo || '') ? `<img class="ph" src="${h(a.photo)}" alt="">` : '(사 진)';
 const H2 = (n, t, s = '') => `<h2><span>${n}. ${t}</span>${s ? `<small>${s}</small>` : ''}</h2>`;
 
-const DOCN = { '1': '입소신청서', '2': '생활기록부', '3': '부모 동의서 및 서약서', '4-1': '응급처치·귀가·알레르기', '4-2': '개인정보·안전수칙·초상권', '4-3': '무단결석·미세먼지', '4-4': '보육료·산책·텃밭·현물·생물', '4-5': '외부 음식·운영내용', '5': '알레르기 지침 및 조사서', '6': '알레르기 현황 설문지', '7': 'CCTV 동의서', '8': '운영계획 수요조사서', '9': '연장보육 신청서', '10': '등하원 알림 개인정보 동의서', '11': '토요 보육 수요조사', '12': '근로복지공단 개인정보 동의서', '13': '통합보육·가정학습기간', '14': '외부음식 제공 동의서', '15': '기타필요경비 동의서', '16': '부모교육·참여 수요조사', '17': '부모님 서약서' };
+const DOCN = { '1': '입소신청서', '2': '생활기록부', '3': '부모 동의서 및 서약서', '4-1': '응급처치·귀가·알레르기', '4-2': '개인정보·안전수칙·초상권', '4-3': '무단결석·미세먼지', '4-4': '보육료·산책·텃밭·현물·생물', '4-5': '외부 음식·운영내용', '5': '알레르기 지침 및 조사서', '6': '알레르기 현황 설문지', '7': 'CCTV 동의서', '8': '운영계획 수요조사서', '9': '연장보육 신청서', '10': '등하원 알림 개인정보 동의서', '11': '토요 보육 수요조사', '12': '근로복지공단 개인정보 동의서', '13': '통합보육·가정학습기간', '14': '외부음식 제공 동의서', '15': '기타필요경비 동의서', '별지': '온라인 제출 보관 동의', '16': '부모교육·참여 수요조사', '17': '부모님 서약서' };
 function sheets(a) { useText(a.txt || TXT); try { return make(a); } finally { useText(TXT); } }
 function make(a) {
-  const P = [], pg = (k, html) => P.push({ k, t: `${k}. ${DOCN[k]}`, html: `<section class="sheet"><header><span>${YEAR}학년도 원아 제출용 서류_${ORG}</span><span>${v(a, 'name')} · ${k}번 서류</span></header><div class="in">${html}</div><footer><i></i><img src="${IMG.logo}" alt="KORAIL ${ORG}"></footer></section>` });
+  const P = [], pg = (k, html) => P.push({ k, t: `${k}. ${DOCN[k]}`, html: `<section class="sheet"><header><span>${YEAR}학년도 원아 제출용 서류_${ORG}</span><span>${v(a, 'name')} · ${k === '별지' ? k : k + '번 서류'}</span></header><div class="in">${html}</div><footer><i></i><img src="${IMG.logo}" alt="KORAIL ${ORG}"></footer></section>` });
   const p4 = n => H2(4, `부모 동의 및 조사서 [정부지침] <em>(${n}/5)</em>`);
   const items = ['입소신청서', '생활기록부', `${T.r3} [코레일지침]`, '부모 동의 및 조사서 [정부지침]', '식품알레르기 질환에 대한 지침 및 조사서', '식품 안전과 알레르기 관리 실태 현황 설문지', '영상정보처리기(CCTV) 설치 및 운영 동의서', '어린이집 운영계획 수립을 위한 수요 조사서', '연장 보육 이용 신청서 (어린이집 제출용)', '개인정보 수집·이용 및 제3자 제공 동의서', '토요보육 수요 조사', '개인정보 수집·이용 및 제3자 제공 동의서 - 근로복지공단 직장보육지원센터', ...(T.hol ? ['통합보육 및 가정학습기간 동의서', '외부음식 제공 동의서', '기타필요경비 동의서', '부모교육 및 부모참여활동 수요조사'] : []), ...(T.pled ? ['부모님 서약서'] : [])];
   const add = [`철도공사 근무자의 재직증명서 (${YEAR}년도 발행분)`, `주민등록등본 (주민등록번호가 기재된 것, ${YEAR}년도 발행분)`, '의료보험증 사본', '영유아 건강검진 결과통보서 (최근 자료로 제출)', `예방접종 증명서 (${YEAR}년도 발행분)`];
   P.push({ k: '표지', t: '표지', html: `<section class="sheet cover"><p class="yr">${YEAR}학년도 원아 제출용 서류_${ORG}</p><h2>입소서류 모음</h2><p class="who"><u>${v(a, 'cls').replace(/반$/, '') || '&emsp;&emsp;&emsp;'}</u>반 <b>[</b> ${v(a, 'name')} <b>]</b></p><table><tr><th>연번</th><th colspan="2">내 용</th></tr>${items.map((x, i) => `<tr><td>${i + 1}</td><td colspan="2">${x}</td></tr>`).join('')}${add.map((x, i) => `<tr><td>${i + 1 + items.length}</td>${i ? '' : '<th rowspan="5">추가<br>준비<br>서류</th>'}<td>${x}</td></tr>`).join('')}</table><img class="bg" src="${IMG.hero}" alt=""></section>` });
 
   const em = n => ['n', 'r', 'p'].map(x => `<td>${v(a, `e${n}${x}`)}</td>`).join('');
-  pg('1', H2(1, '입 소 신 청 서') + `<p class="r"><b>${ORG} 원장 귀하</b></p><p class="c">아래의 영유아가 귀 어린이집에 입소하고자 신청합니다.</p><p class="r">${dt(a.date)}</p>
+  pg('1', H2(1, '입 소 신 청 서') + `<p class="r"><b>${ORG} 원장 귀하</b></p><p class="c">아래의 영유아가 귀 어린이집에 입소하고자 신청합니다.</p><p class="r">${wd(a)}</p>
   <table class="f"><colgroup><col style="width:6%"><col style="width:15%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:20%"></colgroup>
   <tr><th rowspan="6">대<br>상<br>영<br>유<br>아</th><th>이름*</th><td colspan="2">${v(a, 'name')}</td><th>성별*</th><td>${cks(a.sex, ['남', '여'])}</td><td rowspan="4" class="c pic">${pic(a)}</td></tr>
   <tr><th>생년월일*</th><td colspan="4">${dt(a.birth)}</td></tr>
@@ -522,14 +542,15 @@ function make(a) {
     pg('16', H2(16, '부모교육 및 부모참여활동 수요조사') + `<div class="air">${who}<p>${T.eduIntro}</p><table class="f edu">${EDU.map(([k, l, o]) => `<tr><th style="width:28%">${l}</th><td>${cks(eduOn(a, k) ? a[k] || [] : [], o)}${eduOn(a, k) && has(a, k, '기타') ? `<br>기타: ${v(a, k + 'E')}` : ''}</td></tr>`).join('')}<tr><th>더 하고 싶은 말씀</th><td>${v(a, 'eduM')}</td></tr></table></div>${signRow(a)}`);
     if (T.pled) pg('17', H2(17, '부모님 서약서') + `<div class="air">${who}<p>${T.pledIntro}</p><div class="bx">${sec(T.pled, ol)}</div><p class="c">${b(a.pled)} 위 내용을 확인하고 서약합니다.</p></div>${signRow(a)}<p class="r"><b>${ORG} 원장 귀하</b></p>`);
   }
+  if (a.net || a.netSee) pg('별지', `<h2><span>온라인 제출 개인정보 보관 동의서</span></h2><div class="air"><table class="f c"><tr><th style="width:16%">원아명</th><td>${v(a, 'name')}</td><th style="width:16%">생년월일</th><td>${dt(a.birth)}</td></tr></table><p>입소서류를 온라인으로 제출하면서 개인정보의 보관을 아래와 같이 맡기는 것과 국외에서 조회될 수 있음을 안내받았습니다.</p>${T.net}<table class="f"><tr><th style="width:55%">온라인 보관과 국외 조회</th><td class="c">${cks(a.net, AG)}</td></tr><tr><th>아이의 건강·알레르기 정보(민감정보) 보관</th><td class="c">${cks(a.netH, AG)}</td></tr></table></div>${signRow(a)}`);
   for (const d of DOCS) (a[d.k]?.files || []).filter(x => /^data:image\//.test(x.data)).forEach((x, i, all) => P.push({ k: d.k, t: `첨부. ${d.label}`, html: `<section class="sheet att"><header><span>첨부 : ${d.label}${all.length > 1 ? ` (${i + 1}/${all.length})` : ''}</span><span>${v(a, 'name')}</span></header><img src="${h(x.data)}" alt=""></section>` }));
   return P;
 }
 
 /* ───────── 저장소 : 지금은 이 기기(IndexedDB). 실제 접수용 서버를 붙일 때 이 네 함수만 바꿉니다 ───────── */
-const Store = (() => {
+const Dev = (() => {
   const mem = new Map();
-  const open = new Promise(r => { try { const q = indexedDB.open('korail-ipso', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch (e) { r(null); } });
+  const open = new Promise(r => { try { const q = indexedDB.open(SRV ? 'ipso-srv' : 'korail-ipso', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch (e) { r(null); } });
   const run = async (mode, f) => { const d = await open; if (!d) return null; return new Promise((ok, no) => { const t = d.transaction('kv', mode), q = f(t.objectStore('kv')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); };
   return {
     async get(k) { return (await open) ? run('readonly', s => s.get(k)) : mem.get(k); },
@@ -538,6 +559,28 @@ const Store = (() => {
     async list() { const a = (await open) ? await run('readonly', s => s.getAll()) : [...mem.values()]; return a.filter(x => x && x.id && x.date).sort((p, q) => q.at - p.at); }
   };
 })();
+/* ───────── 서버 접수판 : 제출은 접수 코드로, 열람·삭제·설정은 원장 로그인으로만 ───────── */
+let SES = null, BKP = null; try { SES = JSON.parse(sessionStorage.getItem('ses-ipso')); } catch (e) { }
+const keepSes = s => { SES = s; try { s ? sessionStorage.setItem('ses-ipso', JSON.stringify(s)) : sessionStorage.removeItem('ses-ipso'); } catch (e) { } };
+const hit = async (path, body, tok) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 25000); try { const r = await fetch(SRV.url + path, { method: 'POST', signal: c.signal, headers: { apikey: SRV.key, 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify(body) }); const x = await r.text(); let j = null; try { j = JSON.parse(x); } catch (e) { } if (!r.ok) throw Object.assign(new Error(j?.message || j?.msg || j?.error_description || 'http'), { status: r.status }); return j; } finally { clearTimeout(t); } };
+const auth = async (type, body) => { const j = await hit('/auth/v1/token?grant_type=' + type, body); keepSes({ a: j.access_token, r: j.refresh_token, e: Date.now() + (j.expires_in - 60) * 1000 }); };
+const boss = async (fn, args = {}) => { if (!SES) throw Object.assign(new Error('login'), { status: 401 }); try { if (Date.now() > SES.e) await auth('refresh_token', { refresh_token: SES.r }); return await hit('/rest/v1/rpc/' + fn, { p_app: 'ipso', ...args }, SES.a); } catch (e) { if ([400, 401, 403].includes(e.status)) { keepSes(null); wipe(); go('login'); $('lM').textContent = e.message === 'not_admin' ? '원장으로 등록된 계정이 아닙니다.' : '로그인이 끝났습니다. 다시 로그인해 주세요.'; } throw e; } };
+const localDay = x => { const d = new Date(x); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('.'); };
+/* 제출된 자료는 바깥에서 온 글이므로 모양을 정해 두고 그 밖의 것은 버립니다 */
+const plain = s => String(s).slice(0, 300).replace(/</g, '‹').replace(/>/g, '›'), pict = s => typeof s === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : '', num = x => x === '' || x == null || !Number.isFinite(+x) ? '' : Math.max(0, Math.min(1e8, Math.round(+x)));
+const cfgOf = c => ({ YEAR: /^20\d\d$/.test(c?.YEAR) ? +c.YEAR : CFG.YEAR, HOSPITAL: plain(c?.HOSPITAL || CFG.HOSPITAL), TEL: plain(c?.TEL || CFG.TEL), FEE: (Array.isArray(c?.FEE) ? c.FEE : []).filter(r => FEE0.some(x => x.id === r?.id)).map(r => ({ id: r.id, n: plain(r.n || ''), cyc: CYC.includes(r.cyc) ? r.cyc : CYC[0], cap: num(r.cap), y: [0, 1, 2, 3, 4, 5].map(n => num(r.y?.[n])) })) });
+const kidKey = a => a.name.replace(/\s/g, '') + '|' + a.birth;
+const toRec = r => { const d = r.data && typeof r.data === 'object' ? r.data : {}, o = {}; for (const k of Object.keys(d).slice(0, 400)) { const x = d[k]; if (!/^\w{1,20}$/.test(k) || ['txt', 'photo', 'sign', 'got', 'id', 'old'].includes(k)) continue; if (typeof x === 'string') o[k] = plain(x); else if (typeof x === 'boolean') o[k] = x; else if (typeof x === 'number') o[k] = num(x); else if (Array.isArray(x)) o[k] = x.slice(0, 60).filter(y => typeof y === 'string').map(plain); }
+  Object.assign(o, { name: (typeof o.name === 'string' && o.name.trim() || '(이름 없음)').slice(0, 40), birth: /^\d{4}\.\d\d\.\d\d$/.test(o.birth) ? o.birth : '', cls: String(o.cls || ''), inDate: '', photo: pict(d.photo), sign: pict(d.sign), id: r.id, date: localDay(r.received_at), at: +new Date(r.received_at), txt: d.txt?.full ? { cfg: cfgOf(d.txt.cfg), full: d.txt.full } : undefined });
+  const n = PRIV.notes?.[kidKey(o)]; if (n) { o.got = n.got || {}; o.inDate = n.inDate || ''; if (n.cls !== undefined) o.cls = n.cls; } return o; };
+const Store = !SRV ? Dev : {
+  get: k => k === 'draft' ? Dev.get(k) : Promise.resolve(undefined),
+  put: (k, x) => k === 'draft' ? Dev.put(k, x) : (PRIV = { ...PRIV, notes: { ...PRIV.notes, [kidKey(x)]: { cls: x.cls || '', inDate: x.inDate || '', got: x.got || {} } } }, boss('docs_save', { p_public: null, p_private: PRIV })),
+  del: k => k === 'draft' ? Dev.del(k) : boss('docs_delete', { p_id: k }),
+  list: async () => { if (BKP) { PRIV = BKP.priv; RAWL = BKP.docs; } else { PRIV = await boss('docs_private') || {}; RAWL = await boss('docs_list'); } const seen = new Set(); return RAWL.map(toRec).map(a => { const k = kidKey(a); if (seen.has(k)) a.old = 1; seen.add(k); return a; }); }
+};
+let PRIV = {}, RAWL = [];
+const wipe = () => { KIDS = []; shown = []; RAWL = []; PRIV = {}; BKP = null; ['kids', 'sum', 'alt', 'nos', 'qc', 'pages', 'pick'].forEach(i => $(i).innerHTML = ''); $('sCode').value = ''; };
 const $ = i => document.getElementById(i);
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('.'); };
 let mt; const say = t => { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(mt); mt = setTimeout(() => $('msg').hidden = true, 5000); };
@@ -551,6 +594,7 @@ function draw(i) {
   if (i.t === 'row') return `<div class="it row" data-n="${i.n}" style="--n:${i.items.length}">${i.items.map(draw).join('')}</div>`;
   let x = '';
   if (i.t === 'text') x = lab(i, id) + `<input id="${id}" data-k="${i.k}" type="text" maxlength="80" autocomplete="off" ${i.tel ? 'inputmode="tel" data-tel="1"' : i.num ? 'inputmode="decimal"' : ''} placeholder="${h(i.ph || (i.tel ? '010-0000-0000' : ''))}">`;
+  if (i.t === 'date') x = `<label class="lab" for="${id}">${i.label}</label><input id="${id}" data-wd="1" type="date" min="${YEAR - 1}-01-01" max="${YEAR + 1}-12-31"><p class="nt" style="margin-top:8px">${i.tip}</p>`;
   if (i.t === 'area') x = lab(i, id) + `<textarea maxlength="200" id="${id}" data-k="${i.k}" placeholder="${h(i.ph || '')}"></textarea>`;
   if (i.t === 'select') x = lab(i, id) + `<select id="${id}" data-k="${i.k}"><option value="">골라 주세요</option>${i.opts.map(o => `<option>${o}</option>`).join('')}</select>`;
   if (i.t === 'pick' || i.t === 'multi') x = lab(i) + `<div class="ops" role="group" aria-label="${h(i.label.replace(/<[^>]*>/g, ' '))}">${i.opts.map((o, n) => `<label class="op ${i.opts.length > 3 ? 'w' : ''}"><input type="${i.t === 'pick' ? 'radio' : 'checkbox'}" name="${id}" id="${id}-${n}" data-${i.t === 'pick' ? 'k' : 'm'}="${i.k}" value="${h(o)}"><span>${o}${i.sub ? `<small>${i.sub[n]}</small>` : ''}</span></label>`).join('')}</div>`;
@@ -579,7 +623,8 @@ function keep(root) { const w = document.createTreeWalker(root, 4), l = []; whil
 
 /* ── 상태 ── */
 const seen = i => i.ps.every(f => f(A));
-const filled = i => i.t === 'multi' ? (A[i.k] || []).length > 0 : i.t === 'file' ? !!(A[i.k]?.paper || A[i.k]?.files?.length) : i.t === 'birth' ? /^\d{4}\.\d\d\.\d\d$/.test(A.birth || '') : !!String(A[i.k] ?? '').trim();
+const iso = () => today().replace(/\./g, '-'), wday = a => /^\d{4}-\d\d-\d\d$/.test(a.wdate || '') ? a.wdate : '';
+const filled = i => i.t === 'date' ? true : i.t === 'multi' ? (A[i.k] || []).length > 0 : i.t === 'file' ? !!(A[i.k]?.paper || A[i.k]?.files?.length) : i.t === 'birth' ? /^\d{4}\.\d\d\.\d\d$/.test(A.birth || '') : !!String(A[i.k] ?? '').trim();
 const need = () => ALL.filter(i => i.req && i.k && seen(i));
 function sync() {
   CARDS.forEach(c => $(c.id).hidden = !!c.show && !c.show(A));
@@ -597,6 +642,7 @@ function fill() {
   document.querySelectorAll('#form [data-m]').forEach(e => e.checked = has(A, e.dataset.m, e.value));
   document.querySelectorAll('#form [data-o]').forEach(e => e.checked = !!A[e.dataset.o]);
   const bd = (A.birth || '..').split('.'); ['y', 'm', 'd'].forEach((p, i) => $('i-birth-' + p).value = bd[i] || '');
+  $('i-wdate').value = wday(A) || iso();
   document.querySelectorAll('[data-l]').forEach(e => files(e.dataset.l)); document.querySelectorAll('canvas.sig').forEach(paint); sync();
 }
 function files(k) {
@@ -609,6 +655,7 @@ $('form').addEventListener('input', e => {
   const t = e.target, d = t.dataset;
   if (d.tel) { const n = t.value.replace(/\D/g, '').slice(0, 11); if (t.selectionStart === t.value.length) t.value = n.startsWith('02') ? n.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3') : n.length > 10 ? n.replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3') : n.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'); }
   if (d.k) A[d.k] = t.value; else if (d.m) A[d.m] = [...document.querySelectorAll(`[data-m="${d.m}"]:checked`)].map(x => x.value); else if (d.o) A[d.o] = t.checked;
+  else if (d.wd) A.wdate = t.value;
   else if (d.b) A.birth = ['y', 'm', 'd'].map(p => $('i-birth-' + p).value).join('.'); else return;
   if (d.k === 'name' || d.k === 'g1n') { if (d.k === 'g1n' && (!A.signN || A.signA)) { A.signN = t.value; A.signA = 1; $('i-signN').value = t.value; } } if (d.k === 'signN') A.signA = 0; if (d.k === 'g1r' && (!A.signR || A.signB)) { A.signR = t.value; A.signB = 1; $('i-signR').value = t.value; } if (d.k === 'signR') A.signB = 0;
   touch();
@@ -647,19 +694,35 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault(); tried = true; sync(); const miss = need().filter(i => !filled(i)).sort((p, q) => p.n - q.n);
   if (miss.length) { NODE.get(miss[0].n).scrollIntoView({ block: 'center' }); NODE.get(miss[0].n).querySelector('input,select,textarea')?.focus({ preventScroll: true }); return say(`아직 ${miss.length}개 항목이 비어 있어요. 빨간 표시를 확인해 주세요.`); }
   if (ageOf(A) > 5 || new Date(A.birth.replace(/\./g, '-')).getDate() !== +A.birth.slice(8)) { NODE.get(ALL.find(i => i.k === 'birth').n).scrollIntoView({ block: 'center' }); return say('생년월일을 다시 확인해 주세요.'); }
+  if (!$('i-wdate').value || !$('i-wdate').checkValidity()) { $('i-wdate').scrollIntoView({ block: 'center' }); return say('작성일을 다시 확인해 주세요.'); }
+  A.wdate = $('i-wdate').value;
+  if (SRV) return send();
   clearTimeout(dt0); dt0 = 0; const old = A.id && await Store.get(A.id), rec = { ...A, id: A.id || 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), date: today(), at: Date.now(), mine: 1, inDate: old?.inDate ?? A.inDate ?? '', got: old?.got || {}, txt: JSON.parse(JSON.stringify({ cfg: { YEAR, HOSPITAL, TEL, FEE }, full: T })) };
   if (old && old.cls && !A.cls) rec.cls = old.cls;
   try { await Store.put(rec.id, rec); await Store.del('draft'); } catch (x) { return say('저장하지 못했어요. 첨부 파일 수를 줄여 다시 눌러 주세요.'); }
   last = rec; A = {}; tried = false; document.querySelectorAll('.err').forEach(x => x.classList.remove('err')); finish();
 });
+const ERR = { bad_code: '접수 코드가 맞지 않습니다. 어린이집에 확인해 주세요.', closed: '지금은 접수를 받지 않습니다. 어린이집에 문의해 주세요.', locked: '코드가 여러 번 틀려 잠시 잠겼습니다. 10분 뒤에 다시 눌러 주세요.', too_big: '서류 용량이 너무 큽니다. 서명을 다시 써 주세요.', full: '저장 공간이 가득 찼습니다. 어린이집에 알려 주세요.' };
+async function send() {
+  if (A.net !== AG[0] || A.netH !== AG[0]) { NODE.get(ALL.find(i => i.k === 'net').n).scrollIntoView({ block: 'center' }); return say('온라인 보관에 동의하지 않으시면 종이 서류로 내 주세요.'); }
+  const btn = $('send'); if (btn.disabled) return; btn.disabled = true; btn.textContent = '제출하는 중입니다';
+  try {
+    const { code, sid, id, date, at, got, mine, inDate, signA, signB, ...d } = A, data = { ...d, name: A.name.trim(), txt: JSON.parse(JSON.stringify({ cfg: { YEAR, HOSPITAL, TEL, FEE }, full: T })) }; A.sid = sid || crypto.randomUUID();
+    const post = () => hit('/rest/v1/rpc/docs_submit', { p_app: 'ipso', p_code: code.trim(), p_id: A.sid, p_data: data }); let r = await post(); if (r?.error === 'duplicate') { A.sid = crypto.randomUUID(); r = await post(); }
+    if (!r?.ok) return say(ERR[r?.error] || '제출하지 못했습니다. 다시 눌러 주세요.');
+    clearTimeout(dt0); dt0 = 0; await Dev.del('draft').catch(() => { }); last = { ...data, date: localDay(r.received_at), at: +new Date(r.received_at), code }; A = {}; tried = false; document.querySelectorAll('.err').forEach(x => x.classList.remove('err')); finish(); $('msg').hidden = true;
+  } catch (e) { say('아직 제출되지 않았습니다. 인터넷을 확인하고 다시 눌러 주세요. 계속 안 되면 어린이집에 알려 주세요.'); }
+  finally { btn.disabled = false; btn.textContent = '서류 제출하기'; }
+}
 function finish() {
   $('fbox').hidden = true; $('done').hidden = false; $('mine').hidden = true;
+  if (SRV) { last = null; $('done').innerHTML = `<img src="${IMG.hero}" alt=""><h1>제출했습니다</h1>`; return scrollTo(0, 0); }
   $('done').innerHTML = `<img src="${IMG.hero}" alt=""><h1>작성을 마쳤습니다</h1><p><b>${h(last.name)}</b> 어린이의 서류가 이 기기에 저장되었습니다.<br>원장 화면에서 제출된 모습을 확인해 보세요.</p><div class="ops"><button class="ghost" data-go="see">제출한 서류 보기</button><button class="ghost" data-go="edit">내용 고치기</button><button class="ghost" data-go="new">다른 아이 작성하기</button></div>`; scrollTo(0, 0);
 }
 $('done').addEventListener('click', e => { const g = e.target.dataset.go; if (g === 'see') show([last], 'form'); if (g === 'edit') edit(last); if (g === 'new') { A = {}; openForm(); scrollTo(0, 0); } });
 function openForm() { DOCS.forEach(d => delete A[d.k]); $('fbox').hidden = false; $('done').hidden = true; fill(); }
 function edit(r) { A = JSON.parse(JSON.stringify(r)); A.sign = ''; tried = false; go('form'); openForm(); $('mine').hidden = true; $('c1').scrollIntoView(); }
-async function mine() { const l = (await Store.list()).filter(x => x.mine); $('mine').hidden = !l.length || !!A.id || !$('done').hidden; $('mine').innerHTML = `<div class="wrap"><span>이 기기에서 제출한 서류가 있습니다.</span><span>${l.map(x => `<button class="ghost" data-e="${h(x.id)}">${h(x.name)} 고치기</button>`).join(' ')}</span></div>`; }
+async function mine() { if (SRV) { $('mine').hidden = true; return; } const l = (await Store.list()).filter(x => x.mine); $('mine').hidden = !l.length || !!A.id || !$('done').hidden; $('mine').innerHTML = `<div class="wrap"><span>이 기기에서 제출한 서류가 있습니다.</span><span>${l.map(x => `<button class="ghost" data-e="${h(x.id)}">${h(x.name)} 고치기</button>`).join(' ')}</span></div>`; }
 $('mine').addEventListener('click', async e => { const i = e.target.dataset.e; if (i) edit(await Store.get(i)); });
 
 /* ── 원장 화면 ── */
@@ -668,23 +731,32 @@ const NOQ = () => CARDS.flatMap(c => c.items).filter(i => i.t === 'pick' && /^(�
 const NAMES = { col1: '입소신청 필수 개인정보', col2: '입소신청 부가 개인정보', abs1: '무단결석 정보수집', abs2: '무단결석 제3자 제공', abs3: '가정방문', pi1: '개인정보 수집·이용', pi2: 'CCTV 영상 제3자 제공', pic: '초상권 사용', att1: '등하원 알림 수집·이용', att2: '등하원 알림 제3자 제공', wel1: '근로복지공단 수집·이용', wel2: '근로복지공단 제3자 제공', ops: '운영내용 확인' };
 const nos = a => NOQ().filter(i => a[i.k] === i.opts[1] && (!/^fe_/.test(i.k) || feeOf(a).some(r => 'fe_' + r.id === i.k))).map(i => NAMES[i.k] || i.label);
 const docs = a => DOCS.filter(d => !d.show || d.show(a)), gotten = (a, d) => !!(a.got?.[d.k] || a[d.k]?.files?.length), lack = a => docs(a).filter(d => !gotten(a, d));
+const oldText = () => { try { const t = JSON.parse(localStorage.getItem('korail-text')); return t && Object.keys({ ...t.ov, ...t.cfg }).length ? { cfg: t.cfg || {}, ov: t.ov || {} } : null; } catch (e) { return null; } };
 async function admin() {
-  KIDS = await Store.list(); const ex = KIDS.filter(ext).length;
-  $('sum').innerHTML = [['제출한 아이', KIDS.length + '명'], ['준비 서류가 남은 아이', KIDS.filter(a => lack(a).length).length + '명'], ['연장보육 신청', ex + '명'], ['토요보육 신청', KIDS.filter(a => a.sat === '신청합니다').length + '명']].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join('');
+  if (SRV) { if (!SES && !BKP) return go('login'); $('sNote').textContent = '불러오는 중입니다.'; }
+  try { KIDS = await Store.list(); } catch (e) { if (SRV && SES) $('sNote').textContent = '저장소에 연결하지 못했습니다. 인터넷을 확인하고, 오래 쓰지 않았다면 Supabase에서 멈춘 저장소를 다시 켜 주세요.'; return; }
+  paint1();
+}
+function paint1() {
+  if (SRV) { $('sNote').textContent = BKP ? '백업 파일을 보고 있습니다. 여기서는 고치거나 지울 수 없습니다. 새로고침을 누르면 실제 접수 내용으로 돌아갑니다.' : ''; if (!BKP && document.activeElement !== $('sCode')) $('sCode').value = PRIV.code || ''; $('sState').textContent = BKP ? '' : PRIV.code ? '지금 접수를 받고 있습니다.' : '접수가 닫혀 있습니다. 코드를 저장하면 열립니다.'; }
+  if (SRV) $('sOld').hidden = !!BKP || !oldText() || Object.keys({ ...TXT.ov, ...TXT.cfg }).length > 0;
+  const now = KIDS.filter(a => !a.old), ex = now.filter(ext).length;
+  $('sum').innerHTML = [['제출한 아이', now.length + '명'], ['준비 서류가 남은 아이', now.filter(a => lack(a).length).length + '명'], ['연장보육 신청', ex + '명'], ['토요보육 신청', now.filter(a => a.sat === '신청합니다').length + '명']].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join('');
   $('feeN').hidden = feeSet();
-  const cur = $('qc').value; $('qc').innerHTML = '<option value="">모든 반</option>' + [...new Set(KIDS.map(a => a.cls || '반 미정'))].sort().map(c => `<option>${h(c)}</option>`).join(''); $('qc').value = cur; if ($('qc').selectedIndex < 0) $('qc').value = ''; list();
+  const cur = $('qc').value; $('qc').innerHTML = '<option value="">모든 반</option>' + [...new Set(now.map(a => a.cls || '반 미정'))].sort().map(c => `<option>${h(c)}</option>`).join(''); $('qc').value = cur; if ($('qc').selectedIndex < 0) $('qc').value = ''; list();
 }
 function list() {
-  const q = $('q').value.trim(), c = $('qc').value; shown = KIDS.filter(a => (!q || a.name.includes(q)) && (!c || (a.cls || '반 미정') === c));
-  $('kids').innerHTML = shown.map(a => { const l = lack(a), n = nos(a), i = h(a.id); return `<article class="kid" data-id="${i}">${a.photo ? `<img class="av" src="${h(a.photo)}" alt="">` : `<div class="av jua">${h(a.name[0])}</div>`}<div><h3>${h(a.name)}</h3><p>${h(a.sex)} · ${h(a.birth)} · ${ageOf(a)}세반 나이</p><p>${h(a.kind)}</p><p>${h(a.g1n)}(${h(a.g1r)}) ${h(a.g1p)}</p><div class="set"><label>반 <input data-u="cls" id="u1${i}" value="${h(a.cls)}"></label><label>입소일 <input data-u="inDate" id="u2${i}" value="${h(a.inDate)}" placeholder="${YEAR}.3.2"></label></div></div><div><p><b>${l.length ? `받을 서류 ${l.length}건` : '준비 서류를 모두 받았습니다'}</b></p><div class="dchk">${docs(a).map(d => { const f = a[d.k]?.files?.length; return `<label><input type="checkbox" data-g="${d.k}" ${gotten(a, d) ? 'checked' : ''} ${f ? 'disabled' : ''}>${d.label}${f ? ' (첨부)' : a[d.k]?.paper ? ' (종이로)' : ''}</label>`; }).join('')}</div>${n.length ? `<p class="red">미동의: ${n.join(', ')}</p>` : ''}${hasAlg(a) ? `<p class="red">알레르기: ${h(a.algF)}</p>` : ''}</div><div class="act"><button class="ghost p1" data-a="all">일괄 출력</button><button class="ghost" data-a="see">골라서 출력</button><button class="link" data-a="del">삭제</button></div></article>`; }).join('') || '<p>아직 제출된 서류가 없습니다. 학부모 화면에서 한 건 작성해 보세요.</p>';
+  const q = $('q').value.trim(), c = $('qc').value; shown = KIDS.filter(a => !a.old && (!q || a.name.includes(q)) && (!c || (a.cls || '반 미정') === c));
+  $('kids').innerHTML = shown.map(a => { const l = lack(a), n = nos(a), i = h(a.id); return `<article class="kid" data-id="${i}">${a.photo ? `<img class="av" src="${h(a.photo)}" alt="">` : `<div class="av jua">${h(a.name[0])}</div>`}<div><h3>${h(a.name)}</h3><p>${h(a.sex)} · ${h(a.birth)} · ${ageOf(a)}세반 나이</p><p>${h(a.kind)}${SRV ? ` · 제출 ${h(a.date)}` : ''}</p>${wday(a) && wday(a).replace(/-/g, '.') !== a.date ? `<p>작성일 ${wday(a).replace(/-/g, '.')}</p>` : ''}<p>${h(a.g1n)}(${h(a.g1r)}) ${h(a.g1p)}</p><div class="set"><label>반 <input data-u="cls" id="u1${i}" value="${h(a.cls)}"></label><label>입소일 <input data-u="inDate" id="u2${i}" value="${h(a.inDate)}" placeholder="${YEAR}.3.2"></label></div></div><div><p><b>${l.length ? `받을 서류 ${l.length}건` : '준비 서류를 모두 받았습니다'}</b></p><div class="dchk">${docs(a).map(d => { const f = a[d.k]?.files?.length; return `<label><input type="checkbox" data-g="${d.k}" ${gotten(a, d) ? 'checked' : ''} ${f ? 'disabled' : ''}>${d.label}${f ? ' (첨부)' : a[d.k]?.paper ? ' (종이로)' : ''}</label>`; }).join('')}</div>${n.length ? `<p class="red">미동의: ${n.join(', ')}</p>` : ''}${hasAlg(a) ? `<p class="red">알레르기: ${h(a.algF)}</p>` : ''}</div><div class="act"><button class="ghost p1" data-a="all">일괄 출력</button><button class="ghost" data-a="see">골라서 출력</button><button class="link" data-a="del">삭제</button></div></article>`; }).join('') || (SRV ? '<p>아직 제출된 서류가 없습니다.</p>' : '<p>아직 제출된 서류가 없습니다. 학부모 화면에서 한 건 작성해 보세요.</p>');
+  if (SRV) $('kids').insertAdjacentHTML('beforeend', KIDS.filter(a => a.old && shown.some(b => kidKey(b) === kidKey(a))).map(a => `<article class="kid old" data-id="${h(a.id)}"><div class="av jua">${h(a.name[0])}</div><div><h3>${h(a.name)}</h3></div><div><p><b>이전 제출 ${h(a.date)}</b></p><p>새로 낸 서류가 있어 현황과 모두 출력에서는 빠집니다.</p></div><div class="act"><button class="ghost" data-a="see">보기</button><button class="link" data-a="del">삭제</button></div></article>`).join(''));
   const al = shown.filter(a => hasAlg(a) || a.dust === '있음');
   $('alt').innerHTML = al.length ? `<table class="sat"><tr><th>아이</th><th>유발 식품</th><th>증상</th><th>급식 방법</th><th>미세먼지·오존 민감군</th></tr>${al.map(a => `<tr><td>${h(a.name)}</td><td>${hasAlg(a) ? h(a.algF) : '없음'}</td><td>${hasAlg(a) ? h(a.algS) : ''}</td><td>${hasAlg(a) ? h([a.algM, a.algA].filter(Boolean).join(': ')) : ''}</td><td>${a.dust === '있음' ? h(a.dustD) : '없음'}</td></tr>`).join('')}</table>` : '<p>해당하는 아이가 없습니다.</p>';
   const nl = shown.filter(a => nos(a).length); $('nos').innerHTML = nl.length ? `<table class="sat"><tr><th style="width:30%">아이</th><th>항목</th></tr>${nl.map(a => `<tr><td>${h(a.name)}</td><td>${nos(a).join(', ')}</td></tr>`).join('')}</table>` : '<p>모두 동의했습니다.</p>';
 }
 $('q').addEventListener('input', list); $('qc').addEventListener('change', list);
 const rec = e => KIDS.find(a => a.id === e.target.closest('.kid')?.dataset.id);
-$('kids').addEventListener('change', async e => { const a = rec(e), d = e.target.dataset; if (!a) return; if (d.u) a[d.u] = e.target.value.trim(); if (d.g) a.got = { ...a.got, [d.g]: e.target.checked }; await Store.put(a.id, a); const f = document.activeElement?.id; await admin(); f && $(f)?.focus(); });
-$('kids').addEventListener('click', async e => { const a = rec(e), b0 = e.target, k = b0.dataset.a; if (!k || !a) return; if (k === 'see') show([a], 'admin'); if (k === 'all') show([a], 'admin', 1); if (k === 'del') { if (!b0.dataset.sure) { b0.dataset.sure = 1; b0.textContent = '정말 삭제'; b0.classList.add('red'); return setTimeout(() => { if (b0.isConnected) { delete b0.dataset.sure; b0.textContent = '삭제'; b0.classList.remove('red'); } }, 4000); } await Store.del(a.id); admin(); say('삭제했습니다.'); } });
+$('kids').addEventListener('change', async e => { const a = rec(e), d = e.target.dataset; if (!a) return; if (BKP) { say('백업 파일에서는 고치거나 지울 수 없습니다.'); return paint1(); } if (d.u) a[d.u] = e.target.value.trim(); if (d.g) a.got = { ...a.got, [d.g]: e.target.checked }; try { await Store.put(a.id, a); } catch (x) { if (SRV && SES) { say('저장하지 못했습니다. 인터넷을 확인해 주세요.'); admin(); } return; } const f = document.activeElement?.id; SRV ? paint1() : await admin(); f && $(f)?.focus(); });
+$('kids').addEventListener('click', async e => { const a = rec(e), b0 = e.target, k = b0.dataset.a; if (!k || !a) return; if (BKP && k === 'del') return say('백업 파일에서는 고치거나 지울 수 없습니다.'); if (k === 'see') show([a], 'admin'); if (k === 'all') show([a], 'admin', 1); if (k === 'del') { if (!b0.dataset.sure) { b0.dataset.sure = 1; b0.textContent = '정말 삭제'; b0.classList.add('red'); return setTimeout(() => { if (b0.isConnected) { delete b0.dataset.sure; b0.textContent = '삭제'; b0.classList.remove('red'); } }, 4000); } try { await Store.del(a.id); } catch (x) { return SES && say('삭제하지 못했습니다. 다시 눌러 주세요.'); } admin(); say('삭제했습니다.'); } });
 $('pall').addEventListener('click', () => shown.length ? show(shown, 'admin') : say('볼 서류가 없습니다.'));
 const ppl = (a, p) => [1, 2, 3, 4, 5, 6, 7, 8].filter(n => any(a, p, n)).map(n => `${a[`${p}${n}n`] || ''}(${a[`${p}${n}r`] || ''}) ${a[`${p}${n}p`] || ''}`).join(', ');
 $('cp').addEventListener('click', async () => {
@@ -716,14 +788,15 @@ $('pages').addEventListener('click', e => { if (!e.target.dataset.one || framed(
 $('bk').addEventListener('click', () => { go(back); });
 
 const TITLE = document.title;
-function go(x) { if (uiOld && x !== 'edit' && x !== 'print') { uiOld = 0; buildUI(); fill(); } if (x !== 'print') document.title = TITLE; $('vF').hidden = x !== 'form'; $('vA').hidden = x !== 'admin'; $('vP').hidden = x !== 'print'; $('vE').hidden = x !== 'edit'; $('goF').toggleAttribute('aria-current', false); ['goF', 'goA'].forEach((i, n) => (n ? x === 'admin' || x === 'edit' : x === 'form') ? $(i).setAttribute('aria-current', 'page') : $(i).removeAttribute('aria-current')); if (x === 'admin') admin(); if (x === 'form') { mine(); document.querySelectorAll('canvas.sig').forEach(paint); } scrollTo(0, 0); }
+function go(x) { if (uiOld && x !== 'edit' && x !== 'print') { uiOld = 0; buildUI(); fill(); } if (x !== 'print') document.title = TITLE; $('vF').hidden = x !== 'form'; $('vA').hidden = x !== 'admin'; $('vP').hidden = x !== 'print'; $('vE').hidden = x !== 'edit'; $('vL').hidden = x !== 'login'; $('goF').toggleAttribute('aria-current', false); ['goF', 'goA'].forEach((i, n) => (n ? x === 'admin' || x === 'edit' || x === 'login' : x === 'form') ? $(i).setAttribute('aria-current', 'page') : $(i).removeAttribute('aria-current')); if (x === 'admin') admin(); if (x === 'form') { mine(); document.querySelectorAll('canvas.sig').forEach(paint); } scrollTo(0, 0); }
 $('goF').addEventListener('click', () => go('form')); $('goA').addEventListener('click', () => go('admin'));
 
 /* ── 문구 고치기 ── */
 $('eg').innerHTML = GROUPS.map((g, i) => `<option value="${i}">${g[0]}</option>`).join('');
 const clean = e => { const w = n => [...n.childNodes].map(c => c.nodeType === 3 ? h(c.data.replace(/\u00a0/g, ' ').replace(/[\r\n]+/g, ' ')) : c.nodeType !== 1 ? '' : c.tagName === 'BR' ? '<br>' : /^(B|STRONG)$/.test(c.tagName) ? (x => x ? `<b${c.classList.contains('red') ? ' class="red"' : ''}>${x}</b>` : '')(w(c)) : c.tagName === 'U' ? `<u>${w(c)}</u>` : /^(DIV|P)$/.test(c.tagName) ? '<br>' + w(c) : w(c)).join(''); return w(e).replace(/^(\s|<br>)+|(\s|<br>)+$/g, ''); };
 const norm = s => { const e = parse(s); return clean(e); };
-const keepText = () => { try { localStorage.setItem('korail-text', JSON.stringify(TXT)); $('est').textContent = '저장되었습니다'; } catch (e) { $('est').textContent = '이 브라우저에는 저장되지 않아 창을 닫으면 사라집니다'; } useText(TXT); uiOld = 1; };
+let ct; const keepNet = () => { clearTimeout(ct); $('est').textContent = '저장하는 중입니다'; ct = setTimeout(() => boss('docs_save', { p_public: { cfg: TXT.cfg, ov: TXT.ov }, p_private: null }).then(() => $('est').textContent = '저장되었습니다', () => $('est').textContent = '저장하지 못했습니다. 인터넷을 확인해 주세요'), 700); useText(TXT); uiOld = 1; };
+const keepText = () => { if (SRV) return keepNet(); try { localStorage.setItem('korail-text', JSON.stringify(TXT)); $('est').textContent = '저장되었습니다'; } catch (e) { $('est').textContent = '이 브라우저에는 저장되지 않아 창을 닫으면 사라집니다'; } useText(TXT); uiOld = 1; };
 let uiOld = 0, SRC = {};
 function editor() {
   const now = useText(TXT) && TXT.cfg; ['YEAR', 'HOSPITAL', 'TEL'].forEach(k => $('c' + k).value = now[k] || CFG[k]); $('est').textContent = '';
@@ -740,7 +813,7 @@ $('el').addEventListener('click', e => { if (!e.target.dataset.back) return; con
 $('eBold').addEventListener('mousedown', e => e.preventDefault()); $('eBold').addEventListener('click', () => { if (document.activeElement?.classList.contains('ed')) document.execCommand('bold'); else say('굵게 할 글자를 먼저 끌어서 고르세요.'); });
 ['YEAR', 'HOSPITAL', 'TEL'].forEach(k => $('c' + k).addEventListener('change', e => { const x = e.target.value.trim(); if (!x || (k === 'YEAR' && !/^20\d\d$/.test(x))) { e.target.value = TXT.cfg[k] || CFG[k]; return say(k === 'YEAR' ? '학년도는 2027처럼 숫자 네 자리로 적어 주세요.' : '비워 둘 수 없어요.'); } const c0 = { ...TXT.cfg }; if (x === String(CFG[k])) delete TXT.cfg[k]; else TXT.cfg[k] = x;
   /* 학년도 등이 원문 속에 들어 있어도, 이미 고친 문구가 풀리지 않게 원문 기준을 새로 맞춥니다 */
-  const a0 = {}, a1 = {}, grab = (c, o) => { useText({ cfg: c }); for (const q in T) leaves(T[q], q, (s, p) => { units(s, p).l.forEach(y => o[y.id] = y.e.innerHTML); }); }; grab(c0, a0); grab(TXT.cfg, a1); for (const id in TXT.ov) if (TXT.ov[id].from === a0[id]) TXT.ov[id].from = a1[id]; keepText(); editor(); $('est').textContent = '저장되었습니다'; }));
+  const a0 = {}, a1 = {}, grab = (c, o) => { useText({ cfg: c }); for (const q in T) leaves(T[q], q, (s, p) => { units(s, p).l.forEach(y => o[y.id] = y.e.innerHTML); }); }; grab(c0, a0); grab(TXT.cfg, a1); for (const id in TXT.ov) if (TXT.ov[id].from === a0[id]) TXT.ov[id].from = a1[id]; keepText(); editor(); if (!SRV) $('est').textContent = '저장되었습니다'; }));
 /* 15번 금액 적기 */
 const feeEdit = () => { const on = GROUPS[$('eg').value][2] === '15'; $('ef').hidden = !on; if (!on) return; const w = x => x === '' ? '' : (+x).toLocaleString();
   $('ef').innerHTML = `<h2>금액 적기</h2><p>나이별로 부모님이 실제로 내실 금액을 적어 주세요. <b>빈칸으로 두면 그 나이의 학부모 화면에 나오지 않습니다.</b> 지원을 받아 내실 돈이 없으면 0을 적으세요.</p><p class="nt">특별활동은 24개월 이상이 원칙입니다. 한도액을 적으면 넘는 금액을 알려 드립니다.</p>` + FEE.map((r, i) => `<fieldset class="fe" data-i="${i}"><legend>${r.g}${/\d$/.test(r.id) ? ' ' + r.id.slice(1) : ''}</legend><div class="f3"><label>${/^[sl]\d$/.test(r.id) ? '과목과 업체' : '내용'}<input data-x="n" id="fn${i}" maxlength="40" value="${h(r.n)}"></label><label>내는 때<select data-x="cyc" id="fc${i}">${CYC.map(c => `<option${c === r.cyc ? ' selected' : ''}>${c}</option>`).join('')}</select></label>${/^[sl][2-9]$/.test(r.id) ? '' : `<label>${grp(r) ? '전체 한도액' : '한도액'}<input data-x="cap" id="fp${i}" inputmode="numeric" value="${w(r.cap)}"></label>`}</div><div class="f6">${r.y.map((x, n) => `<label>${n}세<input data-y="${n}" id="fy${i}_${n}" inputmode="numeric" value="${w(x)}"></label>`).join('')}</div><p class="red" role="status"></p></fieldset>`).join(''); feeWarn(); };
@@ -750,7 +823,7 @@ $('feeN').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { 
 $('eReset').addEventListener('click', e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = '한 번 더 누르면 되돌립니다'; return setTimeout(() => { delete e.target.dataset.sure; e.target.textContent = '이 서류를 모두 원래대로'; }, 4000); } Object.keys(SRC).forEach(id => delete TXT.ov[id]); keepText(); editor(); });
 $('eCopy').addEventListener('click', async () => { const n = Object.keys(TXT.ov).length + Object.keys(TXT.cfg).length; if (!n) return say('아직 고친 문구가 없습니다.'); try { await navigator.clipboard.writeText('입소서류 앱에서 고친 문구입니다. 앱에 넣어 주세요.\n' + JSON.stringify(TXT)); say(`고친 곳 ${n}군데를 복사했습니다. Claude 대화창에 붙여넣어 주세요.`); } catch (x) { say('이 브라우저에서 복사가 막혀 있어요.'); } });
 $('eBack').addEventListener('click', () => go('admin'));
-$('eSee').addEventListener('click', async () => { const d = GROUPS[$('eg').value][2]; await show([{ name: '미리보기', alg: '있음', extWant: '신청합니다', date: today() }], 'edit'); picks().forEach(x => x.checked = x.value === d); choose(); scrollTo(0, 0); });
+$('eSee').addEventListener('click', async () => { const d = GROUPS[$('eg').value][2]; await show([{ name: '미리보기', alg: '있음', extWant: '신청합니다', date: today(), netSee: SRV }], 'edit'); picks().forEach(x => x.checked = x.value === d); choose(); scrollTo(0, 0); });
 
 /* ── 지어낸 예시 아이 두 명 : 처음 한 번만 ── */
 const MORE = { paperOk: true, hol: AG[0], eduA: ['애착과 기질, 양육 태도'], eduB: ['행사와 견학 지원'], eduC: ['소그룹 모임'], eduD: ['평일 저녁'], eduE: ['주말'] };
@@ -761,7 +834,27 @@ async function seed() {
   await Store.put('demo2', { ...base, id: 'demo2', at: 2, kind: '신입', sex: '남', name: '예시바다', birth: `${YEAR - 2}.09.03`, blood: 'O형', g1n: '이예시', g1r: '부', g1p: '010-0000-0003', e1n: '최예시', e1r: '조모', e1p: '010-0000-0004', qual: '기본보육', pic: AG[1], alg: '있음', algF: '계란', algS: '입 주변 두드러기', algM: '대체식', algA: '두부', aKind: ['식품알레르기', '두드러기'], aF: ['계란'], aS0: ['두드러기', '얼굴, 눈 또는 입술이 붓는다'], diet: '예', dietF: ['계란'], yr: '예', yF: ['계란'], ySc0: '1회', yS0: ['두드러기'], signN: '이예시', signR: '부', sign: s('이예시') });
   await Store.put('seeded', 1);
 }
-buildUI();
-(async () => { try { await seed(); const d = await Store.get('draft'); if (d) A = d.draft; } catch (e) { } openForm(); go('form'); })();
+/* ── 서버 접수판 버튼 ── */
+if (SRV) {
+  document.body.classList.add('isv');
+  $('lf').addEventListener('submit', async e => { e.preventDefault(); $('lM').textContent = ''; const p = $('lP').value; $('lP').value = ''; try { await auth('password', { email: $('lE').value.trim(), password: p }); go('admin'); } catch (x) { $('lM').textContent = x.status === 400 ? '이메일이나 비밀번호가 맞지 않습니다.' : x.status === 429 ? '여러 번 틀려 잠시 막혔습니다. 조금 뒤에 다시 해 주세요.' : '연결하지 못했습니다. 저장소가 멈춰 있으면 Supabase에서 다시 켜 주세요.'; } });
+  const bye = m => { const t = SES?.a; if (t) hit('/auth/v1/logout?scope=local', {}, t).catch(() => { }); keepSes(null); wipe(); go('form'); say(m); };
+  $('sOut').addEventListener('click', () => bye('로그아웃했습니다.'));
+  let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => { if (SES || BKP) bye('20분 동안 쓰지 않아 로그아웃했습니다.'); }, 12e5); }; ['pointerdown', 'keydown'].forEach(k => addEventListener(k, poke, true)); poke();
+  $('sOld').addEventListener('click', async e => { const t = oldText(); if (e.target.tagName !== 'BUTTON' || !t) return; try { await boss('docs_save', { p_public: t, p_private: null }); TXT = t; useText(TXT); uiOld = 1; paint1(); say('고쳐 둔 문구와 금액을 가져왔습니다.'); } catch (x) { SES && say('가져오지 못했습니다. 다시 눌러 주세요.'); } });
+  $('sRe').addEventListener('click', () => { BKP = null; admin(); });
+  $('sBk').addEventListener('click', async () => { if (BKP) return say('이미 백업 파일을 보고 있습니다.'); await admin(); if (!SES) return; const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'docs-backup', app: 'ipso', saved: new Date().toISOString(), docs: RAWL, priv: PRIV, txt: { cfg: TXT.cfg, ov: TXT.ov } })], { type: 'application/json' })); l.download = `입소서류_백업_${today().replace(/\./g, '')}.json`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000); say(`서류 ${RAWL.length}건을 백업 파일로 저장했습니다. 개인정보가 들어 있으니 안전한 곳에 두세요.`); });
+  $('sOpen').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; try { const j = JSON.parse(await f.text()); if (j.kind !== 'docs-backup' || j.app !== 'ipso' || !Array.isArray(j.docs)) throw 0; BKP = { docs: j.docs, priv: j.priv || {} }; admin(); } catch (x) { say('백업 파일이 아니거나 손상된 파일입니다.'); } });
+  const setCode = async c => { await boss('docs_set_code', { p_code: c }); PRIV = { ...PRIV, code: c }; await boss('docs_save', { p_public: null, p_private: PRIV }); await admin(); };
+  $('sSet').addEventListener('click', async () => { const c = $('sCode').value.trim(); if (c.length < 6) return say('접수 코드는 6자 이상으로 적어 주세요.'); try { await setCode(c); say('접수를 열었습니다.'); } catch (x) { say('저장하지 못했습니다. 다시 눌러 주세요.'); } });
+  $('sClose').addEventListener('click', async () => { try { $('sCode').blur(); await setCode(''); say('접수를 닫았습니다. 이미 받은 서류는 그대로 있습니다.'); } catch (x) { say('저장하지 못했습니다. 다시 눌러 주세요.'); } });
+  $('sLink').addEventListener('click', async () => { if (!PRIV.code) return say('먼저 접수 코드를 저장해 주세요.'); try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#c=' + encodeURIComponent(PRIV.code)); say('주소를 복사했습니다. 부모님들께 보내 주세요.'); } catch (x) { say('이 브라우저에서 복사가 막혀 있어요.'); } });
+}
+(async () => {
+  let note = '', code = ''; const m = location.hash.match(/^#c=(.+)$/); if (SRV && m) { try { code = decodeURIComponent(m[1]); } catch (e) { } history.replaceState(null, '', location.pathname); }
+  if (!SRV) try { await seed(); } catch (e) { }
+  if (SRV) try { const c = await hit('/rest/v1/rpc/docs_config', { p_app: 'ipso' }); if (c?.cfg) TXT = { cfg: c.cfg.cfg || {}, ov: c.cfg.ov || {} }; useText(TXT); if (!c?.open) note = ERR.closed; } catch (e) { note = '접수 저장소에 연결되지 않습니다. 작성은 하실 수 있지만 제출이 안 될 수 있으니 어린이집에 알려 주세요.'; }
+  buildUI(); try { const d = await Store.get('draft'); if (d) A = d.draft; } catch (e) { } if (code) A.code = code; openForm(); go('form'); if (note) say(note);
+})();
 
 </script></body></html>
