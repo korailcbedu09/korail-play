@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>어린이집 서류 앱 시작 안내서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--cream:#f4f9e6;--ink:#2f3b26;--soft:#5f6b54;--line:#d5e2b8;--edge:#9db27c;--main:#4a7522;--sun:#d8eca6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{width:min(760px,100% - 32px);margin:auto;padding:44px 0 80px}h1,h2{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.25;color:#35501a}h1{font-size:38px;margin:0 0 12px}h2{font-size:26px;margin:48px 0 10px}
+p{margin:0 0 12px}ol,ul{padding-left:1.4em;margin:0 0 14px}li{margin:8px 0}a{color:var(--main)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.go a,button{font:inherit;font-weight:600;min-height:50px;display:inline-flex;align-items:center;padding:8px 20px;border-radius:12px;border:1px solid var(--main);background:#fff;color:var(--main);text-decoration:none;cursor:pointer}button{background:var(--main);color:#fff}button:hover{background:#3a5f18}.go a:hover{background:var(--sun)}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.no{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:14px 18px;margin:16px 0}.no p:last-child{margin:0}
+code{font-family:inherit;font-weight:600;background:#e6f2c8;border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--main);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:320px;overflow:auto}
+table{border-collapse:collapse;width:100%;background:#fff;margin:0 0 14px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#e6f2c8;font-weight:600}
+@media print{body{background:#fff;font-size:11pt}.go,button,details{display:none}main{width:auto;padding:0}h2{break-after:avoid}}
+</style></head><body><main>
+<h1>어린이집 서류 앱 시작 안내서</h1>
+<p>신학기에 받는 입소서류와 교직원 서류를 휴대폰으로 받고, 원장이 A4로 출력하는 앱입니다. 직장어린이집에서 쓰도록 만들었습니다.</p>
+<div class="go"><a href="/ipso-common">입소서류 앱 열기</a><a href="/staff-common">교직원 서류 앱 열기</a></div>
+<table><tr><th>쓰는 방법</th><th>준비할 것</th></tr><tr><td><b>한 기기에서 작성하고 출력</b><br>원에 있는 컴퓨터나 태블릿에서 작성합니다.</td><td>아래 1번만 하면 됩니다.</td></tr><tr><td><b>각자 휴대폰으로 제출</b><br>부모님과 선생님께 주소를 보내 받습니다.</td><td>1번부터 6번까지 합니다. 처음 한 번만 하면 됩니다.</td></tr></table>
+<div class="no"><p><b>제출된 서류는 우리 원 저장소에만 들어갑니다.</b> 앱을 나눠 준 곳이나 다른 원에서는 볼 수 없습니다. 그래서 저장소의 비밀번호와 백업은 우리 원에서 직접 관리해야 합니다.</p></div>
+
+<h2>1. 우리 원에 맞게 고치기</h2>
+<ol><li>앱을 처음 열면 <b>문구 고치기</b> 화면이 나옵니다. 원명, 회사 이름, 전화번호 등을 적고 로고를 올립니다.</li><li>입소서류 앱에서는 우리 원에서 쓰지 않는 서류의 체크를 풉니다.</li><li>서류를 하나씩 골라 읽고, 우리 원과 다른 문구를 고칩니다. ○○로 비어 있는 곳은 꼭 채워야 접수를 열 수 있습니다.</li></ol>
+<p>운영 시간, 휴원일, CCTV 대수와 위치, 기타필요경비는 원마다 다릅니다. 그대로 두지 말고 꼭 확인해 주세요.</p>
+
+<h2>2. 저장소 만들기</h2>
+<p>제출된 서류를 모아 두는 온라인 보관함입니다. Supabase라는 서비스를 쓰며, 무료로 시작할 수 있습니다.</p>
+<ol><li>컴퓨터 크롬에서 <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>에 가입합니다.</li><li><b>New project</b>를 누릅니다. 프로젝트 이름은 <code>kids-docs</code>처럼 영어로 적습니다.</li><li>Database Password는 자동으로 만들고, 따로 적어 안전한 곳에 둡니다.</li><li>Region은 <b>Seoul (ap-northeast-2)</b>을 고릅니다. 앱의 동의서에 보관 장소가 서울로 적혀 있습니다. 다른 곳을 골랐다면 앱에서 "별지. 온라인 제출 보관 동의"의 보관 장소를 고쳐야 합니다.</li><li>만들기를 누르고 몇 분 기다립니다.</li></ol>
+
+<h2>3. 원장 계정 만들기</h2>
+<ol><li>왼쪽 메뉴에서 <b>Authentication</b>, <b>Users</b>를 차례로 누릅니다.</li><li><b>Add user</b>, <b>Create new user</b>를 누르고 원장 이메일과 비밀번호를 적습니다. <b>Auto Confirm User</b>에 체크합니다.</li><li>계정은 <b>한 개만</b> 만듭니다. 이 이메일과 비밀번호로 앱의 원장 화면에 로그인합니다.</li></ol>
+
+<h2>4. 저장소 설정하기</h2>
+<ol><li>아래 단추를 눌러 설정 글을 복사합니다.<br><button id="cp" type="button">설정 글 복사</button> <span id="ok" role="status"></span></li><li>Supabase 왼쪽 메뉴의 <b>SQL Editor</b>를 열고, 빈 칸에 붙여넣은 뒤 <b>Run</b>을 누릅니다. 확인 창이 나오면 실행을 고릅니다.</li><li>아래쪽에 <b>"설정 완료: 원장 계정"</b>과 우리 원 이메일이 나오면 된 것입니다.</li><li><b>Authentication</b>의 <b>Sign In / Providers</b>에서 <b>Allow new users to sign up</b>을 끄고 저장합니다. 다른 사람이 가입하지 못하게 막는 설정입니다.</li></ol>
+<details><summary>설정 글 보기</summary><pre id="sql">-- 어린이집 서류 접수 저장소 설정 (한 번만 실행)
+-- 먼저 Authentication &gt; Users 에서 원장 계정을 만든 뒤 실행하세요. 그때 있는 계정만 원장으로 등록됩니다.
+
+create schema if not exists docs;
+revoke all on schema docs from public, anon, authenticated;
+
+create table if not exists docs.admins (uid uuid primary key);
+create table if not exists docs.submissions (
+  id uuid primary key, app text not null check (app in (&#x27;staff&#x27;,&#x27;ipso&#x27;)),
+  received_at timestamptz not null default now(), sha256 text not null, data jsonb not null);
+create table if not exists docs.settings (
+  app text primary key check (app in (&#x27;staff&#x27;,&#x27;ipso&#x27;)),
+  public_cfg jsonb, private_cfg jsonb, code_salt text, code_hash text);
+create table if not exists docs.fails (at timestamptz not null default now());
+alter table docs.admins enable row level security;
+alter table docs.submissions enable row level security;
+alter table docs.settings enable row level security;
+alter table docs.fails enable row level security;
+revoke all on all tables in schema docs from public, anon, authenticated;
+insert into docs.settings(app) values (&#x27;staff&#x27;),(&#x27;ipso&#x27;) on conflict do nothing;
+
+do $$ begin
+  if (select count(*) from docs.admins) = 0 then
+    if (select count(*) from auth.users) &lt;&gt; 1 then
+      raise exception &#x27;원장 계정이 정확히 1개여야 합니다. Authentication &gt; Users 를 확인하세요.&#x27;;
+    end if;
+    insert into docs.admins select id from auth.users;
+  end if;
+end $$;
+
+create or replace function docs.need_admin() returns void language plpgsql stable security definer set search_path = &#x27;&#x27; as $$
+begin
+  if auth.uid() is null or not exists (select 1 from docs.admins where uid = auth.uid()) then
+    raise exception &#x27;not_admin&#x27; using errcode = &#x27;42501&#x27;;
+  end if;
+end $$;
+
+-- 누구나: 화면에 보여 줄 문구와 원 정보만
+create or replace function public.docs_config(p_app text) returns jsonb language sql stable security definer set search_path = &#x27;&#x27; as $$
+  select jsonb_build_object(&#x27;cfg&#x27;, public_cfg, &#x27;open&#x27;, code_hash is not null) from docs.settings where app = p_app $$;
+
+-- 누구나: 접수 코드가 맞을 때만 새 서류 넣기 (읽기·고치기·지우기는 불가)
+create or replace function public.docs_submit(p_app text, p_code text, p_id uuid, p_data jsonb) returns jsonb
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare s docs.settings; t timestamptz;
+begin
+  if octet_length(p_data::text) &gt; 3000000 then return jsonb_build_object(&#x27;error&#x27;,&#x27;too_big&#x27;); end if;
+  perform pg_advisory_xact_lock(7301);
+  delete from docs.fails where at &lt; now() - interval &#x27;10 minutes&#x27;;
+  if (select count(*) from docs.fails) &gt;= 30 then return jsonb_build_object(&#x27;error&#x27;,&#x27;locked&#x27;); end if;
+  select * into s from docs.settings where app = p_app;
+  if s.code_hash is null then return jsonb_build_object(&#x27;error&#x27;,&#x27;closed&#x27;); end if;
+  if s.code_hash &lt;&gt; encode(sha256(convert_to(s.code_salt || coalesce(p_code,&#x27;&#x27;), &#x27;UTF8&#x27;)), &#x27;hex&#x27;) then
+    insert into docs.fails default values; return jsonb_build_object(&#x27;error&#x27;,&#x27;bad_code&#x27;); end if;
+  if (select count(*) from docs.submissions where app = p_app) &gt;= 2000 then return jsonb_build_object(&#x27;error&#x27;,&#x27;full&#x27;); end if;
+  insert into docs.submissions(id, app, sha256, data)
+    values (p_id, p_app, encode(sha256(convert_to(p_data::text, &#x27;UTF8&#x27;)), &#x27;hex&#x27;), p_data)
+    on conflict (id) do nothing;
+  select received_at into t from docs.submissions where id = p_id and app = p_app and data = p_data;
+  if t is null then return jsonb_build_object(&#x27;error&#x27;,&#x27;duplicate&#x27;); end if;
+  return jsonb_build_object(&#x27;ok&#x27;, true, &#x27;received_at&#x27;, t);
+end $$;
+
+-- 원장만
+create or replace function public.docs_list(p_app text) returns jsonb language plpgsql stable security definer set search_path = &#x27;&#x27; as $$
+begin perform docs.need_admin();
+  return (select coalesce(jsonb_agg(jsonb_build_object(&#x27;id&#x27;, id, &#x27;received_at&#x27;, received_at, &#x27;sha256&#x27;, sha256, &#x27;data&#x27;, data) order by received_at desc), &#x27;[]&#x27;::jsonb) from docs.submissions where app = p_app); end $$;
+create or replace function public.docs_delete(p_app text, p_id uuid) returns boolean language plpgsql security definer set search_path = &#x27;&#x27; as $$
+begin perform docs.need_admin(); delete from docs.submissions where app = p_app and id = p_id; return found; end $$;
+create or replace function public.docs_private(p_app text) returns jsonb language plpgsql stable security definer set search_path = &#x27;&#x27; as $$
+begin perform docs.need_admin(); return (select private_cfg from docs.settings where app = p_app); end $$;
+create or replace function public.docs_save(p_app text, p_public jsonb, p_private jsonb) returns boolean language plpgsql security definer set search_path = &#x27;&#x27; as $$
+begin perform docs.need_admin();
+  update docs.settings set public_cfg = coalesce(p_public, public_cfg), private_cfg = coalesce(p_private, private_cfg) where app = p_app; return found; end $$;
+create or replace function public.docs_set_code(p_app text, p_code text) returns boolean language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare v_salt text := gen_random_uuid()::text;
+begin perform docs.need_admin();
+  if p_code is null or p_code = &#x27;&#x27; then update docs.settings set code_salt = null, code_hash = null where app = p_app; return true; end if;
+  if length(p_code) &lt; 6 then raise exception &#x27;code_too_short&#x27;; end if;
+  update docs.settings set code_salt = v_salt, code_hash = encode(sha256(convert_to(v_salt || p_code, &#x27;UTF8&#x27;)), &#x27;hex&#x27;) where app = p_app; return found; end $$;
+
+revoke all on function docs.need_admin() from public, anon, authenticated;
+revoke all on function public.docs_config(text), public.docs_submit(text,text,uuid,jsonb), public.docs_list(text), public.docs_delete(text,uuid), public.docs_private(text), public.docs_save(text,jsonb,jsonb), public.docs_set_code(text,text) from public, anon, authenticated;
+grant execute on function public.docs_config(text), public.docs_submit(text,text,uuid,jsonb) to anon, authenticated;
+grant execute on function public.docs_list(text), public.docs_delete(text,uuid), public.docs_private(text), public.docs_save(text,jsonb,jsonb), public.docs_set_code(text,text) to authenticated;
+notify pgrst, &#x27;reload schema&#x27;;
+
+select &#x27;설정 완료: 원장 계정 &#x27; || (select u.email from auth.users u join docs.admins a on a.uid = u.id limit 1) as 결과;
+</pre></details>
+
+<h2>5. 앱에 연결하기</h2>
+<ol><li>앱의 <b>원장 화면</b> 맨 아래에서 <b>저장소 연결하기</b>를 누릅니다.</li><li><b>프로젝트 주소</b>에는 Supabase 프로젝트를 열어 둔 화면의 인터넷 주소를 그대로 복사해 넣습니다.</li><li><b>공개 키</b>는 Supabase의 <b>Project Settings</b>, <b>API Keys</b>에 있습니다. <code>sb_publishable_</code>로 시작하는 것을 복사해 넣습니다.</li><li>연결되면 3번에서 만든 이메일과 비밀번호로 로그인합니다. 전에 고쳐 둔 문구가 있으면 <b>그대로 가져오기</b>를 누릅니다.</li></ol>
+<div class="no"><p><b><code>sb_secret_</code>으로 시작하는 비밀 키는 누구에게도 보내지 마세요.</b> 이 키가 있으면 모든 서류를 볼 수 있습니다. 앱에도 넣지 않습니다.</p></div>
+<p>한 앱에서 연결하면 같은 기기의 다른 앱도 함께 연결됩니다. 다른 컴퓨터에서 원장 화면을 쓰려면 그 컴퓨터에서 한 번 더 연결합니다.</p>
+
+<h2>6. 접수 열고 시험하기</h2>
+<ol><li>원장 화면 아래 <b>접수 코드</b>에 6자 이상을 적고 <b>코드 저장하고 접수 열기</b>를 누릅니다. 두 앱의 코드는 다르게 정합니다.</li><li><b>보낼 주소 복사</b>를 눌러 내 휴대폰으로 보냅니다.</li><li>"홍길동"으로 작성해 제출하고, 원장 화면에서 <b>새로고침</b>을 눌러 들어왔는지 확인합니다.</li><li>출력까지 해 본 뒤 홍길동은 삭제합니다. 이제 부모님과 선생님께 주소를 보내면 됩니다.</li></ol>
+
+<h2>쓰면서 지킬 것</h2>
+<ul><li><b>백업:</b> 무료 저장소에는 자동 백업이 없습니다. 서류를 다 받으면 출력하고 <b>전체 백업 저장</b>도 해 두세요.</li><li><b>쉬는 저장소:</b> 무료 저장소는 일주일쯤 쓰지 않으면 멈춥니다. 주소를 보내기 전날 로그인해 보고, 연결이 안 되면 Supabase에서 다시 켜 주세요.</li><li><b>접수 닫기:</b> 서류를 다 받으면 닫아 둡니다.</li><li><b>종이 서류:</b> 온라인 보관에 동의하지 않는 분께는 종이 양식을 드립니다.</li><li><b>퇴소·퇴사:</b> 보관 기간이 끝난 서류는 앱과 백업 파일에서 모두 지웁니다.</li></ul>
+<p>앱에 들어 있는 문구는 예시입니다. 동의서와 운영 기준은 우리 원의 규정과 그해 보육사업안내에 맞는지 확인하고 쓰세요.</p>
+</main><script>
+document.getElementById('cp').addEventListener('click',async()=>{const o=document.getElementById('ok');try{await navigator.clipboard.writeText(document.getElementById('sql').textContent);o.textContent='복사했습니다.'}catch(e){document.querySelector('details').open=true;o.textContent='복사가 막혀 있습니다. 아래 "설정 글 보기"에서 직접 복사해 주세요.'}});
+</script></body></html>
